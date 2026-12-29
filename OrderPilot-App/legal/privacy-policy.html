@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polityka Prywatności — OrderPilot</title>
+<title>Polityka Prywatności - OrderPilot</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -65,130 +65,191 @@
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
   th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
   th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
 </style>
 </head>
 <body>
 
 <header>
-  <nav class="lang">Język: <strong>Polski</strong> · <a href="privacy-policy-en.html">English</a></nav>
+  <nav class="lang">Język: <strong>Polski</strong> · <a href="privacy-policy-en.html">English</a> · <a href="privacy-policy-ro.html" lang="ro">Română</a> · <a href="privacy-policy-cs.html" lang="cs">Čeština</a> · <a href="privacy-policy-sk.html" lang="sk">Slovenčina</a> · <a href="privacy-policy-sl.html" lang="sl">Slovenščina</a> · <a href="privacy-policy-hr.html" lang="hr">Hrvatski</a> · <a href="privacy-policy-sr.html" lang="sr-Latn">Srpski</a> · <a href="privacy-policy-hu.html" lang="hu">Magyar</a> · <a href="privacy-policy-bg.html" lang="bg">Български</a> · <a href="privacy-policy-el.html" lang="el">Ελληνικά</a> · <a href="privacy-policy-lt.html" lang="lt">Lietuvių</a> · <a href="privacy-policy-lv.html" lang="lv">Latviešu</a> · <a href="privacy-policy-et.html" lang="et">Eesti</a> · <a href="privacy-policy-fi.html" lang="fi">Suomi</a> · <a href="privacy-policy-de.html" lang="de">Deutsch</a> · <a href="privacy-policy-it.html" lang="it">Italiano</a> · <a href="privacy-policy-pt.html" lang="pt">Português</a> · <a href="privacy-policy-es.html" lang="es">Español</a> · <a href="privacy-policy-uk.html" lang="uk">Українська</a> · <a href="privacy-policy-ru.html" lang="ru">Русский</a></nav>
   <h1>Polityka Prywatności</h1>
-  <p class="subtitle">OrderPilot — aplikacja wspierająca kurierów (Uber, Wolt, Glovo, Bolt Food)</p>
+  <p class="subtitle">OrderPilot - niezależne narzędzie dla kurierów (Uber, Wolt, Glovo, Bolt Food)</p>
 </header>
 
 <div class="tldr">
-  <strong>TL;DR: OrderPilot nie zbiera żadnych Twoich danych. Nic. Zero.</strong><br>
-  Aplikacja nie posiada nawet uprawnienia do Internetu — technicznie nie może wysłać czegokolwiek.
+  <strong>W skrócie:</strong>
+  <ul>
+    <li><strong>Czyta ekran.</strong> Po Twojej zgodzie i stuknięciu „Start” OrderPilot szuka ofert w aplikacjach kurierskich i liczy stawkę. Robi to w telefonie. Po aktualizacji może ruszyć od razu po ponownej zgodzie.</li>
+    <li><strong>Nie zapisuje i nie wysyła ofert.</strong> Dotyczy to treści ofert i obrazu ekranu.</li>
+    <li><strong>Google dostaje dane techniczne.</strong> Biblioteka Google, która rozpoznaje tekst, wysyła do Google dane o telefonie i swoim działaniu, w tym numer instalacji apki.</li>
+    <li><strong>Możesz włączyć „Pomóż naprawiać OrderPilota”.</strong> Wtedy apka najwyżej raz dziennie wysyła mi informację, czy działa i czy czyta oferty z Ubera, Wolta, Glovo i Bolt Food, oraz kraj karty SIM. Na początku jest to wyłączone. <a href="#licznik">Co dokładnie wysyła</a>.</li>
+    <li><strong>Ty to zatrzymujesz.</strong> „Zatrzymaj” kończy odczyt. W ustawieniach apki cofniesz zgodę na odczyt ekranu i wyłączysz „Pomóż naprawiać OrderPilota”.</li>
+  </ul>
 </div>
 
-<h2>Co to właściwie znaczy?</h2>
-
-<h3>Nie ma serwera</h3>
-<p>Aplikacja działa w 100% na Twoim telefonie. Brak backendu, chmury, API, konta użytkownika. Gdy odinstalujesz OrderPilot, wszystko co dotyczy aplikacji przestaje istnieć.</p>
-
-<h3>Nie ma połączenia z Internetem</h3>
-<p>System Android wymaga od każdej aplikacji uprawnienia <code>android.permission.INTERNET</code>, aby mogła komunikować się z siecią. OrderPilot tego uprawnienia <strong>nie posiada</strong>. Nie jest to tylko deklaracja — to techniczne zabezpieczenie systemowe.</p>
-<p>Jak to zweryfikować:</p>
+<h2>Co apka czyta z ekranu</h2>
+<p>OrderPilot szuka kwoty, czasu i dystansu w ofertach z aplikacji Uber Driver, Wolt, Glovo i Bolt Food. W Wolcie, Glovo i Bolt Food sprawdza też, czy zlecenie jest gotówkowe. Patrzy również, gdzie są przyciski, żeby belka ich nie zasłoniła. Z kwoty, czasu i dystansu wylicza szacunkową stawkę i pokazuje ją na belce. Pamięta też walutę i kolory ostatnich ofert, żeby dobrać progi i podpowiedzieć ich zmianę.</p>
+<p>Korzysta z usługi ułatwień dostępu Androida. Za pierwszym razem zaczyna dopiero po Twojej zgodzie na ekranie „Pozwól odczytywać oferty” i stuknięciu „Start”. Jeśli odczyt był włączony przed aktualizacją, po ponownej zgodzie może wznowić się sam.</p>
+<p>Co widzi:</p>
 <ul>
-  <li>Settings → Apps → OrderPilot → Permissions — w liście nie występuje „Internet".</li>
-  <li>Za pomocą <code>adb shell dumpsys package com.orderpilot.app | grep INTERNET</code> — zwraca puste.</li>
+  <li><strong>Okna aplikacji kurierskich:</strong> cały tekst i opisy elementów w oknie oraz położenie przycisków. W telefonie wybiera z tego dane oferty.</li>
+  <li><strong>Inne aplikacje:</strong> z ich okien odczytuje tylko nazwę aplikacji i miejsce na ekranie. Zagląda tam mniej więcej co 2 sekundy, żeby wiedzieć, czy na wierzchu jest oferta.</li>
+  <li><strong>Android 11 i nowszy:</strong> w każdej z czterech aplikacji najpierw czyta tekst okna. Zrzut ekranu robi, gdy w tekście brakuje oferty albo jej części.</li>
+  <li><strong>Android 8, 9 i 10:</strong> telefon osobno pyta o udostępnienie całego ekranu. Bez tego, albo gdy udostępnianie się przerwie, odczyt nie działa w żadnej z czterech aplikacji. Glovo i Bolt Food apka czyta tylko z tekstu okna. Ubera i Wolta też najpierw z tekstu, a gdy czegoś w nim brakuje, z obrazu. Do czasu „Zatrzymaj” pobiera pojedyncze klatki. Nie nagrywa filmu.</li>
+</ul>
+<p>Co warto wiedzieć o zrzutach:</p>
+<ul>
+  <li>Apka robi je tylko wtedy, gdy na ekranie widać aplikację kurierską. Mogą się często powtarzać, także wtedy, gdy nie ma oferty.</li>
+  <li>Zrzut obejmuje cały ekran, więc może być na nim powiadomienie albo kawałek innej aplikacji. Przed rozpoznaniem tekstu apka wycina obszar okna kurierskiego i zamalowuje wykryte okna, które je zasłaniają.</li>
+  <li>Nakładkę na cały lub prawie cały ekran, np. filtr światła, apka uznaje za przezroczystą i jej nie zamalowuje. To, co na niej widać, może więc zostać na obrazie. Inne informacje mogą zostać też wtedy, gdy Android nie pokaże apce wszystkich okien albo ekran się zmieni. Tekst jest rozpoznawany w telefonie.</li>
+  <li>W oknie kurierskim mogą być dane innych osób, np. adres klienta. Apka nie potrzebuje ich do obliczeń i ich nie zapisuje.</li>
+  <li>Po odczytaniu apka usuwa zrzut z pamięci. Nie zapisuje go w pliku. Tekst z dwóch ostatnich obrazów trzyma jednak w pamięci telefonu, żeby nie rozpoznawać tego samego dwa razy i oszczędzać baterię. Może w nim być adres widoczny na ekranie. Tekst znika, gdy aplikacja kurierska zejdzie z ekranu, ekran zgaśnie albo zatrzymasz odczyt, zwykle w ciągu około 2 sekund. Nie trafia do pliku i nie jest wysyłany. Żeby odróżnić nową ofertę od poprzedniej, apka pamięta też ostatnią ofertę z każdej aplikacji kurierskiej, m.in. kwotę, czas, dystans i to, czy jest gotówkowa. W Glovo może to być także pierwszy napis pod kwotą, np. nazwa lokalu albo adres. Trzyma to tylko w pamięci telefonu, nawet gdy ta aplikacja zejdzie z ekranu. Zastępuje to następna oferta, a znika najpóźniej po cofnięciu zgody albo gdy telefon całkiem zamknie apkę. To też nie trafia do pliku i nie jest wysyłane.</li>
+</ul>
+<p>OrderPilot nie loguje się na Twoje konto kuriera. Niczego za Ciebie nie klika, nie przyjmuje i nie odrzuca zleceń.</p>
+
+<h2 id="licznik">Co wysyła „Pomóż naprawiać OrderPilota”</h2>
+<p>To licznik, który mówi mi, czy apka działa i gdzie nie czyta ofert. Na początku jest wyłączony. Włączasz go sam, a bez niego apka działa tak samo.</p>
+<p>Gdy go włączysz, apka najwyżej raz dziennie wysyła na mój serwer:</p>
+<ul>
+  <li><strong>Trzy kroki, każdy raz od włączenia:</strong> licznik włączony, pierwsza belka na ekranie, belka na ekranie co najmniej tydzień po tej pierwszej.</li>
+  <li><strong>Wyniki osobno dla Ubera, Wolta, Glovo i Bolt Food:</strong> belka się pokazała, apka nie odczytała co najmniej połowy wykrytych ofert albo przez około 30 minut aplikacji na ekranie nie wykryła żadnej. Jednego dnia może powstać więcej niż jeden wynik. To dane orientacyjne. Potwierdzonego wyniku apka nie wysyła drugi raz w tym samym tygodniu.</li>
+  <li><strong>Kraj karty SIM</strong> przy każdym takim wyniku, na przykład Polska. Nie sprawdza, gdzie jesteś. Kraj spoza listy albo brak karty wysyła jako „inne”.</li>
+  <li><strong>Losowy numer paczki.</strong> Każda nowa paczka ma inny. Gdy apka ponawia tę samą wysyłkę, numer zostaje ten sam, żeby serwer nie policzył jej dwa razy.</li>
+</ul>
+<p>Wynik zawiera nazwę aplikacji, więc widać z niego, że jej używasz. Listy innych aplikacji OrderPilot nie wysyła.</p>
+<p>Nic więcej do paczki nie wpisuje. Nie ma w niej imienia, adresu, kwot, obrazu ekranu, stałego numeru instalacji, modelu telefonu, wersji Androida ani języka.</p>
+
+<h3>Gdzie to leży i jak długo</h3>
+<ul>
+  <li><strong>W telefonie:</strong> apka liczy oferty z bieżącego dnia, oferty nieodczytane i czas aplikacji na ekranie. Tych liczb nie wysyła, tylko sam wynik. Wpis czeka na wysyłkę do 7 dni, a gotowa paczka na potwierdzenie do kolejnych 7. Potem apka kasuje je przy następnym sprawdzeniu, więc gdy długo nie działa, mogą zostać dłużej.</li>
+  <li><strong>Na serwerze:</strong> wpisy trafiają do tygodniowych sum, na przykład „Polska, Wolt, belka: 12”. Serwer nie zapisuje, które wpisy przyszły razem. Sumy kasuje po 13 miesiącach, a numery paczek po tygodniu lub dwóch. Kopie techniczne bazy mogą zostać jeszcze przez 7 dni.</li>
+  <li><strong>Małe grupy:</strong> po końcu tygodnia serwer zamienia kraj na „inne”, jeśli żaden wynik danej aplikacji nie ma tam trzech zgłoszeń. Liczy zgłoszenia, a nie telefony: po wyłączeniu i ponownym włączeniu licznika telefon może zgłosić to samo drugi raz. Pojedyncze zgłoszenie może zostać przy kraju, gdy inny wynik tej aplikacji ma trzy. Nie wiem, czyje jest.</li>
+  <li><strong>Kto to trzyma:</strong> serwer działa w firmie Cloudflare, która przechowuje dane na moje zlecenie. Baza licznika leży w Unii Europejskiej. Paczkę przyjmuje najpierw serwer Cloudflare blisko Twojego telefonu, a ten może stać poza Unią. Przy połączeniu Cloudflare dostaje Twój adres IP. Mój licznik go nie odczytuje i nie zapisuje w bazie.</li>
 </ul>
 
-<h3>Nie ma trackingu</h3>
-<p>Nie używamy Google Analytics, Firebase, Crashlytics, Facebook SDK, ani żadnego innego trackera. Identyfikator reklamowy <code>AD_ID</code> został <em>explicite</em> usunięty w pliku manifestu aplikacji.</p>
+<h3>Jak to wyłączyć</h3>
+<p>Wejdź w ustawienia apki i wyłącz „Pomóż naprawiać OrderPilota”. Apka nie zaczyna nowych wysyłek, przerywa trwającą i kasuje z telefonu wszystko, co zebrał licznik. Wynik, który serwer już dostał, może zostać policzony. To samo dzieje się po cofnięciu zgody na odczyt ekranu.</p>
+<p>Wyniki już dodane do sum zostają w nich do 13 miesięcy. Nie ma przy nich śladu, z którego telefonu przyszły, więc nie umiem ich odszukać ani odjąć.</p>
+<p>Samo „Zatrzymaj” nie wyłącza licznika i nie kasuje czekających wyników. Apka może je jeszcze wysłać. Wyłącznik nie dotyczy też danych, które wysyła biblioteka Google opisana niżej.</p>
 
-<h3>Nie ma kont</h3>
-<p>Brak logowania, rejestracji, hasła, adresu email. Aplikacja nie wie, że istniejesz i nigdy się nie dowie.</p>
-
-<h2>A co z danymi, które aplikacja widzi?</h2>
-
-<p>OrderPilot używa dwóch mechanizmów, aby wykryć oferty kurierskie:</p>
-
-<h3>1. Usługa dostępności (AccessibilityService)</h3>
-<p>System Android pozwala aplikacjom odczytywać tekst wyświetlany na ekranie innych aplikacji — mechanizm pierwotnie stworzony dla osób niewidomych (czytniki ekranu). OrderPilot używa go, aby zobaczyć tekst oferty wyświetlanej przez Uber, Wolt, Glovo lub Bolt Food.</p>
+<h2 id="google">Co trafia do Google</h2>
+<p>Tekst na zrzutach rozpoznaje biblioteka Google ML Kit. Robi to w telefonie, bez wysyłania obrazu i tekstu. Rusza dopiero po Twojej zgodzie, przy pierwszym odczytywanym zrzucie. Wysyła wtedy do Google dane techniczne, m.in.:</p>
 <ul>
-  <li><strong>Co aplikacja widzi:</strong> tekst oferty kurierskiej (np. „2.3 km, 8.20 zł, Gdańsk, 12 min").</li>
-  <li><strong>Czego aplikacja NIE widzi:</strong> nie przegląda historii przeglądarki, wiadomości, kontaktów ani zawartości innych aplikacji. Usługa aktywuje się wyłącznie na ekranach czterech wymienionych aplikacji kurierskich — poza nimi jest nieaktywna (filtr po <code>packageNames</code> w konfiguracji usługi).</li>
-  <li><strong>Co robi z odczytanym tekstem:</strong> analizuje (oblicza zł/h), wyświetla kolorową belkę nad ofertą, następnie zapomina.</li>
+  <li>producenta i model telefonu, wersję Androida i informację o układach, które przyspieszają obliczenia,</li>
+  <li>nazwę i wersję OrderPilota,</li>
+  <li>numer tej instalacji apki (odróżnia instalacje; Google podaje, że nie służy do ustalenia osoby ani telefonu),</li>
+  <li>format i rozmiar obrazu, rozmiar wyniku, ustawienia i wersję funkcji, czas działania, rodzaj zdarzenia i kody błędów.</li>
 </ul>
+<p>Google używa ich do sprawdzania, naprawiania i ulepszania biblioteki oraz do wykrywania nadużyć. Biblioteka może też łączyć się z Google po poprawki i informacje o zgodności telefonu. Google podaje, że przesyła te dane w sposób szyfrowany (HTTPS) i nie przekazuje ich innym firmom. Do mnie nie trafiają. Pełny opis po angielsku: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">lista danych ML Kit</a>.</p>
+<p>Nie da się wyłączyć samego wysyłania tych danych. Zgadzasz się na nie na ekranie „Pozwól odczytywać oferty”. Jeśli ich nie chcesz, cofnij zgodę na odczyt ekranu: apka przestanie używać tej biblioteki, ale belka nie będzie działać. Dane zebrane przed cofnięciem biblioteka może jeszcze wysłać. Apka odwołuje zaplanowaną wysyłkę, a przy następnym uruchomieniu kasuje to, co jeszcze czeka. Wysyłki, która już trwa, może nie zatrzymać.</p>
+<p>Apka ma uprawnienie do internetu dla tej biblioteki i dla licznika. Odczyt ofert i liczenie stawek działają bez internetu.</p>
 
-<h3>2. OCR — rozpoznawanie tekstu ze zrzutu ekranu</h3>
-<p>Gdy Uber albo Wolt nie udostępniają tekstu oferty przez Accessibility (bo korzystają z React Native, który nie buduje pełnego drzewa dostępności), OrderPilot wykonuje zrzut ekranu i rozpoznaje tekst lokalnie przy użyciu biblioteki Google ML Kit Text Recognition.</p>
+<h2>Sklep Play i oceny</h2>
+<p>Apka może poprosić Google o pokazanie okna z oceną. O tym, czy okno się pojawi, decyduje Google. Apka nie dowiaduje się, czy wystawisz ocenę.</p>
+<p>Jeśli napiszesz opinię w Sklepie Play, widzę jej treść, Twoją nazwę i podstawowe dane, np. model telefonu i wersję apki. Google pokazuje mi też zbiorcze statystyki, np. ile osób zainstalowało apkę i z jakiego linku, oraz raporty o awariach od osób, które włączyły w Androidzie wysyłanie danych diagnostycznych.</p>
+
+<h2>„Zgłoś problem”</h2>
+<p>Ten przycisk otwiera Twoją pocztę z gotową wiadomością: wersja apki i Androida, producent i model telefonu, język, stan apki i to, które pozwolenia ma. Możesz ją zmienić albo skasować. Dostanę ją dopiero, gdy ją wyślesz. Apka nic nie dołącza. Jeśli sam dodajesz zrzut ekranu, zakryj na nim dane klienta.</p>
+
+<h2>Co zostaje w telefonie</h2>
+<div class="scroll"><table>
+  <tr><th>Co</th><th>Co zawiera i jak długo zostaje</th></tr>
+  <tr><td>Ustawienia</td><td>Progi, filtry, język, wygląd i miejsce belki. Do tego informacja, czy apka prosiła już o ocenę i czy pokazała dymek po pierwszym schowaniu belki, a po aktualizacji z 1.1.0 także najwyżej trzy daty stuknięcia „Start” w tamtej wersji i informacja, że jej ekran powitalny masz za sobą. Zostają do wyczyszczenia danych apki albo odinstalowania.</td></tr>
+  <tr><td>Stan apki</td><td>Czy odczyt jest włączony, które kroki na początku masz za sobą, czy apka uzgodniła już swój język z ustawieniami telefonu, czy odczyt albo belka zawiodły i dla której aplikacji próg wzrósł po podpowiedzi. Przy ostrzeżeniu „Nie działa” apka pamięta też jego powód, kiedy zauważyła, że zniknęło, ile razy telefon był dotąd uruchamiany i kiedy ostatnio ją zaktualizowano. Kasuje to, gdy kłopot minie albo zatrzymasz odczyt. Osobno zapisuje się Twoja zgoda na odczyt ekranu, do czasu jej cofnięcia. Po aktualizacji apka może też pamiętać, ile razy jeszcze przypomni o nowej zgodzie i kiedy to sprawdzała. Kasuje to, gdy się zgodzisz. Reszta zostaje tak samo długo jak ustawienia.</td></tr>
+  <tr><td>Kraj i kolory ofert</td><td>Kraj, którego progów używa apka (z sieci komórkowej, karty SIM albo ustawień telefonu; apka nie korzysta z GPS, ale kraj sieci może wskazywać kraj, w którym jesteś), przy ofertach w euro także drugi kraj, na który apka może się przełączyć, i to, przy ilu ofertach go wykryła, waluta ostatniej oferty i to, czy każda z ostatnich 30 ofert w danej aplikacji i walucie była zielona. Bez kwot, dat i adresów. Osobno najwyżej trzy daty: dni, w których nad ofertą pokazała się belka z wynikiem. Służą tylko do tego, żeby raz poprosić o ocenę. Wszystko kasuje się po cofnięciu zgody.</td></tr>
+  <tr><td>Licznik</td><td>Tylko gdy włączysz „Pomóż naprawiać OrderPilota”: to, co opisuje <a href="#licznik">część o liczniku</a>, i daty potrzebne do wysyłki. Kasuje się po wyłączeniu licznika albo cofnięciu zgody.</td></tr>
+  <tr><td>Dziennik Androida</td><td>Techniczne wpisy, np. że belka się pokazała albo że w odczytanym tekście brakowało kwoty. Bez kwot, minut, kilometrów i adresów. Zwykłe aplikacje go nie odczytają, ale niektóre aplikacje systemowe mogą. O tym, kiedy wpisy znikną, decyduje Android.</td></tr>
+</table></div>
+<p>Jeśli używasz kopii zapasowej Androida, ustawienia mogą trafić na Twoje konto Google albo na nowy telefon. Reszta z tabeli do niej nie wchodzi, więc na nowym telefonie apka zapyta o zgodę od nowa.</p>
+
+<h2>Jak to zatrzymać i usunąć</h2>
 <ul>
-  <li><strong>Co aplikacja widzi:</strong> zawartość wizualna ekranu w momencie wystąpienia oferty.</li>
-  <li><strong>Co dalej robi:</strong> przycina dolne 30–60% ekranu (gdzie pokazywana jest oferta), wyciąga tekst, następnie zapomina zrzut.</li>
-  <li><strong>Czego NIE robi:</strong> zrzut ekranu nigdy nie opuszcza Twojego telefonu. Nie jest zapisywany, nie jest wysyłany, nie jest cachowany w pamięci trwałej.</li>
+  <li><strong>Przerwa:</strong> stuknij „Zatrzymaj”. Samo zamknięcie okna apki nie wyłącza odczytu. Jeśli zostawisz go włączonego, apka spróbuje wrócić do pracy także po ponownym uruchomieniu telefonu.</li>
+  <li><strong>Cofnięcie zgody:</strong> w ustawieniach apki wybierz „Cofnij zgodę na odczyt ekranu”. Odczyt kończy się od razu, a apka wyłącza swoją usługę ułatwień dostępu, jeśli jest połączona. Jeśli przełącznik w Androidzie nadal będzie włączony, wyłącz go ręcznie. Apka kasuje też zapisany kraj, walutę i kolory ofert oraz wszystko, co zebrał licznik. Progi i wygląd belki zostają.</li>
+  <li><strong>Sam licznik:</strong> w ustawieniach apki wyłącz „Pomóż naprawiać OrderPilota”. Belka działa dalej.</li>
+  <li><strong>Usunięcie danych:</strong> wyczyść dane apki albo ją odinstaluj. Krok po kroku: <a href="data-deletion.html">usunięcie danych</a>.</li>
 </ul>
-<p>ML Kit Text Recognition, którego używamy, realizuje przetwarzanie on-device (lokalnie na urządzeniu) zgodnie z dokumentacją Google. Nawet gdyby biblioteka próbowała wysłać dane, bez uprawnienia Internet nie jest to technicznie możliwe.</p>
+<p>Bez dostępu do ekranu apka nie pokaże stawek.</p>
 
-<h2>A logi diagnostyczne?</h2>
-<p>OrderPilot posiada wbudowany rotujący bufor logów diagnostycznych — ostatnie ok. 200 linii tekstowych opisujących co aplikacja robiła (wykryto ofertę X, parser zwrócił Y, itp.). Logi:</p>
-<ul>
-  <li>Są przechowywane wyłącznie na Twoim telefonie, w prywatnej pamięci aplikacji (inne aplikacje nie mają do nich dostępu).</li>
-  <li>Zostają usunięte gdy odinstalujesz aplikację.</li>
-  <li>Możesz je w dowolnej chwili wyeksportować (przycisk „Zapisz logi" w ustawieniach) — wówczas plik trafia do Twojej pamięci publicznej (katalog Pobrane) i to Ty decydujesz, co z nim zrobić (wysłać developerowi, usunąć).</li>
-</ul>
-<p>Logi mogą zawierać kwoty ofert oraz dystanse, które widziałeś. Nie zawierają danych osobowych, kontaktów, adresów klientów ani innych informacji pozwalających na identyfikację osób trzecich.</p>
-
-<h2>A moje ustawienia w aplikacji?</h2>
-<p>Ustawienia (progi kolorów opłacalności, język UI, pozycja belki overlay, preferencje użytkownika) są zapisywane w pamięci wewnętrznej Twojego telefonu za pomocą standardowego mechanizmu Android <code>SharedPreferences</code>. Są dostępne wyłącznie dla OrderPilot.</p>
-<p>Plik zawierający zgodę na politykę Prominent Disclosure (<code>order_pilot_disclosure.xml</code>) jest <strong>wykluczony</strong> z Android Auto Backup — oznacza to, że po przywróceniu telefonu z chmury użytkownik zostanie ponownie poproszony o akceptację informacji o wykorzystaniu usługi dostępności. Inne ustawienia mogą zostać przywrócone, jeśli masz włączone Android Auto Backup — to standardowy mechanizm Google, niezależny od aplikacji.</p>
-
-<h2>Google Play Services</h2>
-<p>Aplikacja nie wywołuje bezpośrednio Google Play Services. Jednak sam Google Play (sklep) może zbierać informacje, gdy pobierasz i instalujesz aplikację — to zachowanie poza kontrolą aplikacji, regulowane <a href="https://policies.google.com/privacy" rel="noopener">Polityką Prywatności Google</a>.</p>
-
-<h2>Zmiany w polityce</h2>
-<p>W przypadku aktualizacji niniejszej polityki, wersja i data poniżej zostaną zaktualizowane. Istotne zmiany (np. jeśli kiedykolwiek zaczęlibyśmy zbierać jakiekolwiek dane) zostaną ogłoszone w opisie aktualizacji aplikacji na Google Play Store oraz w samej aplikacji.</p>
+<h2>Strony internetowe</h2>
+<p>Ta strona i orderpilot.com.pl działają na serwerach GitHub Pages, także wtedy, gdy kalkulator jest wstawiony na innej stronie. GitHub zapisuje adresy IP odwiedzających ze względów bezpieczeństwa. Sam nie dodałem na nich ciasteczek ani narzędzi do statystyk. Liczby wpisane w kalkulatorze zostają w Twojej przeglądarce.</p>
 
 <h2>Kontakt</h2>
-<p>Masz pytanie? Znalazłeś coś niepokojącego? Chcesz o czymś porozmawiać?</p>
-<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a></p>
-<p>Odpowiadam osobiście — jestem jednoosobowym developerem, nie dużą firmą. Odpowiedź może zająć kilka dni.</p>
+<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Odpowiadam osobiście.</p>
 
 <hr>
 
-<h2>Sekcja prawna (RODO / GDPR)</h2>
+<h2>Część prawna (RODO)</h2>
 
 <h3>Administrator danych</h3>
-<p>Krzysztof Brzezinski, osoba fizyczna (niezarejestrowana działalność gospodarcza), kontakt: <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+<p>Krzysztof Brzezinski, twórca aplikacji OrderPilot, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
 
-<h3>Podstawa prawna przetwarzania</h3>
-<p>Ponieważ OrderPilot nie przetwarza żadnych danych osobowych poza urządzeniem użytkownika i nie przekazuje ich żadnemu podmiotowi trzeciemu, nie powstaje podstawa prawna przetwarzania w rozumieniu art. 6 RODO. Wszystkie operacje realizowane są lokalnie, pod wyłączną kontrolą użytkownika, który jest zarazem jedynym odbiorcą wyników analizy.</p>
+<h3>Po co i na jakiej podstawie</h3>
+<div class="scroll"><table>
+  <tr><th>Dane</th><th>Po co</th><th>Na jakiej zasadzie</th></tr>
+  <tr><td>Twoje dane z ekranu</td><td>Wyliczenie stawki i podpowiadanie progów w telefonie. Nie dostaję tych danych.</td><td>Twoja zgoda z ekranu „Pozwól odczytywać oferty” (art. 6 ust. 1 lit. a RODO). Cofniesz ją w ustawieniach apki. Cofnięcie nie podważa wcześniejszego odczytu.</td></tr>
+  <tr><td>Dane innych osób na ekranie, np. adres klienta</td><td>Rozpoznanie oferty w telefonie. Do niczego innego ich nie używam i ich nie dostaję.</td><td>Uzasadniony interes: odczytanie oferty, obok której te dane są (art. 6 ust. 1 lit. f RODO). Pochodzą z aplikacji kurierskiej albo z innego okna na ekranie. Apka ich nie zapisuje.</td></tr>
+  <tr><td>Wyniki licznika i adres IP przy ich wysyłce</td><td>Sprawdzenie, czy apka działa i gdzie trzeba ją naprawić</td><td>Twoja zgoda: włączasz „Pomóż naprawiać OrderPilota” (art. 6 ust. 1 lit. a RODO). Cofasz ją tym samym przełącznikiem. Cofnięcie działa na przyszłość i nie podważa wcześniejszej wysyłki.</td></tr>
+  <tr><td>Dane techniczne ML Kit</td><td>Działanie, naprawa i ulepszanie biblioteki, wykrywanie nadużyć</td><td>Twoja zgoda z tego samego ekranu (art. 6 ust. 1 lit. a RODO). Cofnięcie zgody zatrzymuje odczyt i razem z nim bibliotekę. Działa na przyszłość: dane zebrane wcześniej biblioteka może jeszcze wysłać.</td></tr>
+  <tr><td>Twój email, wiadomość i załączniki</td><td>Odpowiedź i naprawa błędu</td><td>Uzasadniony interes: załatwienie Twojej sprawy (art. 6 ust. 1 lit. f RODO)</td></tr>
+  <tr><td>Opinie, statystyki i raporty o awariach ze Sklepu Play</td><td>Naprawa błędów i odpowiedzi na opinie</td><td>Uzasadniony interes: poprawianie apki (art. 6 ust. 1 lit. f RODO)</td></tr>
+  <tr><td>Adres IP przy otwieraniu tej strony i orderpilot.com.pl</td><td>Wyświetlenie i ochrona stron</td><td>Uzasadniony interes: działające i bezpieczne strony (art. 6 ust. 1 lit. f RODO)</td></tr>
+</table></div>
+<p>Podanie danych jest dobrowolne. Apka nie podejmuje za Ciebie decyzji i nie tworzy Twojego profilu.</p>
 
-<h3>Cele przetwarzania</h3>
-<p>Lokalna analiza ofert kurierskich w czasie rzeczywistym, w celu wsparcia użytkownika w ocenie opłacalności (kalkulacja stawki zł/h) zlecenia. Aplikacja nie świadczy usługi doradztwa finansowego — wyniki mają wyłącznie charakter kalkulacyjny i poglądowy.</p>
+<h3>Kto dostaje dane</h3>
+<p>Google: dane techniczne ML Kit, oceny i opinie. Moja poczta działa w Gmailu, więc wiadomości do mnie też przechodzą przez Google. GitHub: adresy IP osób, które otwierają strony. Cloudflare: wyniki licznika, które przechowuje na moje zlecenie, i adres IP połączenia. Nie sprzedaję danych. W apce nie ma reklam.</p>
 
-<h3>Kategorie danych</h3>
-<table>
-  <tr><th>Kategoria</th><th>Opis</th></tr>
-  <tr><td>Dane widoczne dla aplikacji</td><td>Tekst oferty kurierskiej (kwota, dystans, czas, miasto) odczytany z ekranu aplikacji kurierskich Uber / Wolt / Glovo / Bolt Food.</td></tr>
-  <tr><td>Dane zapisywane lokalnie</td><td>Ustawienia użytkownika (progi, język, preferencje UI), rotujący bufor logów diagnostycznych.</td></tr>
-  <tr><td>Dane przekazywane na zewnątrz</td><td>Brak.</td></tr>
-</table>
-
-<h3>Odbiorcy danych</h3>
-<p>Brak. Dane nie opuszczają urządzenia użytkownika.</p>
-
-<h3>Czas przechowywania</h3>
+<h3>Dane poza Europejskim Obszarem Gospodarczym</h3>
+<p>Dane mogą trafić poza EOG, na przykład do USA. Firmy podają, na czym to opierają:</p>
 <ul>
-  <li>Logi diagnostyczne: rotujący bufor ok. 200 linii — starsze wpisy są automatycznie nadpisywane.</li>
-  <li>Ustawienia użytkownika: do momentu odinstalowania aplikacji lub ręcznego wyczyszczenia (Settings → Apps → OrderPilot → Storage → Clear data).</li>
+  <li><strong>Google:</strong> decyzje Komisji Europejskiej, w tym program ochrony danych UE-USA (Data Privacy Framework), a gdzie trzeba, standardowe klauzule umowne. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Opis Google</a>.</li>
+  <li><strong>GitHub:</strong> standardowe klauzule umowne i ten sam program. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Opis GitHuba</a> (po angielsku).</li>
+  <li><strong>Cloudflare:</strong> ten sam program, a gdyby przestał działać, standardowe klauzule umowne. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Umowa o przetwarzaniu danych</a> (po angielsku). Firma jest z USA. Baza licznika leży w UE, ale paczka i Twój adres IP mogą po drodze trafić na jej serwer poza UE.</li>
 </ul>
 
-<h3>Prawa użytkownika (RODO art. 15–22)</h3>
-<p>Ponieważ nie zbieramy danych osobowych w rozumieniu RODO, większość praw z art. 15–22 nie ma bezpośredniego zastosowania — nie istnieją dane, które moglibyśmy udostępnić, sprostować czy usunąć w naszych systemach (nie mamy żadnych systemów). Jeśli mimo to chcesz skorzystać z któregokolwiek z praw, napisz na powyższy adres email — odpowiem w terminie 30 dni.</p>
+<h3>Jak chronione są dane</h3>
+<p>Oferty są przetwarzane w telefonie i nie trafiają na mój serwer. Licznik wysyła wyniki tylko szyfrowanym połączeniem (HTTPS). Pliki apki są w jej własnym folderze. Dane ML Kit są według Google szyfrowane w drodze.</p>
 
-<h3>Przekazywanie danych poza EOG</h3>
-<p>Nie przekazujemy żadnych danych, również poza Europejski Obszar Gospodarczy.</p>
+<h3>Jak długo</h3>
+<ul>
+  <li>Dane w telefonie: jak w tabeli „Co zostaje w telefonie”.</li>
+  <li>Wyniki licznika na serwerze: 13 miesięcy, numery paczek tydzień lub dwa, a w kopiach technicznych do 7 dni dłużej.</li>
+  <li>Dane połączeń u Cloudflare: Cloudflare nie podaje okresu w swojej polityce prywatności.</li>
+  <li>Dane techniczne ML Kit: Google nie podaje okresu na stronach o tej bibliotece.</li>
+  <li>Opinie, statystyki i raporty o awariach: widzę je tak długo, jak Google pokazuje je w Konsoli Play.</li>
+  <li>Adresy IP u GitHuba: GitHub nie podaje okresu.</li>
+  <li>Wiadomości do mnie: do załatwienia sprawy albo do Twojej prośby o usunięcie.</li>
+</ul>
+
+<h3>Twoje prawa</h3>
+<p>Możesz poprosić o dostęp do swoich danych, ich poprawienie, usunięcie, ograniczenie albo przeniesienie. Dotyczy to danych, które mam i mogę przypisać do Ciebie, np. wiadomości i załączników. Napisz na adres powyżej, odpowiem najpóźniej w ciągu miesiąca. Nie mam wglądu w dane z Twojego telefonu ani w dane techniczne wysłane do Google, więc nie mogę ich u siebie odszukać. Nie umiem też wskazać, które wyniki licznika przyszły z Twojego telefonu.</p>
+<p><strong>Prawo do sprzeciwu.</strong> Gdy podstawą jest uzasadniony interes, możesz w każdej chwili zgłosić sprzeciw z powodu swojej szczególnej sytuacji. Wystarczy wiadomość na ten sam adres.</p>
+<p>Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) albo do urzędu w kraju UE, w którym mieszkasz.</p>
 
 <h3>Dzieci</h3>
-<p>Aplikacja jest przeznaczona dla kurierów zawodowych, w praktyce osób pełnoletnich. Nie zbieramy świadomie żadnych danych od osób poniżej 16 roku życia (ani powyżej — nie zbieramy niczego od nikogo).</p>
+<p>Apka jest dla pracujących kurierów. Nie kieruję jej do dzieci.</p>
 
-<h3>Skarga do organu nadzorczego</h3>
-<p>Jeśli uważasz, że Twoje prawa wynikające z RODO są naruszane, masz prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (UODO): <a href="https://uodo.gov.pl" rel="noopener">https://uodo.gov.pl</a>.</p>
+<h3>Zmiany</h3>
+<p>Gdy coś się zmieni, poprawię ten tekst oraz jego wersję i datę na dole.</p>
+
+<h3 id="wersja-110">Masz jeszcze wersję 1.1.0?</h3>
+<p>Zaktualizuj apkę, gdy tylko w sklepie będzie nowsza wersja. Do tego czasu pamiętaj, że wersja 1.1.0:</p>
+<ul>
+  <li>czyta Ubera i Wolta ze zrzutów ekranu, także gdy nie ma oferty, i nie zamalowuje na nich innych aplikacji,</li>
+  <li>zapisuje w telefonie dziennik z kwotami, minutami, kilometrami i nazwami aplikacji widocznych na ekranie,</li>
+  <li>reaguje też na Uber Eats dla zamawiających jedzenie,</li>
+  <li>wysyła do Google te same dane techniczne, ale nie mówi o tym na ekranie zgody,</li>
+  <li>nie ma przycisku do cofnięcia zgody. Odczyt kończy „Stop”, a dane usuwa odinstalowanie apki.</li>
+</ul>
+<p>Wersja 2.0 pyta o zgodę od nowa i przy uruchomieniu usuwa dostępne stare dzienniki i pliki po awarii.</p>
 
 <footer>
-  <p>Wersja polityki: 1.0 · Ostatnia aktualizacja: 21 kwietnia 2026</p>
-  <p><a href="data-deletion.html">Żądanie usunięcia danych</a> · <a href="privacy-policy-en.html">English version</a></p>
+  <p>Wersja polityki: 2.0 · Ostatnia aktualizacja: 29 grudnia 2026 · Dotyczy apki 2.0, a o 1.1.0 mówi ostatnia część</p>
+  <p><a href="data-deletion.html">Usunięcie danych</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenty</a></p>
 </footer>
 
 </body>

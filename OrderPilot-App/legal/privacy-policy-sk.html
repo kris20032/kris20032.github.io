@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zásady ochrany súkromia - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Jazyk: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Slovenčina</strong></nav>
+  <h1>Zásady ochrany súkromia</h1>
+  <p class="subtitle">OrderPilot - nezávislý nástroj pre kuriérov (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>V skratke:</strong>
+  <ul>
+    <li><strong>Číta obrazovku.</strong> Keď dáš súhlas a klepneš na „Spustiť“, OrderPilot hľadá ponuky v kuriérskych aplikáciách a počíta sadzbu. Robí to v telefóne. Po aktualizácii sa môže spustiť hneď, ako znova dáš súhlas.</li>
+    <li><strong>Neukladá a neodosiela ponuky.</strong> Platí to pre obsah ponúk aj pre snímky obrazovky.</li>
+    <li><strong>Google dostáva technické údaje.</strong> Knižnica Google, ktorá rozpoznáva text, posiela Googlu údaje o telefóne a o svojom fungovaní vrátane čísla inštalácie aplikácie.</li>
+    <li><strong>Môžeš zapnúť „Pomôž nám opravovať OrderPilot“.</strong> Aplikácia mi potom najviac raz denne pošle informáciu, či funguje a či číta ponuky z aplikácií Uber, Wolt, Glovo a Bolt Food, a krajinu SIM karty. Na začiatku je to vypnuté. <a href="#licznik">Čo presne posiela</a>.</li>
+    <li><strong>Zastavíš to ty.</strong> „Zastaviť“ ukončí čítanie. V nastaveniach aplikácie môžeš odvolať súhlas s čítaním obrazovky a vypnúť „Pomôž nám opravovať OrderPilot“.</li>
+  </ul>
+</div>
+
+<h2>Čo aplikácia číta z obrazovky</h2>
+<p>OrderPilot hľadá sumu, čas a vzdialenosť v ponukách z aplikácií Uber Driver, Wolt, Glovo a Bolt Food. Vo Wolte, Glove a Bolt Food kontroluje aj to, či sa objednávka platí v hotovosti. Pozerá sa aj, kde sú tlačidlá, aby ich lišta nezakryla. Zo sumy, času a vzdialenosti počíta odhadovanú sadzbu a ukazuje ju na lište. Pamätá si aj menu a farby posledných ponúk, aby zvolil hranice a navrhol ich zmenu.</p>
+<p>Používa službu dostupnosti Androidu. Prvýkrát začne až po tom, čo dáš súhlas na obrazovke „Povoľ čítanie ponúk“ a klepneš na „Spustiť“. Ak bolo čítanie zapnuté pred aktualizáciou, po novom súhlase sa môže obnoviť samo.</p>
+<p>Čo vidí:</p>
+<ul>
+  <li><strong>Okná kuriérskych aplikácií:</strong> celý text a popisy prvkov v okne a umiestnenie tlačidiel. Údaje o ponuke z toho vyberá v telefóne.</li>
+  <li><strong>Iné aplikácie:</strong> z ich okien číta len názov aplikácie a miesto na obrazovke. Pozerá sa tam približne každé 2 sekundy, aby vedel, či je navrchu ponuka.</li>
+  <li><strong>Android 11 a novší:</strong> v každej zo štyroch aplikácií najprv číta text okna. Snímku obrazovky urobí, keď v texte chýba ponuka alebo jej časť.</li>
+  <li><strong>Android 8, 9 a 10:</strong> telefón sa zvlášť opýta na zdieľanie celej obrazovky. Bez toho, alebo keď sa zdieľanie preruší, čítanie nefunguje v žiadnej zo štyroch aplikácií. Glovo a Bolt Food číta len z textu okna. Uber a Wolt tiež najprv z textu, a keď v ňom niečo chýba, z obrazu. Kým neklepneš na „Zastaviť“, berie jednotlivé snímky. Video nenatáča.</li>
+</ul>
+<p>Čo je dobré vedieť o snímkach:</p>
+<ul>
+  <li>Aplikácia ich robí len vtedy, keď je na obrazovke vidno kuriérsku aplikáciu. Môžu sa opakovať často, aj keď žiadna ponuka nie je.</li>
+  <li>Snímka zachytí celú obrazovku, takže na nej môže byť upozornenie alebo kúsok inej aplikácie. Skôr než aplikácia rozpozná text, vystrihne oblasť okna kuriérskej aplikácie a zamaľuje nájdené okná, ktoré ho zakrývajú.</li>
+  <li>Vrstvu cez celú alebo skoro celú obrazovku, napríklad filter svetla, aplikácia považuje za priehľadnú a nezamaľuje ju. To, čo je na nej vidno, tak môže na obraze zostať. Iné informácie môžu zostať aj vtedy, keď Android neukáže aplikácii všetky okná alebo sa obrazovka zmení. Text sa rozpoznáva v telefóne.</li>
+  <li>V okne kuriérskej aplikácie môžu byť údaje iných ľudí, napríklad adresa zákazníka. Aplikácia ich na výpočty nepotrebuje a neukladá ich.</li>
+  <li>Po prečítaní aplikácia snímku vymaže z pamäte. Do súboru ju neukladá. Text z posledných dvoch snímok však drží v pamäti telefónu, aby nerozpoznávala to isté dvakrát a šetrila batériu. Môže v ňom byť adresa viditeľná na obrazovke. Text zmizne, keď kuriérska aplikácia už nie je na obrazovke, obrazovka zhasne alebo zastavíš čítanie, zvyčajne asi do 2 sekúnd. Do súboru sa nedostane a nikam sa neposiela. Aby rozoznala novú ponuku od predchádzajúcej, pamätá si aplikácia aj poslednú ponuku z každej kuriérskej aplikácie, okrem iného sumu, čas, vzdialenosť a to, či sa platí v hotovosti. Pri Glove to môže byť aj prvý text pod sumou, napríklad názov podniku alebo adresa. Drží to len v pamäti telefónu, aj keď tá aplikácia už nie je na obrazovke. Nahradí to ďalšia ponuka a zmizne to najneskôr, keď odvoláš súhlas alebo telefón aplikáciu úplne ukončí. Ani to sa nedostane do súboru a nikam sa neposiela.</li>
+</ul>
+<p>OrderPilot sa neprihlasuje do tvojho kuriérskeho účtu. Za teba na nič nekliká, objednávky neprijíma ani neodmieta.</p>
+
+<h2 id="licznik">Čo posiela „Pomôž nám opravovať OrderPilot“</h2>
+<p>Je to počítadlo, ktoré mi hovorí, či aplikácia funguje a kde ponuky nečíta. Na začiatku je vypnuté. Zapínaš ho ty a bez neho aplikácia funguje rovnako.</p>
+<p>Keď ho zapneš, aplikácia najviac raz denne pošle na môj server:</p>
+<ul>
+  <li><strong>Tri kroky, každý raz od zapnutia:</strong> počítadlo zapnuté, prvá lišta na obrazovke, lišta na obrazovke najmenej týždeň po tej prvej.</li>
+  <li><strong>Výsledky zvlášť pre Uber, Wolt, Glovo a Bolt Food:</strong> lišta sa ukázala, aplikácia neprečítala najmenej polovicu zistených ponúk alebo za asi 30 minút kuriérskej aplikácie na obrazovke žiadnu nezistila. Za jeden deň môže vzniknúť viac ako jeden výsledok. Sú to orientačné údaje. Potvrdený výsledok aplikácia v tom istom týždni druhýkrát neposiela.</li>
+  <li><strong>Krajina SIM karty</strong> pri každom takom výsledku, napríklad Poľsko. Nezisťuje, kde si. Krajinu mimo zoznamu alebo chýbajúcu kartu posiela ako „iné“.</li>
+  <li><strong>Náhodné číslo balíka.</strong> Každý nový balík má iné. Keď aplikácia posiela ten istý balík znova, číslo zostáva rovnaké, aby ho server nezapočítal dvakrát.</li>
+</ul>
+<p>Výsledok obsahuje názov kuriérskej aplikácie, takže z neho vidno, že ju používaš. Zoznam iných aplikácií OrderPilot neposiela.</p>
+<p>Nič ďalšie do balíka nedáva. Nie je v ňom meno, adresa, sumy, snímka obrazovky, stále číslo inštalácie, model telefónu, verzia Androidu ani jazyk.</p>
+
+<h3>Kde to je a ako dlho</h3>
+<ul>
+  <li><strong>V telefóne:</strong> aplikácia počíta ponuky z aktuálneho dňa, neprečítané ponuky a čas kuriérskych aplikácií na obrazovke. Tieto čísla neposiela, posiela len výsledok. Záznam čaká na odoslanie až 7 dní a hotový balík na potvrdenie až ďalších 7. Potom ich aplikácia vymaže pri najbližšej kontrole, takže keď dlho nebeží, môžu zostať dlhšie.</li>
+  <li><strong>Na serveri:</strong> záznamy sa pripočítavajú do týždenných súčtov, napríklad „Poľsko, Wolt, lišta: 12“. Server neukladá, ktoré záznamy prišli spolu. Súčty vymaže po 13 mesiacoch a čísla balíkov po týždni alebo dvoch. Technické kópie databázy môžu zostať ešte 7 dní.</li>
+  <li><strong>Malé skupiny:</strong> po konci týždňa server nahradí krajinu slovom „iné“, ak tam žiadny výsledok danej aplikácie nemá tri hlásenia. Počíta hlásenia, nie telefóny: po vypnutí a novom zapnutí počítadla môže telefón nahlásiť to isté druhýkrát. Jednotlivé hlásenie môže pri krajine zostať, keď má iný výsledok tej istej aplikácie tri. Neviem, čie je.</li>
+  <li><strong>Kto to uchováva:</strong> server beží vo firme Cloudflare, ktorá údaje uchováva z môjho poverenia. Databáza počítadla je v Európskej únii. Balík najprv prijme server Cloudflare blízko tvojho telefónu a ten môže byť mimo Únie. Pri pripojení dostane Cloudflare tvoju IP adresu. Moje počítadlo ju nečíta a neukladá do databázy.</li>
+</ul>
+
+<h3>Ako to vypnúť</h3>
+<p>Otvor nastavenia aplikácie a vypni „Pomôž nám opravovať OrderPilot“. Aplikácia nezačne nové odosielanie, prebiehajúce preruší a vymaže z telefónu všetko, čo počítadlo nazbieralo. Výsledok, ktorý server už dostal, sa ešte môže započítať. To isté sa stane po odvolaní súhlasu s čítaním obrazovky.</p>
+<p>Výsledky už pripočítané do súčtov v nich zostanú až 13 mesiacov. Nič pri nich neukazuje, z ktorého telefónu prišli, takže ich neviem nájsť ani odpočítať.</p>
+<p>Samotné „Zastaviť“ počítadlo nevypne a čakajúce výsledky nevymaže. Aplikácia ich ešte môže poslať. Vypínač sa netýka ani údajov, ktoré posiela nižšie opísaná knižnica Google.</p>
+
+<h2 id="google">Čo ide do Googlu</h2>
+<p>Text na snímkach rozpoznáva knižnica Google ML Kit. Robí to v telefóne, obraz ani text neposiela. Spustí sa až po tvojom súhlase, pri prvej čítanej snímke. Vtedy pošle Googlu technické údaje, okrem iného:</p>
+<ul>
+  <li>výrobcu a model telefónu, verziu Androidu a informáciu o čipoch, ktoré zrýchľujú výpočty,</li>
+  <li>názov a verziu OrderPilotu,</li>
+  <li>číslo tejto inštalácie aplikácie (rozlišuje inštalácie; Google uvádza, že neslúži na určenie osoby ani telefónu),</li>
+  <li>formát a veľkosť obrazu, veľkosť výsledku, nastavenia a verziu funkcie, čas behu, typ udalosti a kódy chýb.</li>
+</ul>
+<p>Google ich používa na kontrolu, opravy a vylepšovanie knižnice a na odhaľovanie zneužitia. Knižnica sa môže spojiť s Googlom aj kvôli opravám a informáciám o kompatibilite telefónu. Google uvádza, že tieto údaje posiela šifrovane (HTTPS) a neodovzdáva ich iným firmám. Ku mne sa nedostanú. Úplný opis v angličtine: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">zoznam údajov ML Kit</a>.</p>
+<p>Samotné posielanie týchto údajov sa nedá vypnúť. Súhlasíš s ním na obrazovke „Povoľ čítanie ponúk“. Ak ho nechceš, odvolaj súhlas s čítaním obrazovky: aplikácia prestane túto knižnicu používať, ale lišta nebude fungovať. Údaje nazbierané pred odvolaním môže knižnica ešte poslať. Aplikácia naplánované posielanie zruší a pri najbližšom spustení vymaže to, čo ešte čaká. Posielanie, ktoré už prebieha, sa jej nemusí podariť zastaviť.</p>
+<p>Aplikácia má povolenie na internet kvôli tejto knižnici a kvôli počítadlu. Čítanie ponúk a výpočet sadzieb fungujú bez internetu.</p>
+
+<h2>Google Play a hodnotenia</h2>
+<p>Aplikácia môže požiadať Google, aby ukázal okno s hodnotením. O tom, či sa okno objaví, rozhoduje Google. Aplikácia sa nedozvie, či hodnotenie dáš.</p>
+<p>Ak napíšeš recenziu v Google Play, vidím jej obsah, tvoje meno a základné údaje, napríklad model telefónu a verziu aplikácie. Google mi ukazuje aj súhrnné štatistiky, napríklad koľko ľudí si aplikáciu nainštalovalo a z akého odkazu, a hlásenia o pádoch od ľudí, ktorí v Androide zapli odosielanie diagnostických údajov.</p>
+
+<h2>„Nahlásiť problém“</h2>
+<p>Toto tlačidlo otvorí tvoj e-mail s pripravenou správou: verzia aplikácie a Androidu, výrobca a model telefónu, jazyk, stav aplikácie a to, ktoré povolenia má. Môžeš ju zmeniť alebo vymazať. Dostanem ju, až keď ju odošleš. Aplikácia nič neprikladá. Ak pridáš vlastnú snímku obrazovky, zakry na nej údaje zákazníka.</p>
+
+<h2>Čo zostáva v telefóne</h2>
+<div class="scroll"><table>
+  <tr><th>Čo</th><th>Čo obsahuje a ako dlho zostáva</th></tr>
+  <tr><td>Nastavenia</td><td>Hranice, filtre, jazyk, vzhľad a umiestnenie lišty. K tomu informácia, či aplikácia už požiadala o hodnotenie a či ukázala tip po prvom skrytí lišty, a po aktualizácii z 1.1.0 aj najviac tri dátumy klepnutia na „Spustiť“ v tej verzii a záznam, že máš jej úvodnú obrazovku za sebou. Zostávajú, kým nevymažeš dáta aplikácie alebo ju neodinštaluješ.</td></tr>
+  <tr><td>Stav aplikácie</td><td>Či je čítanie zapnuté, ktoré úvodné kroky máš za sebou, či aplikácia už zladila svoj jazyk s nastaveniami telefónu, či čítanie alebo lišta zlyhali a pri ktorej aplikácii sa po odporúčaní zvýšila hranica. Pri upozornení „Nefunguje“ si aplikácia pamätá aj dôvod, kedy si všimla, že upozornenie zmizlo, koľkokrát bol telefón dovtedy spustený a kedy bola aplikácia naposledy aktualizovaná. Vymaže to, keď problém pominie alebo čítanie zastavíš. Zvlášť sa ukladá tvoj súhlas s čítaním obrazovky, kým ho neodvoláš. Po aktualizácii si aplikácia môže pamätať aj to, koľkokrát ti ešte pripomenie nový súhlas a kedy to kontrolovala. Vymaže to, keď dáš súhlas. Zvyšok zostáva rovnako dlho ako nastavenia.</td></tr>
+  <tr><td>Krajina a farby ponúk</td><td>Krajina, ktorej hranice aplikácia používa (podľa mobilnej siete, SIM karty alebo nastavení telefónu; aplikácia nepoužíva GPS, ale krajina siete môže ukazovať krajinu, v ktorej si), pri ponukách v eurách aj druhá krajina, na ktorú môže aplikácia prejsť, a pri koľkých ponukách ju zistila, mena poslednej ponuky a to, či každá z posledných 30 ponúk v danej aplikácii a mene bola zelená. Bez súm, dátumov a adries. Osobitne najviac tri dátumy: dni, keď sa nad ponukou ukázala lišta s výsledkom. Slúžia len na to, aby aplikácia raz požiadala o hodnotenie. Všetko sa vymaže po odvolaní súhlasu.</td></tr>
+  <tr><td>Počítadlo</td><td>Len keď zapneš „Pomôž nám opravovať OrderPilot“: to, čo opisuje <a href="#licznik">časť o počítadle</a>, a časové údaje potrebné na odoslanie. Vymaže sa po vypnutí počítadla alebo odvolaní súhlasu.</td></tr>
+  <tr><td>Denník Androidu</td><td>Technické záznamy, napríklad že sa lišta ukázala alebo že v prečítanom texte chýbala suma. Bez súm, minút, kilometrov a adries. Bežné aplikácie ho neprečítajú, ale niektoré systémové aplikácie môžu. O tom, kedy záznamy zmiznú, rozhoduje Android.</td></tr>
+</table></div>
+<p>Ak používaš zálohovanie Androidu, nastavenia sa môžu dostať do tvojho účtu Google alebo do nového telefónu. Zvyšok z tabuľky do zálohy nepatrí, takže v novom telefóne sa aplikácia na súhlas opýta znova.</p>
+
+<h2>Ako to zastaviť a vymazať</h2>
+<ul>
+  <li><strong>Prestávka:</strong> klepni na „Zastaviť“. Samotné zatvorenie okna aplikácie čítanie nevypne. Ak ho necháš zapnuté, aplikácia sa pokúsi pokračovať aj po reštarte telefónu.</li>
+  <li><strong>Odvolanie súhlasu:</strong> v nastaveniach aplikácie vyber „Odvolať súhlas s čítaním obrazovky“. Čítanie sa skončí hneď a aplikácia vypne svoju službu dostupnosti, ak je pripojená. Ak prepínač v Androide zostane zapnutý, vypni ho ručne. Aplikácia vymaže aj uloženú krajinu, menu a farby ponúk aj všetko, čo nazbieralo počítadlo. Hranice a vzhľad lišty zostanú.</li>
+  <li><strong>Len počítadlo:</strong> v nastaveniach aplikácie vypni „Pomôž nám opravovať OrderPilot“. Lišta funguje ďalej.</li>
+  <li><strong>Vymazanie údajov:</strong> vymaž dáta aplikácie alebo ju odinštaluj. Krok za krokom: <a href="data-deletion.html#en">vymazanie údajov</a> (po anglicky).</li>
+</ul>
+<p>Bez prístupu k obrazovke aplikácia sadzby neukáže.</p>
+
+<h2>Webové stránky</h2>
+<p>Táto stránka a orderpilot.com.pl bežia na serveroch GitHub Pages, aj keď je kalkulačka vložená na inom webe. GitHub z bezpečnostných dôvodov ukladá IP adresy návštevníkov. Ja sám som na ne nepridal cookies ani nástroje na štatistiky. Čísla zadané do kalkulačky zostávajú v tvojom prehliadači.</p>
+
+<h2>Kontakt</h2>
+<p><strong>E-mail:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Odpovedám osobne.</p>
+
+<hr>
+
+<h2>Právna časť (GDPR)</h2>
+
+<h3>Prevádzkovateľ údajov</h3>
+<p>Krzysztof Brzezinski, autor aplikácie OrderPilot, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Prečo a na akom základe</h3>
+<div class="scroll"><table>
+  <tr><th>Údaje</th><th>Prečo</th><th>Na akom základe</th></tr>
+  <tr><td>Tvoje údaje z obrazovky</td><td>Výpočet sadzby a navrhovanie hraníc v telefóne. Tieto údaje nedostávam.</td><td>Tvoj súhlas z obrazovky „Povoľ čítanie ponúk“ (článok 6 ods. 1 písm. a) GDPR). Odvoláš ho v nastaveniach aplikácie. Odvolanie nemá vplyv na skoršie čítanie.</td></tr>
+  <tr><td>Údaje iných ľudí na obrazovke, napríklad adresa zákazníka</td><td>Rozpoznanie ponuky v telefóne. Na nič iné ich nepoužívam a nedostávam ich.</td><td>Oprávnený záujem: prečítanie ponuky, vedľa ktorej tieto údaje sú (článok 6 ods. 1 písm. f) GDPR). Pochádzajú z kuriérskej aplikácie alebo z iného okna na obrazovke. Aplikácia ich neukladá.</td></tr>
+  <tr><td>Výsledky počítadla a IP adresa pri ich odosielaní</td><td>Zistenie, či aplikácia funguje a kde ju treba opraviť</td><td>Tvoj súhlas: zapneš „Pomôž nám opravovať OrderPilot“ (článok 6 ods. 1 písm. a) GDPR). Odvoláš ho tým istým prepínačom. Odvolanie platí do budúcna a nemá vplyv na skoršie odosielanie.</td></tr>
+  <tr><td>Technické údaje ML Kit</td><td>Fungovanie, opravy a vylepšovanie knižnice, odhaľovanie zneužitia</td><td>Tvoj súhlas z tej istej obrazovky (článok 6 ods. 1 písm. a) GDPR). Odvolanie súhlasu zastaví čítanie a s ním aj knižnicu. Platí do budúcna: údaje nazbierané skôr môže knižnica ešte poslať.</td></tr>
+  <tr><td>Tvoj e-mail, správa a prílohy</td><td>Odpoveď a oprava chyby</td><td>Oprávnený záujem: vybavenie tvojej záležitosti (článok 6 ods. 1 písm. f) GDPR)</td></tr>
+  <tr><td>Recenzie, štatistiky a hlásenia o pádoch z Google Play</td><td>Oprava chýb a odpovede na recenzie</td><td>Oprávnený záujem: vylepšovanie aplikácie (článok 6 ods. 1 písm. f) GDPR)</td></tr>
+  <tr><td>IP adresa pri otvorení tejto stránky a orderpilot.com.pl</td><td>Zobrazenie a ochrana stránok</td><td>Oprávnený záujem: funkčné a bezpečné stránky (článok 6 ods. 1 písm. f) GDPR)</td></tr>
+</table></div>
+<p>Poskytnutie údajov je dobrovoľné. Aplikácia za teba nerozhoduje a nevytvára tvoj profil.</p>
+
+<h3>Kto údaje dostáva</h3>
+<p>Google: technické údaje ML Kit, hodnotenia a recenzie. Moja pošta beží na Gmaile, takže aj správy pre mňa prechádzajú cez Google. GitHub: IP adresy ľudí, ktorí stránky otvárajú. Cloudflare: výsledky počítadla, ktoré uchováva z môjho poverenia, a IP adresa pripojenia. Údaje nepredávam. V aplikácii nie sú reklamy.</p>
+
+<h3>Údaje mimo Európskeho hospodárskeho priestoru</h3>
+<p>Údaje sa môžu dostať mimo EHP, napríklad do USA. Firmy uvádzajú, o čo to opierajú:</p>
+<ul>
+  <li><strong>Google:</strong> rozhodnutia Európskej komisie vrátane rámca pre ochranu osobných údajov medzi EÚ a USA (Data Privacy Framework), a kde treba, štandardné zmluvné doložky. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Opis Googlu</a>.</li>
+  <li><strong>GitHub:</strong> štandardné zmluvné doložky a ten istý rámec. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Opis GitHubu</a> (po anglicky).</li>
+  <li><strong>Cloudflare:</strong> ten istý rámec, a keby prestal platiť, štandardné zmluvné doložky. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Zmluva o spracúvaní údajov</a> (po anglicky). Firma je z USA. Databáza počítadla je v EÚ, ale balík a tvoja IP adresa sa cestou môžu dostať na jej server mimo EÚ.</li>
+</ul>
+
+<h3>Ako sú údaje chránené</h3>
+<p>Ponuky sa spracúvajú v telefóne a na môj server sa nedostanú. Počítadlo posiela výsledky len šifrovaným pripojením (HTTPS). Súbory aplikácie sú v jej vlastnom priečinku. Údaje ML Kit sú podľa Googlu pri prenose šifrované.</p>
+
+<h3>Ako dlho</h3>
+<ul>
+  <li>Údaje v telefóne: ako v tabuľke „Čo zostáva v telefóne“.</li>
+  <li>Výsledky počítadla na serveri: 13 mesiacov, čísla balíkov týždeň alebo dva, v technických kópiách až o 7 dní dlhšie.</li>
+  <li>Údaje o pripojení v Cloudflare: Cloudflare vo svojich zásadách ochrany osobných údajov dobu neuvádza.</li>
+  <li>Technické údaje ML Kit: Google na stránkach o tejto knižnici dobu neuvádza.</li>
+  <li>Recenzie, štatistiky a hlásenia o pádoch: vidím ich tak dlho, ako ich Google ukazuje v Konzole Play.</li>
+  <li>IP adresy v GitHube: GitHub dobu neuvádza.</li>
+  <li>Správy pre mňa: do vybavenia záležitosti alebo do tvojej žiadosti o vymazanie.</li>
+</ul>
+
+<h3>Tvoje práva</h3>
+<p>Môžeš požiadať o prístup k svojim údajom, ich opravu, vymazanie, obmedzenie alebo prenos. Týka sa to údajov, ktoré mám a viem ich priradiť k tebe, napríklad správ a príloh. Napíš na adresu vyššie, odpoviem najneskôr do mesiaca. Nevidím údaje v tvojom telefóne ani technické údaje poslané Googlu, takže ich u seba nemôžem vyhľadať. Neviem ani určiť, ktoré výsledky počítadla prišli z tvojho telefónu.</p>
+<p><strong>Právo namietať.</strong> Keď je základom oprávnený záujem, môžeš kedykoľvek namietať z dôvodov týkajúcich sa tvojej konkrétnej situácie. Stačí správa na tú istú adresu.</p>
+<p>Môžeš tiež podať sťažnosť predsedovi poľského Úradu na ochranu osobných údajov (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) alebo úradu v krajine EÚ, kde bývaš.</p>
+
+<h3>Deti</h3>
+<p>Aplikácia je pre pracujúcich kuriérov. Nie je určená deťom.</p>
+
+<h3>Zmeny</h3>
+<p>Keď sa niečo zmení, opravím tento text, jeho verziu aj dátum dole.</p>
+
+<h3 id="wersja-110">Máš ešte verziu 1.1.0?</h3>
+<p>Aktualizuj aplikáciu, hneď ako bude v obchode novšia verzia. Dovtedy pamätaj, že verzia 1.1.0:</p>
+<ul>
+  <li>číta Uber a Wolt zo snímok obrazovky, aj keď žiadna ponuka nie je, a nezamaľúva na nich iné aplikácie,</li>
+  <li>ukladá v telefóne denník so sumami, minútami, kilometrami a názvami aplikácií viditeľných na obrazovke,</li>
+  <li>reaguje aj na Uber Eats pre ľudí, ktorí si objednávajú jedlo,</li>
+  <li>posiela Googlu tie isté technické údaje, ale na obrazovke so súhlasom o tom nehovorí,</li>
+  <li>nemá tlačidlo na odvolanie súhlasu. Čítanie ukončí „Stop“ a údaje vymaže odinštalovanie aplikácie.</li>
+</ul>
+<p>Verzia 2.0 sa na súhlas opýta znova a pri spustení vymaže dostupné staré denníky a súbory po pádoch.</p>
+
+<footer>
+  <p>Verzia zásad: 2.0 · Posledná aktualizácia: 2026-12-29 · Platí pre aplikáciu 2.0, o verzii 1.1.0 je posledná časť</p>
+  <p><a href="data-deletion.html#en">Vymazanie údajov</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenty</a></p>
+</footer>
+
+</body>
+</html>

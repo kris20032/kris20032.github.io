@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privātuma politika - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Valoda: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Latviešu</strong></nav>
+  <h1>Privātuma politika</h1>
+  <p class="subtitle">OrderPilot - neatkarīgs rīks kurjeriem (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>Īsumā:</strong>
+  <ul>
+    <li><strong>Lasa ekrānu.</strong> Kad dod piekrišanu un nospied “Sākt”, OrderPilot meklē piedāvājumus kurjeru lietotnēs un aprēķina likmi. To tas dara telefonā. Pēc atjauninājuma tas var sākt uzreiz, kad atkal dod piekrišanu.</li>
+    <li><strong>Nesaglabā piedāvājumus failā un nesūta tos.</strong> Tas attiecas uz piedāvājumu saturu un ekrāna attēlu.</li>
+    <li><strong>Google saņem tehniskus datus.</strong> Google bibliotēka, kas atpazīst tekstu, sūta Google datus par telefonu un savu darbību, arī lietotnes instalācijas numuru.</li>
+    <li><strong>Tu vari ieslēgt “Palīdzi labot OrderPilot”.</strong> Tad lietotne ne biežāk kā reizi dienā sūta man informāciju, vai tā darbojas un vai lasa Uber, Wolt, Glovo un Bolt Food piedāvājumus, kā arī SIM kartes valsti. Sākumā tas ir izslēgts. <a href="#licznik">Ko tieši tā sūta</a>.</li>
+    <li><strong>Tu to apturi.</strong> “Apturēt” beidz lasīšanu. Lietotnes iestatījumos vari atsaukt piekrišanu ekrāna lasīšanai un izslēgt “Palīdzi labot OrderPilot”.</li>
+  </ul>
+</div>
+
+<h2>Ko lietotne lasa ekrānā</h2>
+<p>OrderPilot meklē summu, laiku un attālumu Uber Driver, Wolt, Glovo un Bolt Food piedāvājumos. Lietotnēs Wolt, Glovo un Bolt Food tas pārbauda arī to, vai par pasūtījumu maksā skaidrā naudā. Tas skatās arī, kur ir pogas, lai josla tās neaizsegtu. No summas, laika un attāluma tas aprēķina aptuveno likmi un rāda to joslā. Tas atceras arī pēdējo piedāvājumu valūtu un krāsas, lai izvēlētos robežas un ieteiktu tās mainīt.</p>
+<p>Tas izmanto Android pieejamības pakalpojumu. Pirmo reizi tas sāk tikai tad, kad dod piekrišanu ekrānā “Atļauj lasīt piedāvājumus” un nospied “Sākt”. Ja lasīšana bija ieslēgta pirms atjauninājuma, pēc jaunās piekrišanas tā var turpināties pati.</p>
+<p>Ko tas redz:</p>
+<ul>
+  <li><strong>Kurjeru lietotņu logus:</strong> visu tekstu un elementu aprakstus logā, kā arī pogu vietu. Piedāvājuma datus no tā atlasa telefonā.</li>
+  <li><strong>Citas lietotnes:</strong> no to logiem lasa tikai lietotnes nosaukumu un vietu ekrānā. To pārbauda aptuveni ik pēc 2 sekundēm, lai zinātu, vai piedāvājums ir virspusē.</li>
+  <li><strong>Android 11 un jaunāka versija:</strong> katrā no četrām lietotnēm vispirms lasa loga tekstu. Ekrāna attēlu uzņem, ja tekstā trūkst piedāvājuma vai tā daļas.</li>
+  <li><strong>Android 8, 9 un 10:</strong> telefons atsevišķi jautā par visa ekrāna kopīgošanu. Bez tās vai tad, ja kopīgošana pārtrūkst, lasīšana nedarbojas nevienā no četrām lietotnēm. Glovo un Bolt Food lietotne lasa tikai no loga teksta. Arī Uber un Wolt vispirms no teksta, bet, ja tajā kaut kā trūkst, - no attēla. Kamēr nenospied “Apturēt”, tā ņem atsevišķus kadrus. Video tā neieraksta.</li>
+</ul>
+<p>Ko ir labi zināt par attēliem:</p>
+<ul>
+  <li>Lietotne tos uzņem tikai tad, kad ekrānā ir redzama kurjeru lietotne. Tie var bieži atkārtoties, arī tad, kad piedāvājuma nav.</li>
+  <li>Attēlā ir viss ekrāns, tāpēc tajā var būt paziņojums vai citas lietotnes daļa. Pirms teksta atpazīšanas lietotne izgriež kurjeru lietotnes loga laukumu un aizkrāso atrastos logus, kas to aizsedz.</li>
+  <li>Slāni pār visu vai gandrīz visu ekrānu, piemēram, gaismas filtru, lietotne uzskata par caurspīdīgu un neaizkrāso. Tāpēc tas, kas tajā redzams, var palikt attēlā. Cita informācija var palikt arī tad, ja Android neparāda lietotnei visus logus vai ekrāns mainās. Teksts tiek atpazīts telefonā.</li>
+  <li>Kurjeru lietotnes logā var būt citu cilvēku dati, piemēram, klienta adrese. Lietotnei tie aprēķinam nav vajadzīgi, un tā tos nesaglabā failā.</li>
+  <li>Pēc nolasīšanas lietotne izdzēš attēlu no atmiņas. Failā to nesaglabā. Tomēr tekstu no pēdējiem diviem attēliem tā patur telefona atmiņā, lai neatpazītu vienu un to pašu divreiz un taupītu akumulatoru. Tajā var būt ekrānā redzama adrese. Teksts pazūd, kad kurjeru lietotnes vairs nav ekrānā, ekrāns nodziest vai tu apturi lasīšanu, parasti aptuveni 2 sekunžu laikā. Failā tas nenonāk un netiek nosūtīts. Lai atšķirtu jaunu piedāvājumu no iepriekšējā, lietotne atceras arī pēdējo piedāvājumu no katras kurjeru lietotnes, tostarp summu, laiku, attālumu un to, vai maksā skaidrā naudā. Lietotnē Glovo tas var būt arī pirmais teksts zem summas, piemēram, iestādes nosaukums vai adrese. To tā patur tikai telefona atmiņā, arī tad, kad šīs kurjeru lietotnes vairs nav ekrānā. To aizstāj nākamais piedāvājums, un tas pazūd vēlākais tad, kad atsauc piekrišanu vai telefons pilnībā aizver lietotni. Arī tas nenonāk failā un netiek nosūtīts.</li>
+</ul>
+<p>OrderPilot neielogojas tavā kurjera kontā. Tas neko nespiež tavā vietā, nepieņem un nenoraida pasūtījumus.</p>
+
+<h2 id="licznik">Ko sūta “Palīdzi labot OrderPilot”</h2>
+<p>Tas ir skaitītājs, kas man parāda, vai lietotne darbojas un kur tā nenolasa piedāvājumus. Sākumā tas ir izslēgts. To ieslēdz tu, un bez tā lietotne darbojas tāpat.</p>
+<p>Kad to ieslēdz, lietotne ne biežāk kā reizi dienā sūta uz manu serveri:</p>
+<ul>
+  <li><strong>Trīs soļus, katru vienu reizi kopš ieslēgšanas:</strong> skaitītājs ieslēgts, pirmā josla ekrānā, josla ekrānā vismaz nedēļu pēc šīs pirmās.</li>
+  <li><strong>Rezultātus atsevišķi par Uber, Wolt, Glovo un Bolt Food:</strong> josla parādījās, lietotne nenolasīja vismaz pusi no pamanītajiem piedāvājumiem vai aptuveni 30 minūtēs, kad kurjeru lietotne bija ekrānā, nepamanīja nevienu. Vienā dienā var rasties vairāk nekā viens rezultāts. Tie ir aptuveni dati. Apstiprinātu rezultātu lietotne tajā pašā nedēļā otrreiz nesūta.</li>
+  <li><strong>SIM kartes valsti</strong> pie katra šāda rezultāta, piemēram, Polija. Tā nepārbauda, kur tu esi. Valsti, kuras nav sarakstā, vai kartes trūkumu sūta kā “cita”.</li>
+  <li><strong>Nejaušu paketes numuru.</strong> Katrai jaunai paketei ir cits. Ja lietotne to pašu paketi sūta vēlreiz, numurs paliek tas pats, lai serveris to nesaskaitītu divreiz.</li>
+</ul>
+<p>Rezultātā ir kurjeru lietotnes nosaukums, tāpēc no tā redzams, ka tu to lieto. Citu lietotņu sarakstu OrderPilot nesūta.</p>
+<p>Neko citu tā paketē neieliek. Tajā nav vārda, adreses, summu, ekrāna attēla, pastāvīga instalācijas numura, telefona modeļa, Android versijas un valodas.</p>
+
+<h3>Kur tas glabājas un cik ilgi</h3>
+<ul>
+  <li><strong>Telefonā:</strong> lietotne skaita pašreizējās dienas piedāvājumus, nenolasītos piedāvājumus un kurjeru lietotņu laiku ekrānā. Šos skaitļus tā nesūta, sūta tikai rezultātu. Ieraksts gaida sūtīšanu līdz 7 dienām, bet gatava pakete apstiprinājumu - vēl līdz 7. Pēc tam lietotne tos izdzēš nākamajā pārbaudē, tāpēc, ja tā ilgi nedarbojas, tie var palikt ilgāk.</li>
+  <li><strong>Serverī:</strong> ieraksti tiek pieskaitīti nedēļas summām, piemēram, “Polija, Wolt, josla: 12”. Serveris nesaglabā, kuri ieraksti atnāca kopā. Summas tas izdzēš pēc 13 mēnešiem, bet pakešu numurus pēc nedēļas vai divām. Datubāzes tehniskās kopijas var palikt vēl 7 dienas.</li>
+  <li><strong>Mazas grupas:</strong> pēc nedēļas beigām serveris valsti aizstāj ar “cita”, ja tur nevienam attiecīgās lietotnes rezultātam nav trīs ziņojumu. Tas skaita ziņojumus, nevis telefonus: pēc skaitītāja izslēgšanas un atkārtotas ieslēgšanas telefons to pašu var paziņot otrreiz. Atsevišķs ziņojums var palikt pie valsts, ja citam šīs lietotnes rezultātam ir trīs. Es nezinu, kura tas ir.</li>
+  <li><strong>Kas to glabā:</strong> serveris darbojas uzņēmumā Cloudflare, kas datus glabā manā uzdevumā. Skaitītāja datubāze atrodas Eiropas Savienībā. Paketi vispirms saņem Cloudflare serveris tava telefona tuvumā, un tas var atrasties ārpus Savienības. Savienojoties Cloudflare saņem tavu IP adresi. Mans skaitītājs to nenolasa un nesaglabā datubāzē.</li>
+</ul>
+
+<h3>Kā to izslēgt</h3>
+<p>Atver lietotnes iestatījumus un izslēdz “Palīdzi labot OrderPilot”. Lietotne nesāk jaunu sūtīšanu, pārtrauc notiekošo un izdzēš no telefona visu, ko savācis skaitītājs. Rezultāts, ko serveris jau saņēmis, vēl var tikt saskaitīts. Tas pats notiek pēc piekrišanas atsaukšanas ekrāna lasīšanai.</p>
+<p>Summām jau pieskaitītie rezultāti tajās paliek līdz 13 mēnešiem. Nekas nerāda, no kura telefona tie atnāca, tāpēc nevaru tos atrast vai atņemt.</p>
+<p>“Apturēt” vien skaitītāju neizslēdz un gaidošos rezultātus neizdzēš. Lietotne tos vēl var nosūtīt. Slēdzis neattiecas arī uz datiem, ko sūta tālāk aprakstītā Google bibliotēka.</p>
+
+<h2 id="google">Kas nonāk pie Google</h2>
+<p>Tekstu attēlos atpazīst bibliotēka Google ML Kit. To tā dara telefonā, nesūtot attēlu un tekstu. Tā sāk darboties tikai pēc tavas piekrišanas, pie pirmā nolasītā attēla. Tad tā sūta Google tehniskus datus, tostarp:</p>
+<ul>
+  <li>telefona ražotāju un modeli, Android versiju un datus par mikroshēmām, kas paātrina aprēķinus,</li>
+  <li>OrderPilot nosaukumu un versiju,</li>
+  <li>šīs lietotnes instalācijas numuru (tas atšķir instalācijas; Google norāda, ka tas nav paredzēts cilvēka vai telefona noteikšanai),</li>
+  <li>attēla formātu un izmēru, rezultāta izmēru, funkcijas iestatījumus un versiju, darbības laiku, notikuma veidu un kļūdu kodus.</li>
+</ul>
+<p>Google tos izmanto bibliotēkas pārbaudei, labošanai un uzlabošanai, kā arī ļaunprātīgas izmantošanas atklāšanai. Bibliotēka var sazināties ar Google arī labojumu un telefona saderības informācijas dēļ. Google norāda, ka šos datus sūta šifrētus (HTTPS) un nenodod citiem uzņēmumiem. Pie manis tie nenonāk. Pilns apraksts angļu valodā: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kit datu saraksts</a>.</p>
+<p>Pašu šo datu sūtīšanu nevar izslēgt. Piekrišanu tai dod ekrānā “Atļauj lasīt piedāvājumus”. Ja to nevēlies, atsauc piekrišanu ekrāna lasīšanai: lietotne vairs neizmantos šo bibliotēku, bet josla nedarbosies. Datus, kas savākti pirms atsaukšanas, bibliotēka vēl var nosūtīt. Lietotne atceļ ieplānoto sūtīšanu un nākamajā palaišanas reizē izdzēš to, kas vēl gaida. Sūtīšanu, kas jau notiek, tā, iespējams, nevarēs apturēt.</p>
+<p>Lietotnei ir interneta atļauja šīs bibliotēkas un skaitītāja dēļ. Piedāvājumu lasīšana un likmju aprēķins darbojas bez interneta.</p>
+
+<h2>Google Play un vērtējumi</h2>
+<p>Lietotne var lūgt Google parādīt vērtējuma logu. Vai logs parādīsies, izlemj Google. Lietotne neuzzina, vai tu dosi vērtējumu.</p>
+<p>Ja uzraksti atsauksmi pakalpojumā Google Play, es redzu tās saturu, tavu vārdu un pamatdatus, piemēram, telefona modeli un lietotnes versiju. Google man rāda arī kopējo statistiku, piemēram, cik cilvēku instalēja lietotni un no kuras saites, kā arī avāriju pārskatus no cilvēkiem, kuri Android ir ieslēguši diagnostikas datu sūtīšanu.</p>
+
+<h2>“Ziņot par problēmu”</h2>
+<p>Šī poga atver tavu e-pastu ar gatavu ziņu: lietotnes un Android versija, telefona ražotājs un modelis, valoda, lietotnes stāvoklis un tas, kādas atļaujas tai ir. Vari to mainīt vai izdzēst. Es to saņemšu tikai tad, kad nosūtīsi. Lietotne neko nepievieno. Ja pievieno savu ekrāna attēlu, aizsedz tajā klienta datus.</p>
+
+<h2>Kas paliek telefonā</h2>
+<div class="scroll"><table>
+  <tr><th>Kas</th><th>Kas tajā ir un cik ilgi paliek</th></tr>
+  <tr><td>Iestatījumi</td><td>Robežas, filtri, valoda, joslas izskats un vieta. Vēl tas, vai lietotne jau ir lūgusi vērtējumu un vai ir parādījusi padomu pēc joslas pirmās paslēpšanas, un pēc atjaunināšanas no 1.1.0 arī ne vairāk kā trīs datumi, kad tajā versijā nospiedi “Sākt”, un atzīme, ka tās sveiciena ekrāns ir pabeigts. Paliek, līdz izdzēs lietotnes datus vai atinstalē to.</td></tr>
+  <tr><td>Lietotnes stāvoklis</td><td>Vai lasīšana ir ieslēgta, kuri sākuma soļi ir pabeigti, vai lietotne jau ir saskaņojusi savu valodu ar telefona iestatījumiem, vai lasīšana vai josla nav darbojusies un kurai lietotnei robeža pēc ieteikuma ir paaugstināta. Brīdinājumam “Nedarbojas” lietotne atceras arī iemeslu, kad tā pamanīja, ka brīdinājums ir pazudis, cik reižu telefons līdz tam bija ieslēgts un kad lietotne pēdējo reizi tika atjaunināta. Tā to izdzēš, kad problēma ir pārgājusi vai tu apturi lasīšanu. Atsevišķi tiek glabāta tava piekrišana ekrāna lasīšanai, līdz to atsauc. Pēc atjaunināšanas lietotne var arī atcerēties, cik reižu tā vēl atgādinās par jauno piekrišanu un kad to pārbaudīja. Tā to izdzēš, kad dod piekrišanu. Pārējais paliek tikpat ilgi, cik iestatījumi.</td></tr>
+  <tr><td>Valsts un piedāvājumu krāsas</td><td>Valsts, kuras robežas lietotne izmanto (pēc mobilā tīkla, SIM kartes vai telefona iestatījumiem; lietotne neizmanto GPS, bet tīkla valsts var parādīt, kurā valstī esi), piedāvājumiem eiro arī otra valsts, uz kuru lietotne var pārslēgties, un cik piedāvājumos tā to konstatēja, pēdējā piedāvājuma valūta un tas, vai katrs no pēdējiem 30 piedāvājumiem attiecīgajā lietotnē un valūtā bija zaļš. Bez summām, datumiem un adresēm. Atsevišķi ne vairāk kā trīs datumi: dienas, kad virs piedāvājuma parādījās josla ar rezultātu. Tie vajadzīgi tikai tam, lai lietotne vienu reizi palūgtu vērtējumu. Viss tiek izdzēsts pēc piekrišanas atsaukšanas.</td></tr>
+  <tr><td>Skaitītājs</td><td>Tikai tad, kad ieslēdz “Palīdzi labot OrderPilot”: tas, ko apraksta <a href="#licznik">daļa par skaitītāju</a>, un sūtīšanai vajadzīgie laiki. Tiek izdzēsts, kad izslēdz skaitītāju vai atsauc piekrišanu.</td></tr>
+  <tr><td>Android žurnāls</td><td>Tehniski ieraksti, piemēram, ka josla parādījās vai ka nolasītajā tekstā trūka summas. Bez summām, minūtēm, kilometriem un adresēm. Parastas lietotnes to nevar nolasīt, bet dažas sistēmas lietotnes var. Kad ieraksti pazudīs, izlemj Android.</td></tr>
+</table></div>
+<p>Ja izmanto Android dublēšanu, iestatījumi var nonākt tavā Google kontā vai jaunā telefonā. Pārējais no tabulas dublējumā nenonāk, tāpēc jaunajā telefonā lietotne atkal lūgs piekrišanu.</p>
+
+<h2>Kā to apturēt un izdzēst</h2>
+<ul>
+  <li><strong>Pauze:</strong> nospied “Apturēt”. Ja tikai aizver lietotnes logu, lasīšana neizslēdzas. Ja atstāj to ieslēgtu, lietotne mēģinās turpināt arī pēc telefona restartēšanas.</li>
+  <li><strong>Piekrišanas atsaukšana:</strong> lietotnes iestatījumos izvēlies “Atsaukt piekrišanu ekrāna lasīšanai”. Lasīšana beidzas uzreiz, un lietotne izslēdz savu pieejamības pakalpojumu, ja tas ir savienots. Ja slēdzis Android iestatījumos paliek ieslēgts, izslēdz to manuāli. Lietotne izdzēš arī saglabāto valsti, valūtu un piedāvājumu krāsas un visu, ko savācis skaitītājs. Robežas un joslas izskats paliek.</li>
+  <li><strong>Tikai skaitītājs:</strong> lietotnes iestatījumos izslēdz “Palīdzi labot OrderPilot”. Josla turpina darboties.</li>
+  <li><strong>Datu dzēšana:</strong> izdzēs lietotnes datus vai atinstalē to. Soli pa solim: <a href="data-deletion.html#en">datu dzēšana</a> (angļu valodā).</li>
+</ul>
+<p>Bez piekļuves ekrānam lietotne nevar parādīt likmes.</p>
+
+<h2>Tīmekļa vietnes</h2>
+<p>Šī lapa un orderpilot.com.pl darbojas GitHub Pages serveros, arī tad, ja kalkulators ir iegults citā vietnē. GitHub drošības nolūkos reģistrē apmeklētāju IP adreses. Es pats neesmu pievienojis sīkfailus vai statistikas rīkus. Kalkulatorā ievadītie skaitļi paliek tavā pārlūkā.</p>
+
+<h2>Saziņa</h2>
+<p><strong>E-pasts:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Atbildu personīgi.</p>
+
+<hr>
+
+<h2>Juridiskā daļa (VDAR)</h2>
+
+<h3>Datu pārzinis</h3>
+<p>Krzysztof Brzezinski, lietotnes OrderPilot autors, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Kāpēc un uz kāda pamata</h3>
+<div class="scroll"><table>
+  <tr><th>Dati</th><th>Kāpēc</th><th>Uz kāda pamata</th></tr>
+  <tr><td>Tavi dati no ekrāna</td><td>Likmes aprēķins un robežu ieteikšana telefonā. Šos datus es nesaņemu.</td><td>Tava piekrišana no ekrāna “Atļauj lasīt piedāvājumus” (VDAR 6. panta 1. punkta a) apakšpunkts). To atsauc lietotnes iestatījumos. Atsaukšana neietekmē agrāko lasīšanu.</td></tr>
+  <tr><td>Citu cilvēku dati ekrānā, piemēram, klienta adrese</td><td>Piedāvājuma atpazīšana telefonā. Nekam citam tos neizmantoju un nesaņemu.</td><td>Leģitīmās intereses: nolasīt piedāvājumu, pie kura ir šie dati (VDAR 6. panta 1. punkta f) apakšpunkts). Tie nāk no kurjeru lietotnes vai cita loga ekrānā. Lietotne tos nesaglabā failā.</td></tr>
+  <tr><td>Skaitītāja rezultāti un IP adrese to sūtīšanas brīdī</td><td>Pārbaudīt, vai lietotne darbojas un kur tā jālabo</td><td>Tava piekrišana: tu ieslēdz “Palīdzi labot OrderPilot” (VDAR 6. panta 1. punkta a) apakšpunkts). Atsauc to ar to pašu slēdzi. Atsaukšana attiecas uz turpmāko un neietekmē agrāko sūtīšanu.</td></tr>
+  <tr><td>ML Kit tehniskie dati</td><td>Bibliotēkas darbība, labošana un uzlabošana, ļaunprātīgas izmantošanas atklāšana</td><td>Tava piekrišana no tā paša ekrāna (VDAR 6. panta 1. punkta a) apakšpunkts). Piekrišanas atsaukšana aptur lasīšanu un līdz ar to arī bibliotēku. Tas attiecas uz turpmāko: agrāk savāktos datus bibliotēka vēl var nosūtīt.</td></tr>
+  <tr><td>Tavs e-pasts, ziņa un pielikumi</td><td>Atbilde un kļūdas labošana</td><td>Leģitīmās intereses: atrisināt tavu jautājumu (VDAR 6. panta 1. punkta f) apakšpunkts)</td></tr>
+  <tr><td>Atsauksmes, statistika un avāriju pārskati no Google Play</td><td>Kļūdu labošana un atbildes uz atsauksmēm</td><td>Leģitīmās intereses: uzlabot lietotni (VDAR 6. panta 1. punkta f) apakšpunkts)</td></tr>
+  <tr><td>IP adrese, atverot šo lapu un orderpilot.com.pl</td><td>Vietņu rādīšana un aizsardzība</td><td>Leģitīmās intereses: strādājošas un drošas vietnes (VDAR 6. panta 1. punkta f) apakšpunkts)</td></tr>
+</table></div>
+<p>Datu sniegšana ir brīvprātīga. Lietotne nelemj tavā vietā un neveido tavu profilu.</p>
+
+<h3>Kas saņem datus</h3>
+<p>Google: ML Kit tehniskos datus, vērtējumus un atsauksmes. Mans pasts darbojas Gmail, tāpēc arī ziņas man iet caur Google. GitHub: to cilvēku IP adreses, kuri atver vietnes. Cloudflare: skaitītāja rezultātus, ko tas glabā manā uzdevumā, un savienojuma IP adresi. Datus nepārdodu. Lietotnē nav reklāmu.</p>
+
+<h3>Dati ārpus Eiropas Ekonomikas zonas</h3>
+<p>Dati var nonākt ārpus EEZ, piemēram, ASV. Uzņēmumi norāda, uz ko tie balstās:</p>
+<ul>
+  <li><strong>Google:</strong> Eiropas Komisijas lēmumi, tostarp ES un ASV datu privātuma regulējums (Data Privacy Framework), un, kur vajadzīgs, līguma standartklauzulas. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Google apraksts</a>.</li>
+  <li><strong>GitHub:</strong> līguma standartklauzulas un tas pats regulējums. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub apraksts</a> (angļu valodā).</li>
+  <li><strong>Cloudflare:</strong> tas pats regulējums, bet, ja tas vairs nebūtu spēkā, līguma standartklauzulas. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Datu apstrādes līgums</a> (angļu valodā). Uzņēmums ir no ASV. Skaitītāja datubāze atrodas ES, bet pakete un tava IP adrese pa ceļam var nonākt tā serverī ārpus ES.</li>
+</ul>
+
+<h3>Kā dati ir aizsargāti</h3>
+<p>Piedāvājumi tiek apstrādāti telefonā un nenonāk manā serverī. Skaitītājs rezultātus sūta tikai pa šifrētu savienojumu (HTTPS). Lietotnes faili ir tās pašas mapē. ML Kit dati, kā norāda Google, sūtīšanas laikā ir šifrēti.</p>
+
+<h3>Cik ilgi</h3>
+<ul>
+  <li>Dati telefonā: kā tabulā “Kas paliek telefonā”.</li>
+  <li>Skaitītāja rezultāti serverī: 13 mēneši, pakešu numuri nedēļa vai divas, bet tehniskajās kopijās līdz 7 dienām ilgāk.</li>
+  <li>Savienojumu dati Cloudflare: Cloudflare savā privātuma politikā periodu nenorāda.</li>
+  <li>ML Kit tehniskie dati: Google šīs bibliotēkas lapās laiku nenorāda.</li>
+  <li>Atsauksmes, statistika un avāriju pārskati: redzu tos, kamēr Google tos rāda Play konsolē.</li>
+  <li>IP adreses GitHub: GitHub laiku nenorāda.</li>
+  <li>Ziņas man: līdz jautājums ir atrisināts vai līdz tu lūdz tās izdzēst.</li>
+</ul>
+
+<h3>Tavas tiesības</h3>
+<p>Vari lūgt piekļuvi saviem datiem, to labošanu, dzēšanu, ierobežošanu vai pārnešanu. Tas attiecas uz datiem, kas man ir un ko varu saistīt ar tevi, piemēram, ziņām un pielikumiem. Raksti uz iepriekš norādīto adresi, atbildēšu ne vēlāk kā mēneša laikā. Es neredzu datus tavā telefonā un Google nosūtītos tehniskos datus, tāpēc nevaru tos pie sevis atrast. Es arī nevaru noteikt, kuri skaitītāja rezultāti atnāca no tava telefona.</p>
+<p><strong>Tiesības iebilst.</strong> Ja pamats ir leģitīmās intereses, vari jebkurā brīdī iebilst, pamatojoties uz savu īpašo situāciju. Pietiek ar ziņu uz to pašu adresi.</p>
+<p>Vari arī iesniegt sūdzību Polijas Personas datu aizsardzības biroja priekšsēdētājam (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) vai iestādei ES valstī, kurā dzīvo.</p>
+
+<h3>Bērni</h3>
+<p>Lietotne ir paredzēta strādājošiem kurjeriem. Tā nav domāta bērniem.</p>
+
+<h3>Izmaiņas</h3>
+<p>Kad kaut kas mainīsies, izlabošu šo tekstu, tā versiju un datumu lapas apakšā.</p>
+
+<h3 id="wersja-110">Tev vēl ir versija 1.1.0?</h3>
+<p>Atjaunini lietotni, tiklīdz veikalā ir jaunāka versija. Līdz tam ņem vērā, ka versija 1.1.0:</p>
+<ul>
+  <li>lasa Uber un Wolt no ekrāna attēliem, arī tad, kad piedāvājuma nav, un neaizkrāso tajos citas lietotnes,</li>
+  <li>saglabā telefonā žurnālu ar summām, minūtēm, kilometriem un ekrānā redzamo lietotņu nosaukumiem,</li>
+  <li>reaģē arī uz Uber Eats cilvēkiem, kuri pasūta ēdienu,</li>
+  <li>sūta Google tos pašus tehniskos datus, bet piekrišanas ekrānā to nepasaka,</li>
+  <li>tai nav pogas piekrišanas atsaukšanai. Lasīšanu beidz “Stop”, bet datus izdzēš lietotnes atinstalēšana.</li>
+</ul>
+<p>Versija 2.0 atkal lūdz piekrišanu un palaišanas brīdī izdzēš pieejamos vecos žurnālus un avāriju failus.</p>
+
+<footer>
+  <p>Politikas versija: 2.0 · Pēdējais atjauninājums: 2026-12-29 · Attiecas uz lietotni 2.0, par 1.1.0 ir pēdējā daļa</p>
+  <p><a href="data-deletion.html#en">Datu dzēšana</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenti</a></p>
+</footer>
+
+</body>
+</html>

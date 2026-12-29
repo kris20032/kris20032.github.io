@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tietosuojakäytäntö - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Kieli: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Suomi</strong></nav>
+  <h1>Tietosuojakäytäntö</h1>
+  <p class="subtitle">OrderPilot - riippumaton työkalu läheteille (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>Lyhyesti:</strong>
+  <ul>
+    <li><strong>Lukee näyttöä.</strong> Kun annat suostumuksen ja napautat ”Käynnistä”, OrderPilot etsii tarjouksia lähettisovelluksista ja laskee ansion. Se tekee sen puhelimessa. Päivityksen jälkeen se voi käynnistyä heti, kun annat suostumuksen uudelleen.</li>
+    <li><strong>Ei tallenna eikä lähetä tarjouksia.</strong> Tämä koskee tarjousten sisältöä ja näytön kuvaa.</li>
+    <li><strong>Google saa teknisiä tietoja.</strong> Googlen kirjasto, joka tunnistaa tekstin, lähettää Googlelle tietoja puhelimesta ja omasta toiminnastaan, myös sovelluksen asennuksen numeron.</li>
+    <li><strong>Voit laittaa päälle asetuksen ”Auta korjaamaan OrderPilotia”.</strong> Silloin sovellus lähettää minulle enintään kerran päivässä tiedon siitä, toimiiko se ja lukeeko se Uberin, Woltin, Glovon ja Bolt Foodin tarjouksia, sekä SIM-kortin maan. Alussa tämä on pois päältä. <a href="#licznik">Mitä se tarkalleen lähettää</a>.</li>
+    <li><strong>Sinä pysäytät sen.</strong> ”Pysäytä” lopettaa lukemisen. Sovelluksen asetuksissa voit perua suostumuksen näytön lukemiseen ja laittaa pois päältä asetuksen ”Auta korjaamaan OrderPilotia”.</li>
+  </ul>
+</div>
+
+<h2>Mitä sovellus lukee näytöltä</h2>
+<p>OrderPilot etsii summan, ajan ja matkan Uber Driverin, Woltin, Glovon ja Bolt Foodin tarjouksista. Woltissa, Glovossa ja Bolt Foodissa se tarkistaa myös, maksetaanko tilaus käteisellä. Se katsoo myös, missä painikkeet ovat, jotta palkki ei peitä niitä. Summasta, ajasta ja matkasta se laskee arvioidun ansion ja näyttää sen palkissa. Se muistaa myös viimeisten tarjousten valuutan ja värit, jotta se voi valita rajat ja ehdottaa niiden muuttamista.</p>
+<p>Se käyttää Androidin saavutettavuuspalvelua. Ensimmäisen kerran se aloittaa vasta, kun annat suostumuksen näytössä ”Salli tarjousten lukeminen” ja napautat ”Käynnistä”. Jos lukeminen oli päällä ennen päivitystä, se voi jatkua itsestään uuden suostumuksen jälkeen.</p>
+<p>Mitä se näkee:</p>
+<ul>
+  <li><strong>Lähettisovellusten ikkunat:</strong> kaiken tekstin ja elementtien kuvaukset ikkunassa sekä painikkeiden paikat. Se poimii niistä tarjouksen tiedot puhelimessa.</li>
+  <li><strong>Muut sovellukset:</strong> niiden ikkunoista se lukee vain sovelluksen nimen ja paikan näytöllä. Se tarkistaa tämän noin 2 sekunnin välein, jotta se tietää, onko tarjous päällimmäisenä.</li>
+  <li><strong>Android 11 ja uudemmat:</strong> se lukee kaikissa neljässä sovelluksessa ensin ikkunan tekstin. Kuvakaappauksen se ottaa, kun tekstistä puuttuu tarjous tai osa siitä.</li>
+  <li><strong>Android 8, 9 ja 10:</strong> puhelin kysyy erikseen koko näytön jakamisesta. Ilman sitä tai jos jakaminen katkeaa, lukeminen ei toimi missään neljästä sovelluksesta. Glovon ja Bolt Foodin sovellus lukee vain ikkunan tekstistä. Myös Uberin ja Woltin se lukee ensin tekstistä, ja jos siitä puuttuu jotain, kuvasta. Kunnes napautat ”Pysäytä”, se ottaa yksittäisiä kuvia. Videota se ei tallenna.</li>
+</ul>
+<p>Mitä kuvista on hyvä tietää:</p>
+<ul>
+  <li>Sovellus ottaa niitä vain, kun näytöllä näkyy lähettisovellus. Ne voivat toistua usein, myös silloin kun tarjousta ei ole.</li>
+  <li>Kuvassa on koko näyttö, joten siinä voi näkyä ilmoitus tai osa toisesta sovelluksesta. Ennen tekstin tunnistamista sovellus rajaa kuvasta lähettisovelluksen ikkunan alueen ja peittää havaitut ikkunat, jotka ovat sen päällä.</li>
+  <li>Koko näytön tai lähes koko näytön peittävää kerrosta, esimerkiksi valosuodatinta, sovellus pitää läpinäkyvänä eikä peitä sitä. Siinä näkyvä sisältö voi siis jäädä kuvaan. Muita tietoja voi jäädä myös, jos Android ei näytä sovellukselle kaikkia ikkunoita tai näyttö muuttuu. Teksti tunnistetaan puhelimessa.</li>
+  <li>Lähettisovelluksen ikkunassa voi olla muiden ihmisten tietoja, esimerkiksi asiakkaan osoite. Sovellus ei tarvitse niitä laskemiseen eikä tallenna niitä.</li>
+  <li>Lukemisen jälkeen sovellus poistaa kuvan muistista. Se ei tallenna kuvaa tiedostoon. Kahden viimeisen kuvan tekstin se kuitenkin pitää puhelimen muistissa, jotta sen ei tarvitse tunnistaa samaa kahdesti ja akkua säästyy. Tekstissä voi olla näytöllä näkyvä osoite. Teksti katoaa, kun lähettisovellus ei ole enää näytöllä, näyttö sammuu tai pysäytät lukemisen, yleensä noin 2 sekunnissa. Sitä ei tallenneta tiedostoon eikä lähetetä. Jotta sovellus erottaa uuden tarjouksen edellisestä, se muistaa myös kunkin lähettisovelluksen viimeisen tarjouksen, muun muassa summan, ajan, matkan ja sen, maksetaanko käteisellä. Glovossa mukana voi olla myös ensimmäinen teksti summan alla, esimerkiksi ravintolan nimi tai osoite. Sovellus pitää nämä vain puhelimen muistissa, myös silloin kun kyseinen lähettisovellus ei ole enää näytöllä. Seuraava tarjous korvaa ne, ja ne katoavat viimeistään, kun perut suostumuksen tai puhelin sulkee sovelluksen kokonaan. Näitäkään ei tallenneta tiedostoon eikä lähetetä.</li>
+</ul>
+<p>OrderPilot ei kirjaudu lähettitilillesi. Se ei napauta mitään puolestasi eikä hyväksy tai hylkää tilauksia.</p>
+
+<h2 id="licznik">Mitä ”Auta korjaamaan OrderPilotia” lähettää</h2>
+<p>Tämä on mittari, joka kertoo minulle, toimiiko sovellus ja missä se ei saa luettua tarjouksia. Alussa se on pois päältä. Laitat sen päälle itse, ja ilman sitä sovellus toimii samalla tavalla.</p>
+<p>Kun laitat sen päälle, sovellus lähettää palvelimelleni enintään kerran päivässä:</p>
+<ul>
+  <li><strong>Kolme vaihetta, kunkin kerran päälle laittamisesta:</strong> mittari päällä, ensimmäinen palkki näytöllä, palkki näytöllä vähintään viikko tuon ensimmäisen jälkeen.</li>
+  <li><strong>Tulokset erikseen Uberista, Woltista, Glovosta ja Bolt Foodista:</strong> palkki näkyi, sovellus ei saanut luettua vähintään puolta havaitsemistaan tarjouksista tai ei havainnut yhtään, vaikka lähettisovellus oli näytöllä noin 30 minuuttia. Yhtenä päivänä voi syntyä useampi kuin yksi tulos. Tiedot ovat suuntaa antavia. Vahvistettua tulosta sovellus ei lähetä toista kertaa samalla viikolla.</li>
+  <li><strong>SIM-kortin maa</strong> jokaisen tällaisen tuloksen mukana, esimerkiksi Puola. Se ei tarkista, missä olet. Listan ulkopuolisen maan tai puuttuvan kortin se lähettää muodossa ”muu”.</li>
+  <li><strong>Paketin satunnainen numero.</strong> Jokaisella uudella paketilla on eri numero. Kun sovellus lähettää saman paketin uudelleen, numero pysyy samana, jotta palvelin ei laske sitä kahdesti.</li>
+</ul>
+<p>Tuloksessa on lähettisovelluksen nimi, joten siitä näkee, että käytät sitä. Luetteloa muista sovelluksista OrderPilot ei lähetä.</p>
+<p>Muuta se ei laita pakettiin. Siinä ei ole nimeä, osoitetta, summia, näytön kuvaa, pysyvää asennusnumeroa, puhelimen mallia, Android-versiota eikä kieltä.</p>
+
+<h3>Missä tiedot ovat ja kuinka kauan</h3>
+<ul>
+  <li><strong>Puhelimessa:</strong> sovellus laskee kuluvan päivän tarjoukset, lukematta jääneet tarjoukset ja lähettisovellusten ajan näytöllä. Näitä lukuja se ei lähetä, vain tuloksen. Merkintä odottaa lähettämistä enintään 7 päivää ja valmis paketti vahvistusta enintään toiset 7. Sen jälkeen sovellus poistaa ne seuraavassa tarkistuksessa, joten jos se ei ole pitkään aikaan toiminnassa, ne voivat säilyä pidempään.</li>
+  <li><strong>Palvelimella:</strong> merkinnät lisätään viikkosummiin, esimerkiksi ”Puola, Wolt, palkki: 12”. Palvelin ei tallenna, mitkä merkinnät saapuivat yhdessä. Summat se poistaa 13 kuukauden jälkeen ja pakettien numerot viikon tai kahden jälkeen. Tietokannan tekniset kopiot voivat säilyä vielä 7 päivää.</li>
+  <li><strong>Pienet ryhmät:</strong> viikon päätyttyä palvelin vaihtaa maan tilalle ”muu”, jos yhdelläkään kyseisen sovelluksen tuloksella ei ole siellä kolmea ilmoitusta. Se laskee ilmoituksia, ei puhelimia: kun mittari laitetaan pois päältä ja uudelleen päälle, puhelin voi ilmoittaa saman asian toisen kerran. Yksittäinen ilmoitus voi jäädä maan kohdalle, kun saman sovelluksen toisella tuloksella on kolme. En tiedä, kenen se on.</li>
+  <li><strong>Kuka tietoja säilyttää:</strong> palvelin toimii Cloudflare-yrityksessä, joka säilyttää tietoja toimeksiannostani. Mittarin tietokanta on Euroopan unionissa. Paketin ottaa ensin vastaan puhelintasi lähellä oleva Cloudflaren palvelin, ja se voi olla unionin ulkopuolella. Yhteyden aikana Cloudflare saa IP-osoitteesi. Mittarini ei lue sitä eikä tallenna sitä tietokantaan.</li>
+</ul>
+
+<h3>Miten laitat sen pois päältä</h3>
+<p>Avaa sovelluksen asetukset ja laita pois päältä ”Auta korjaamaan OrderPilotia”. Sovellus ei aloita uutta lähetystä, keskeyttää käynnissä olevan ja poistaa puhelimesta kaiken, mitä mittari on kerännyt. Tulos, jonka palvelin on jo saanut, voidaan vielä laskea mukaan. Sama tapahtuu, kun perut suostumuksen näytön lukemiseen.</p>
+<p>Summiin jo lisätyt tulokset säilyvät niissä enintään 13 kuukautta. Mikään ei näytä, mistä puhelimesta ne tulivat, joten en voi etsiä enkä vähentää niitä.</p>
+<p>Pelkkä ”Pysäytä” ei laita mittaria pois päältä eikä poista odottavia tuloksia. Sovellus voi vielä lähettää ne. Kytkin ei koske myöskään tietoja, joita alempana kuvattu Googlen kirjasto lähettää.</p>
+
+<h2 id="google">Mitä Googlelle menee</h2>
+<p>Kuvien tekstin tunnistaa kirjasto nimeltä Google ML Kit. Se tekee sen puhelimessa lähettämättä kuvaa tai tekstiä. Se käynnistyy vasta suostumuksesi jälkeen, ensimmäisen luettavan kuvan kohdalla. Silloin se lähettää Googlelle teknisiä tietoja, muun muassa:</p>
+<ul>
+  <li>puhelimen valmistajan ja mallin, Android-version ja tiedot laskentaa nopeuttavista siruista,</li>
+  <li>OrderPilotin nimen ja version,</li>
+  <li>tämän sovellusasennuksen numeron (se erottaa asennukset toisistaan; Googlen mukaan sitä ei ole tarkoitettu henkilön tai puhelimen tunnistamiseen),</li>
+  <li>kuvan muodon ja koon, tuloksen koon, toiminnon asetukset ja version, kestoajan, tapahtuman tyypin ja virhekoodit.</li>
+</ul>
+<p>Google käyttää niitä kirjaston tarkistamiseen, korjaamiseen ja parantamiseen sekä väärinkäytön havaitsemiseen. Kirjasto voi ottaa yhteyden Googleen myös korjausten ja puhelimen yhteensopivuustietojen takia. Google ilmoittaa, että se lähettää nämä tiedot salattuina (HTTPS) eikä anna niitä muille yrityksille. Minulle ne eivät tule. Täydellinen kuvaus englanniksi: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">luettelo ML Kitin tiedoista</a>.</p>
+<p>Itse tietojen lähettämistä ei voi kytkeä pois. Suostumuksen siihen annat näytössä ”Salli tarjousten lukeminen”. Jos et halua sitä, peru suostumus näytön lukemiseen: sovellus ei enää käytä tätä kirjastoa, mutta palkki ei toimi. Ennen perumista kerätyt tiedot kirjasto voi vielä lähettää. Sovellus peruu ajastetun lähetyksen ja poistaa seuraavalla käynnistyskerralla sen, mikä vielä odottaa. Jo käynnissä olevaa lähetystä se ei välttämättä pysty pysäyttämään.</p>
+<p>Sovelluksella on internetlupa tämän kirjaston ja mittarin takia. Tarjousten lukeminen ja ansion laskeminen toimivat ilman internetiä.</p>
+
+<h2>Google Play ja arviot</h2>
+<p>Sovellus voi pyytää Googlea näyttämään arviointi-ikkunan. Google päättää, tuleeko ikkuna näkyviin. Sovellus ei saa tietää, annatko arvion.</p>
+<p>Jos kirjoitat arvostelun Google Playssa, näen sen sisällön, nimesi ja perustiedot, esimerkiksi puhelimen mallin ja sovelluksen version. Google näyttää minulle myös koottuja tilastoja, esimerkiksi kuinka moni asensi sovelluksen ja minkä linkin kautta, sekä kaatumisraportteja ihmisiltä, jotka ovat ottaneet Androidissa käyttöön diagnostiikkatietojen lähettämisen.</p>
+
+<h2>”Ilmoita ongelmasta”</h2>
+<p>Tämä painike avaa sähköpostisi, jossa on valmis viesti: sovelluksen ja Androidin versio, puhelimen valmistaja ja malli, kieli, sovelluksen tila ja se, mitkä luvat sillä on. Voit muuttaa viestiä tai poistaa sen. Saan sen vasta, kun lähetät sen. Sovellus ei liitä mukaan mitään. Jos lisäät oman kuvakaappauksen, peitä siitä asiakkaan tiedot.</p>
+
+<h2>Mitä puhelimeen jää</h2>
+<div class="scroll"><table>
+  <tr><th>Mitä</th><th>Mitä se sisältää ja kuinka kauan se säilyy</th></tr>
+  <tr><td>Asetukset</td><td>Rajat, suodattimet, kieli, palkin ulkoasu ja paikka. Lisäksi tieto siitä, onko sovellus jo pyytänyt arviota ja näyttänyt vihjeen palkin ensimmäisen piilottamisen jälkeen, ja versiosta 1.1.0 päivittämisen jälkeen myös enintään kolme päivämäärää, jolloin olet siinä versiossa napauttanut ”Käynnistä”, ja merkintä siitä, että olet käynyt läpi sen tervetulonäytön. Ne säilyvät, kunnes poistat sovelluksen tiedot tai sovelluksen.</td></tr>
+  <tr><td>Sovelluksen tila</td><td>Onko lukeminen päällä, mitkä alkuvaiheet on tehty, onko sovellus jo sovittanut kielensä puhelimen asetuksiin, onko lukemisessa tai palkissa ollut virhe ja minkä sovelluksen raja on noussut ehdotuksen jälkeen. ”Ei toimi”-varoituksesta sovellus muistaa myös syyn, milloin se huomasi varoituksen kadonneen, montako kertaa puhelin oli siihen mennessä käynnistetty ja milloin sovellus on viimeksi päivitetty. Se poistaa nämä tiedot, kun ongelma on ohi tai pysäytät lukemisen. Erikseen tallennetaan suostumuksesi näytön lukemiseen, kunnes perut sen. Päivityksen jälkeen sovellus voi muistaa myös, montako kertaa se vielä muistuttaa uudesta suostumuksesta ja milloin se on tarkistanut asian. Se poistaa nämä tiedot, kun annat suostumuksen. Muu säilyy yhtä kauan kuin asetukset.</td></tr>
+  <tr><td>Maa ja tarjousten värit</td><td>Maa, jonka rajoja sovellus käyttää (matkapuhelinverkon, SIM-kortin tai puhelimen asetusten mukaan; sovellus ei käytä GPS:ää, mutta verkon maa voi kertoa, missä maassa olet), euromääräisissä tarjouksissa myös toinen maa, johon sovellus voi vaihtaa, ja monessako tarjouksessa se havaitsi sen, viimeisen tarjouksen valuutta ja se, oliko kukin viimeisistä 30 tarjouksesta kyseisessä sovelluksessa ja valuutassa vihreä. Ilman summia, päivämääriä ja osoitteita. Erikseen enintään kolme päivämäärää: päivät, jolloin tarjouksen päälle ilmestyi palkki ja tulos. Niitä käytetään vain siihen, että sovellus pyytää arviota kerran. Kaikki poistetaan, kun perut suostumuksen.</td></tr>
+  <tr><td>Mittari</td><td>Vain kun laitat päälle asetuksen ”Auta korjaamaan OrderPilotia”: se, mitä <a href="#licznik">mittarista kertova osa</a> kuvaa, ja lähettämiseen tarvittavat ajankohdat. Poistuu, kun laitat mittarin pois päältä tai perut suostumuksen.</td></tr>
+  <tr><td>Androidin loki</td><td>Teknisiä merkintöjä, esimerkiksi että palkki tuli näkyviin tai että luetusta tekstistä puuttui summa. Ilman summia, minuutteja, kilometrejä ja osoitteita. Tavalliset sovellukset eivät voi lukea sitä, mutta jotkin järjestelmäsovellukset voivat. Android päättää, milloin merkinnät häviävät.</td></tr>
+</table></div>
+<p>Jos käytät Androidin varmuuskopiointia, asetukset voivat siirtyä Google-tilillesi tai uuteen puhelimeen. Muut taulukon tiedot eivät mene varmuuskopioon, joten uudessa puhelimessa sovellus pyytää suostumusta uudelleen.</p>
+
+<h2>Miten pysäytät lukemisen ja poistat tiedot</h2>
+<ul>
+  <li><strong>Tauko:</strong> napauta ”Pysäytä”. Pelkkä sovelluksen ikkunan sulkeminen ei kytke lukemista pois. Jos jätät sen päälle, sovellus yrittää jatkaa myös puhelimen uudelleenkäynnistyksen jälkeen.</li>
+  <li><strong>Suostumuksen peruminen:</strong> valitse sovelluksen asetuksissa ”Peru suostumus näytön lukemiseen”. Lukeminen loppuu heti, ja sovellus poistaa saavutettavuuspalvelunsa käytöstä, jos se on yhdistettynä. Jos kytkin jää Androidissa päälle, kytke se itse pois. Sovellus poistaa myös tallennetun maan, valuutan ja tarjousten värit sekä kaiken, mitä mittari on kerännyt. Rajat ja palkin ulkoasu säilyvät.</li>
+  <li><strong>Pelkkä mittari:</strong> laita sovelluksen asetuksissa pois päältä ”Auta korjaamaan OrderPilotia”. Palkki toimii edelleen.</li>
+  <li><strong>Tietojen poistaminen:</strong> poista sovelluksen tiedot tai sovellus. Vaihe vaiheelta: <a href="data-deletion.html#en">tietojen poistaminen</a> (englanniksi).</li>
+</ul>
+<p>Ilman pääsyä näyttöön sovellus ei voi näyttää ansiota.</p>
+
+<h2>Verkkosivut</h2>
+<p>Tämä sivu ja orderpilot.com.pl toimivat GitHub Pagesin palvelimilla, myös silloin kun laskuri on upotettu toiselle sivulle. GitHub tallentaa kävijöiden IP-osoitteet turvallisuussyistä. Itse en ole lisännyt evästeitä tai tilastotyökaluja. Laskuriin syötetyt luvut jäävät selaimeesi.</p>
+
+<h2>Yhteys</h2>
+<p><strong>Sähköposti:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Vastaan itse.</p>
+
+<hr>
+
+<h2>Juridinen osa (GDPR)</h2>
+
+<h3>Rekisterinpitäjä</h3>
+<p>Krzysztof Brzezinski, OrderPilot-sovelluksen tekijä, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Miksi ja millä perusteella</h3>
+<div class="scroll"><table>
+  <tr><th>Tiedot</th><th>Miksi</th><th>Millä perusteella</th></tr>
+  <tr><td>Sinun tietosi näytöltä</td><td>Ansion laskeminen ja rajojen ehdottaminen puhelimessa. En saa näitä tietoja.</td><td>Suostumuksesi näytöstä ”Salli tarjousten lukeminen” (GDPR 6 artiklan 1 kohdan a alakohta). Perut sen sovelluksen asetuksissa. Peruminen ei vaikuta aiempaan lukemiseen.</td></tr>
+  <tr><td>Muiden ihmisten tiedot näytöllä, esimerkiksi asiakkaan osoite</td><td>Tarjouksen tunnistaminen puhelimessa. En käytä niitä mihinkään muuhun enkä saa niitä.</td><td>Oikeutettu etu: sen tarjouksen lukeminen, jonka vieressä nämä tiedot ovat (GDPR 6 artiklan 1 kohdan f alakohta). Ne ovat peräisin lähettisovelluksesta tai toisesta ikkunasta näytöllä. Sovellus ei tallenna niitä.</td></tr>
+  <tr><td>Mittarin tulokset ja IP-osoite niitä lähetettäessä</td><td>Sen tarkistaminen, toimiiko sovellus ja missä sitä pitää korjata</td><td>Suostumuksesi: laitat päälle asetuksen ”Auta korjaamaan OrderPilotia” (GDPR 6 artiklan 1 kohdan a alakohta). Perut sen samalla kytkimellä. Peruminen koskee tulevaa eikä vaikuta aiempaan lähettämiseen.</td></tr>
+  <tr><td>ML Kitin tekniset tiedot</td><td>Kirjaston toiminta, korjaaminen ja parantaminen, väärinkäytön havaitseminen</td><td>Suostumuksesi samasta näytöstä (GDPR 6 artiklan 1 kohdan a alakohta). Suostumuksen peruminen pysäyttää lukemisen ja sen mukana kirjaston. Se koskee tulevaa: aiemmin kerätyt tiedot kirjasto voi vielä lähettää.</td></tr>
+  <tr><td>Sähköpostisi, viesti ja liitteet</td><td>Vastaaminen ja virheen korjaaminen</td><td>Oikeutettu etu: asiasi hoitaminen (GDPR 6 artiklan 1 kohdan f alakohta)</td></tr>
+  <tr><td>Arvostelut, tilastot ja kaatumisraportit Google Playsta</td><td>Virheiden korjaaminen ja arvosteluihin vastaaminen</td><td>Oikeutettu etu: sovelluksen parantaminen (GDPR 6 artiklan 1 kohdan f alakohta)</td></tr>
+  <tr><td>IP-osoite, kun avaat tämän sivun ja orderpilot.com.pl:n</td><td>Sivujen näyttäminen ja suojaaminen</td><td>Oikeutettu etu: toimivat ja turvalliset sivut (GDPR 6 artiklan 1 kohdan f alakohta)</td></tr>
+</table></div>
+<p>Tietojen antaminen on vapaaehtoista. Sovellus ei tee päätöksiä puolestasi eikä luo sinusta profiilia.</p>
+
+<h3>Kuka saa tietoja</h3>
+<p>Google: ML Kitin tekniset tiedot, arviot ja arvostelut. Sähköpostini toimii Gmailissa, joten myös viestit minulle kulkevat Googlen kautta. GitHub: sivut avaavien ihmisten IP-osoitteet. Cloudflare: mittarin tulokset, joita se säilyttää toimeksiannostani, ja yhteyden IP-osoite. En myy tietoja. Sovelluksessa ei ole mainoksia.</p>
+
+<h3>Tiedot Euroopan talousalueen ulkopuolella</h3>
+<p>Tietoja voi siirtyä ETA:n ulkopuolelle, esimerkiksi Yhdysvaltoihin. Yritykset ilmoittavat, mihin ne perustavat tämän:</p>
+<ul>
+  <li><strong>Google:</strong> Euroopan komission päätökset, myös EU:n ja Yhdysvaltojen tietosuojakehys (Data Privacy Framework), ja tarvittaessa vakiosopimuslausekkeet. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Googlen kuvaus</a>.</li>
+  <li><strong>GitHub:</strong> vakiosopimuslausekkeet ja sama kehys. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubin kuvaus</a> (englanniksi).</li>
+  <li><strong>Cloudflare:</strong> sama kehys, ja jos se lakkaa olemasta voimassa, vakiosopimuslausekkeet. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Tietojenkäsittelysopimus</a> (englanniksi). Yritys on Yhdysvalloista. Mittarin tietokanta on EU:ssa, mutta paketti ja IP-osoitteesi voivat matkalla päätyä yrityksen palvelimelle EU:n ulkopuolelle.</li>
+</ul>
+
+<h3>Miten tiedot on suojattu</h3>
+<p>Tarjoukset käsitellään puhelimessa, eivätkä ne päädy palvelimelleni. Mittari lähettää tulokset vain salatulla yhteydellä (HTTPS). Sovelluksen tiedostot ovat sen omassa kansiossa. ML Kitin tiedot ovat Googlen mukaan salattuja lähetyksen aikana.</p>
+
+<h3>Kuinka kauan</h3>
+<ul>
+  <li>Tiedot puhelimessa: kuten taulukossa ”Mitä puhelimeen jää”.</li>
+  <li>Mittarin tulokset palvelimella: 13 kuukautta, pakettien numerot viikon tai kaksi ja teknisissä kopioissa enintään 7 päivää pidempään.</li>
+  <li>Yhteyksien tekniset tiedot Cloudflarella: Cloudflare ei ilmoita säilytysaikaa tietosuojakäytännössään.</li>
+  <li>ML Kitin tekniset tiedot: Google ei ilmoita aikaa tämän kirjaston sivuilla.</li>
+  <li>Arvostelut, tilastot ja kaatumisraportit: näen ne niin kauan kuin Google näyttää ne Play Consolessa.</li>
+  <li>IP-osoitteet GitHubissa: GitHub ei ilmoita aikaa.</li>
+  <li>Viestit minulle: kunnes asia on hoidettu tai pyydät poistamaan ne.</li>
+</ul>
+
+<h3>Oikeutesi</h3>
+<p>Voit pyytää pääsyä tietoihisi, niiden oikaisua, poistamista, rajoittamista tai siirtämistä. Tämä koskee tietoja, jotka minulla on ja jotka voin yhdistää sinuun, esimerkiksi viestejä ja liitteitä. Kirjoita yllä olevaan osoitteeseen, vastaan viimeistään kuukauden kuluessa. En näe puhelimessasi olevia tietoja enkä Googlelle lähetettyjä teknisiä tietoja, joten en voi etsiä niitä itseltäni. En voi myöskään kertoa, mitkä mittarin tulokset tulivat puhelimestasi.</p>
+<p><strong>Vastustamisoikeus.</strong> Kun perusteena on oikeutettu etu, voit milloin tahansa vastustaa käsittelyä erityiseen tilanteeseesi liittyvästä syystä. Viesti samaan osoitteeseen riittää.</p>
+<p>Voit myös tehdä valituksen Puolan tietosuojaviraston johtajalle (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) tai sen EU-maan viranomaiselle, jossa asut.</p>
+
+<h3>Lapset</h3>
+<p>Sovellus on työssä käyville läheteille. Sitä ei ole tarkoitettu lapsille.</p>
+
+<h3>Muutokset</h3>
+<p>Kun jokin muuttuu, korjaan tämän tekstin sekä sen version ja päivämäärän alhaalla.</p>
+
+<h3 id="wersja-110">Onko sinulla vielä versio 1.1.0?</h3>
+<p>Päivitä sovellus heti, kun kaupassa on uudempi versio. Ota siihen asti huomioon, että versio 1.1.0:</p>
+<ul>
+  <li>lukee Uberin ja Woltin kuvakaappauksista, myös silloin kun tarjousta ei ole, eikä peitä niissä muita sovelluksia,</li>
+  <li>tallentaa puhelimeen lokin, jossa on summia, minuutteja, kilometrejä ja näytöllä näkyvien sovellusten nimiä,</li>
+  <li>reagoi myös ruokaa tilaavien Uber Eats -sovellukseen,</li>
+  <li>lähettää Googlelle samat tekniset tiedot mutta ei kerro siitä suostumusnäytössä,</li>
+  <li>ei sisällä painiketta suostumuksen perumiseen. Lukemisen lopettaa ”Stop”, ja tiedot poistuvat, kun poistat sovelluksen.</li>
+</ul>
+<p>Versio 2.0 pyytää suostumusta uudelleen ja poistaa käynnistyessään saatavilla olevat vanhat lokit ja kaatumistiedostot.</p>
+
+<footer>
+  <p>Käytännön versio: 2.0 · Viimeksi päivitetty: 2026-12-29 · Koskee sovellusta 2.0, versiosta 1.1.0 kertoo viimeinen osa</p>
+  <p><a href="data-deletion.html#en">Tietojen poistaminen</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Asiakirjat</a></p>
+</footer>
+
+</body>
+</html>

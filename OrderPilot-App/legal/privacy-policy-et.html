@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privaatsuspoliitika - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Keel: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Eesti</strong></nav>
+  <h1>Privaatsuspoliitika</h1>
+  <p class="subtitle">OrderPilot - sõltumatu tööriist kulleritele (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>Lühidalt:</strong>
+  <ul>
+    <li><strong>Loeb ekraani.</strong> Kui annad nõusoleku ja vajutad „Käivita”, otsib OrderPilot kullerirakendustest pakkumisi ja arvutab tasumäära. Seda teeb ta telefonis. Pärast uuendust võib ta käivituda kohe, kui annad uuesti nõusoleku.</li>
+    <li><strong>Ei salvesta ega saada pakkumisi.</strong> See kehtib pakkumiste sisu ja ekraanipildi kohta.</li>
+    <li><strong>Google saab tehnilisi andmeid.</strong> Google’i teek, mis teksti tuvastab, saadab Google’ile andmeid telefoni ja oma töö kohta, ka rakenduse installinumbri.</li>
+    <li><strong>Sa võid sisse lülitada valiku „Aita OrderPiloti parandada”.</strong> Siis saadab rakendus mulle kõige rohkem kord päevas teate, kas ta töötab ja kas ta loeb Uberi, Wolti, Glovo ja Bolt Foodi pakkumisi, ning SIM-kaardi riigi. Alguses on see välja lülitatud. <a href="#licznik">Mida ta täpselt saadab</a>.</li>
+    <li><strong>Sina peatad selle.</strong> „Peata” lõpetab lugemise. Rakenduse seadetes saad ekraani lugemise nõusoleku tagasi võtta ja valiku „Aita OrderPiloti parandada” välja lülitada.</li>
+  </ul>
+</div>
+
+<h2>Mida rakendus ekraanilt loeb</h2>
+<p>OrderPilot otsib summat, aega ja vahemaad Uber Driveri, Wolti, Glovo ja Bolt Foodi pakkumistest. Woltis, Glovos ja Bolt Foodis kontrollib ta ka seda, kas tellimuse eest makstakse sularahas. Ta vaatab ka, kus on nupud, et riba neid ei kataks. Summast, ajast ja vahemaast arvutab ta hinnangulise tasumäära ja näitab seda ribal. Ta jätab meelde ka viimaste pakkumiste valuuta ja värvid, et valida piire ja soovitada nende muutmist.</p>
+<p>Ta kasutab Androidi juurdepääsetavuse teenust. Esimest korda alustab ta alles siis, kui annad nõusoleku ekraanil „Luba pakkumiste lugemine” ja vajutad „Käivita”. Kui lugemine oli enne uuendust sees, võib see pärast uut nõusolekut ise jätkuda.</p>
+<p>Mida ta näeb:</p>
+<ul>
+  <li><strong>Kullerirakenduste aknaid:</strong> kogu teksti ja elementide kirjeldusi aknas ning nuppude asukohta. Pakkumise andmed valib ta nende seast välja telefonis.</li>
+  <li><strong>Teisi rakendusi:</strong> nende akendest loeb ta ainult rakenduse nime ja koha ekraanil. Seda kontrollib ta umbes iga 2 sekundi järel, et teada, kas pakkumine on kõige peal.</li>
+  <li><strong>Android 11 ja uuem:</strong> loeb ta kõigis neljas rakenduses kõigepealt akna teksti. Ekraanipildi teeb ta siis, kui tekstist puudub pakkumine või osa sellest.</li>
+  <li><strong>Android 8, 9 ja 10:</strong> telefon küsib eraldi luba kogu ekraani jagamiseks. Ilma selleta või kui jagamine katkeb, ei tööta lugemine üheski neljast rakendusest. Glovot ja Bolt Foodi loeb rakendus ainult akna tekstist. Ka Uberit ja Wolti loeb ta kõigepealt tekstist ja kui seal midagi puudub, siis pildilt. Kuni sa ei vajuta „Peata”, võtab ta üksikuid kaadreid. Videot ta ei salvesta.</li>
+</ul>
+<p>Mida on piltide kohta hea teada:</p>
+<ul>
+  <li>Rakendus teeb neid ainult siis, kui ekraanil on näha kullerirakendus. Need võivad sageli korduda, ka siis, kui pakkumist pole.</li>
+  <li>Pildil on kogu ekraan, seega võib seal olla teavitus või osa teisest rakendusest. Enne teksti tuvastamist lõikab rakendus välja kullerirakenduse akna ala ja värvib kinni leitud aknad, mis seda katavad.</li>
+  <li>Kihti, mis katab kogu või peaaegu kogu ekraani, näiteks valgusfiltrit, peab rakendus läbipaistvaks ja ei värvi seda kinni. Seega võib sellel nähtav pildile alles jääda. Muud teavet võib jääda ka siis, kui Android ei näita rakendusele kõiki aknaid või ekraan muutub. Tekst tuvastatakse telefonis.</li>
+  <li>Kullerirakenduse aknas võib olla teiste inimeste andmeid, näiteks kliendi aadress. Rakendus ei vaja neid arvutamiseks ega salvesta neid.</li>
+  <li>Pärast lugemist kustutab rakendus pildi mälust. Faili ta seda ei salvesta. Kahe viimase pildi teksti hoiab ta aga telefoni mälus, et mitte tuvastada sama asja kaks korda ja säästa akut. Selles võib olla ekraanil nähtav aadress. Tekst kaob, kui kullerirakendus pole enam ekraanil, ekraan kustub või sa peatad lugemise, tavaliselt umbes 2 sekundi jooksul. Faili seda ei salvestata ja kuhugi ei saadeta. Et eristada uut pakkumist eelmisest, jätab rakendus meelde ka iga kullerirakenduse viimase pakkumise, muu hulgas summa, aja, vahemaa ja selle, kas makstakse sularahas. Glovo puhul võib see olla ka esimene tekst summa all, näiteks söögikoha nimi või aadress. Seda hoiab ta ainult telefoni mälus, ka siis, kui see kullerirakendus pole enam ekraanil. Järgmine pakkumine asendab selle ja see kaob hiljemalt siis, kui võtad nõusoleku tagasi või telefon sulgeb rakenduse täielikult. Ka seda ei salvestata faili ega saadeta kuhugi.</li>
+</ul>
+<p>OrderPilot ei logi sinu kullerikontole sisse. Ta ei vajuta sinu eest midagi, ei võta tellimusi vastu ega keeldu neist.</p>
+
+<h2 id="licznik">Mida saadab „Aita OrderPiloti parandada”</h2>
+<p>See on loendur, mis ütleb mulle, kas rakendus töötab ja kus ta pakkumisi ei loe. Alguses on see välja lülitatud. Sa lülitad selle ise sisse ja ilma selleta töötab rakendus samamoodi.</p>
+<p>Kui sa selle sisse lülitad, saadab rakendus kõige rohkem kord päevas minu serverisse:</p>
+<ul>
+  <li><strong>Kolm sammu, igaühe üks kord alates sisselülitamisest:</strong> loendur sisse lülitatud, esimene riba ekraanil, riba ekraanil vähemalt nädal pärast seda esimest.</li>
+  <li><strong>Tulemused eraldi Uberi, Wolti, Glovo ja Bolt Foodi kohta:</strong> riba ilmus, rakendus ei suutnud lugeda vähemalt pooli märgatud pakkumistest või ei märganud ühtegi, kuigi kullerirakendus oli ekraanil umbes 30 minutit. Ühel päeval võib tekkida rohkem kui üks tulemus. Need on ligikaudsed andmed. Kinnitatud tulemust rakendus samal nädalal teist korda ei saada.</li>
+  <li><strong>SIM-kaardi riik</strong> iga sellise tulemuse juures, näiteks Poola. Ta ei kontrolli, kus sa oled. Nimekirjast puuduva riigi või puuduva kaardi saadab ta kui „muu”.</li>
+  <li><strong>Paketi juhuslik number.</strong> Igal uuel paketil on erinev. Kui rakendus saadab sama paketi uuesti, jääb number samaks, et server seda kaks korda ei loeks.</li>
+</ul>
+<p>Tulemuses on kullerirakenduse nimi, seega on sellest näha, et sa seda kasutad. Teiste rakenduste nimekirja OrderPilot ei saada.</p>
+<p>Midagi muud ta paketti ei pane. Selles pole nime, aadressi, summasid, ekraani pilti, püsivat installinumbrit, telefoni mudelit, Androidi versiooni ega keelt.</p>
+
+<h3>Kus see on ja kui kaua</h3>
+<ul>
+  <li><strong>Telefonis:</strong> rakendus loendab käesoleva päeva pakkumisi, lugemata jäänud pakkumisi ja kullerirakenduste aega ekraanil. Neid arve ta ei saada, saadab ainult tulemuse. Kirje ootab saatmist kuni 7 päeva ja valmis pakett kinnitust veel kuni 7. Seejärel kustutab rakendus need järgmisel kontrollil, seega kui ta kaua ei tööta, võivad need kauemaks jääda.</li>
+  <li><strong>Serveris:</strong> kirjed lisatakse nädala summadele, näiteks „Poola, Wolt, riba: 12”. Server ei salvesta, millised kirjed koos saabusid. Summad kustutab ta 13 kuu pärast ja pakettide numbrid nädala või kahe pärast. Andmebaasi tehnilised koopiad võivad jääda veel 7 päevaks.</li>
+  <li><strong>Väikesed rühmad:</strong> pärast nädala lõppu asendab server riigi sõnaga „muu”, kui seal pole selle rakenduse ühelgi tulemusel kolme teadet. Ta loendab teateid, mitte telefone: pärast loenduri välja- ja uuesti sisselülitamist võib telefon sama asja teist korda teatada. Üksik teade võib jääda riigi juurde, kui sama rakenduse mõnel teisel tulemusel on kolm. Ma ei tea, kelle oma see on.</li>
+  <li><strong>Kes seda hoiab:</strong> server töötab ettevõttes Cloudflare, mis hoiab andmeid minu ülesandel. Loenduri andmebaas asub Euroopa Liidus. Paketi võtab esmalt vastu sinu telefoni lähedal asuv Cloudflare’i server ja see võib olla väljaspool liitu. Ühenduse ajal saab Cloudflare sinu IP-aadressi. Minu loendur seda ei loe ega salvesta andmebaasi.</li>
+</ul>
+
+<h3>Kuidas see välja lülitada</h3>
+<p>Ava rakenduse seaded ja lülita „Aita OrderPiloti parandada” välja. Rakendus ei alusta uut saatmist, katkestab pooleli oleva ja kustutab telefonist kõik, mis loendur on kogunud. Tulemus, mille server on juba saanud, võidakse siiski arvesse võtta. Sama juhtub, kui võtad ekraani lugemise nõusoleku tagasi.</p>
+<p>Summadele juba lisatud tulemused jäävad sinna kuni 13 kuuks. Miski ei näita, millisest telefonist need tulid, seega ei saa ma neid leida ega maha arvata.</p>
+<p>„Peata” üksi ei lülita loendurit välja ega kustuta ootavaid tulemusi. Rakendus võib need veel ära saata. Lüliti ei käi ka andmete kohta, mida saadab allpool kirjeldatud Google’i teek.</p>
+
+<h2 id="google">Mis läheb Google’ile</h2>
+<p>Piltidel oleva teksti tuvastab teek Google ML Kit. Seda teeb ta telefonis, pilti ja teksti saatmata. Teek käivitub alles pärast sinu nõusolekut, esimese loetava pildi juures. Siis saadab ta Google’ile tehnilisi andmeid, muu hulgas:</p>
+<ul>
+  <li>telefoni tootja ja mudeli, Androidi versiooni ja andmed arvutamist kiirendavate kiipide kohta,</li>
+  <li>OrderPiloti nime ja versiooni,</li>
+  <li>selle rakenduse installi numbri (see eristab installe; Google’i sõnul ei ole see mõeldud inimese ega telefoni tuvastamiseks),</li>
+  <li>pildi vormingu ja suuruse, tulemuse suuruse, funktsiooni seaded ja versiooni, tööaja, sündmuse liigi ja veakoodid.</li>
+</ul>
+<p>Google kasutab neid teegi kontrollimiseks, parandamiseks ja täiustamiseks ning väärkasutuse avastamiseks. Teek võib Google’iga ühendust võtta ka paranduste ja telefoni ühilduvuse teabe pärast. Google’i sõnul saadab ta need andmed krüpteeritult (HTTPS) ega anna neid teistele ettevõtetele. Minuni need ei jõua. Täielik kirjeldus inglise keeles: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kiti andmete loend</a>.</p>
+<p>Nende andmete saatmist ennast ei saa välja lülitada. Nõusoleku selleks annad ekraanil „Luba pakkumiste lugemine”. Kui sa seda ei soovi, võta ekraani lugemise nõusolek tagasi: rakendus ei kasuta siis enam seda teeki, kuid riba ei tööta. Enne tagasivõtmist kogutud andmed võib teek veel ära saata. Rakendus tühistab kavandatud saatmise ja kustutab järgmisel käivitumisel selle, mis veel ootab. Juba käimasolevat saatmist ei pruugi ta suuta peatada.</p>
+<p>Rakendusel on internetiluba selle teegi ja loenduri pärast. Pakkumiste lugemine ja tasumäära arvutamine töötavad internetita.</p>
+
+<h2>Google Play ja hinnangud</h2>
+<p>Rakendus võib paluda Google’il näidata hindamisakent. Kas aken ilmub, otsustab Google. Rakendus ei saa teada, kas sa hinnangu annad.</p>
+<p>Kui kirjutad Google Plays arvustuse, näen selle sisu, sinu nime ja põhiandmeid, näiteks telefoni mudelit ja rakenduse versiooni. Google näitab mulle ka koondstatistikat, näiteks kui palju inimesi rakenduse installis ja millise lingi kaudu, ning krahhiaruandeid inimestelt, kes on Androidis diagnostikaandmete saatmise sisse lülitanud.</p>
+
+<h2>„Teata probleemist”</h2>
+<p>See nupp avab sinu e-posti valmis kirjaga: rakenduse ja Androidi versioon, telefoni tootja ja mudel, keel, rakenduse olek ja see, millised load tal on. Saad seda muuta või kustutada. Mina saan selle alles siis, kui sa selle ära saadad. Rakendus ei lisa manuseid. Kui lisad ise ekraanipildi, kata sellel kliendi andmed kinni.</p>
+
+<h2>Mis jääb telefoni</h2>
+<div class="scroll"><table>
+  <tr><th>Mis</th><th>Mida see sisaldab ja kui kauaks jääb</th></tr>
+  <tr><td>Seaded</td><td>Piirid, filtrid, keel, riba välimus ja asukoht. Lisaks see, kas rakendus on juba hinnangut palunud ja kas ta on näidanud vihjet pärast riba esimest peitmist, ning pärast uuendamist versioonilt 1.1.0 ka kuni kolm kuupäeva, millal selles versioonis vajutasid „Käivita”, ja märge, et selle tervituskuva on läbitud. Need jäävad alles, kuni kustutad rakenduse andmed või desinstallid rakenduse.</td></tr>
+  <tr><td>Rakenduse olek</td><td>Kas lugemine on sees, millised algsammud on tehtud, kas rakendus on oma keele telefoni seadetega juba kooskõlastanud, kas lugemine või riba on tõrkunud ja millise rakenduse piir on pärast soovitust tõusnud. Hoiatuse „Ei tööta” puhul jätab rakendus meelde ka põhjuse, millal ta märkas, et hoiatus on kadunud, mitu korda oli telefon selleks ajaks käivitatud ja millal rakendust viimati uuendati. Ta kustutab selle, kui probleem on möödas või lugemise peatad. Eraldi salvestatakse sinu ekraani lugemise nõusolek, kuni selle tagasi võtad. Pärast uuendamist võib rakendus meeles pidada ka seda, mitu korda ta sulle uut nõusolekut veel meelde tuletab ja millal ta seda kontrollis. Kui nõusoleku annad, kustutab ta selle. Muu jääb alles sama kauaks kui seaded.</td></tr>
+  <tr><td>Riik ja pakkumiste värvid</td><td>Riik, mille piire rakendus kasutab (mobiilivõrgu, SIM-kaardi või telefoni seadete järgi; rakendus ei kasuta GPS-i, kuid võrgu riik võib näidata, millises riigis sa oled), eurodes pakkumiste puhul ka teine riik, millele rakendus võib üle minna, ja mitme pakkumise juures ta selle tuvastas, viimase pakkumise valuuta ja see, kas iga viimasest 30 pakkumisest selles rakenduses ja valuutas oli roheline. Ilma summade, kuupäevade ja aadressideta. Eraldi kuni kolm kuupäeva: päevad, mil pakkumise kohale ilmus riba tulemusega. Neid on vaja ainult selleks, et rakendus saaks ühe korra hinnangut paluda. Kõik kustutatakse pärast nõusoleku tagasivõtmist.</td></tr>
+  <tr><td>Loendur</td><td>Ainult siis, kui lülitad sisse valiku „Aita OrderPiloti parandada”: see, mida kirjeldab <a href="#licznik">loenduri osa</a>, ja saatmiseks vajalikud ajad. Kustub, kui lülitad loenduri välja või võtad nõusoleku tagasi.</td></tr>
+  <tr><td>Androidi logi</td><td>Tehnilised kirjed, näiteks et riba ilmus või et loetud tekstist puudus summa. Ilma summade, minutite, kilomeetrite ja aadressideta. Tavalised rakendused ei saa seda lugeda, kuid mõned süsteemirakendused saavad. Millal kirjed kaovad, otsustab Android.</td></tr>
+</table></div>
+<p>Kui kasutad Androidi varundust, võivad seaded jõuda sinu Google’i kontole või uude telefoni. Ülejäänu tabelist varukoopiasse ei lähe, seega küsib rakendus uues telefonis uuesti nõusolekut.</p>
+
+<h2>Kuidas lugemine peatada ja andmed kustutada</h2>
+<ul>
+  <li><strong>Paus:</strong> vajuta „Peata”. Ainult rakenduse akna sulgemine lugemist välja ei lülita. Kui jätad selle sisse, proovib rakendus jätkata ka pärast telefoni taaskäivitamist.</li>
+  <li><strong>Nõusoleku tagasivõtmine:</strong> vali rakenduse seadetes „Võta ekraani lugemise nõusolek tagasi”. Lugemine lõpeb kohe ja rakendus lülitab oma juurdepääsetavuse teenuse välja, kui see on ühendatud. Kui lüliti jääb Androidis sisse, lülita see ise välja. Rakendus kustutab ka salvestatud riigi, valuuta ja pakkumiste värvid ning kõik, mis loendur on kogunud. Piirid ja riba välimus jäävad alles.</li>
+  <li><strong>Ainult loendur:</strong> lülita rakenduse seadetes „Aita OrderPiloti parandada” välja. Riba töötab edasi.</li>
+  <li><strong>Andmete kustutamine:</strong> kustuta rakenduse andmed või desinstalli rakendus. Samm-sammult: <a href="data-deletion.html#en">andmete kustutamine</a> (inglise keeles).</li>
+</ul>
+<p>Ilma ligipääsuta ekraanile ei saa rakendus tasumäära näidata.</p>
+
+<h2>Veebilehed</h2>
+<p>See leht ja orderpilot.com.pl töötavad GitHub Pagesi serverites, ka siis, kui kalkulaator on lisatud teisele lehele. GitHub salvestab turvalisuse pärast külastajate IP-aadressid. Mina ei ole lisanud küpsiseid ega statistikatööriistu. Kalkulaatorisse sisestatud arvud jäävad sinu brauserisse.</p>
+
+<h2>Kontakt</h2>
+<p><strong>E-post:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Vastan isiklikult.</p>
+
+<hr>
+
+<h2>Õiguslik osa (IKÜM)</h2>
+
+<h3>Vastutav töötleja</h3>
+<p>Krzysztof Brzezinski, rakenduse OrderPilot autor, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Miks ja mille alusel</h3>
+<div class="scroll"><table>
+  <tr><th>Andmed</th><th>Miks</th><th>Mille alusel</th></tr>
+  <tr><td>Sinu andmed ekraanilt</td><td>Tasumäära arvutamine ja piiride soovitamine telefonis. Mina neid andmeid ei saa.</td><td>Sinu nõusolek ekraanilt „Luba pakkumiste lugemine” (IKÜM artikli 6 lõike 1 punkt a). Tagasi võtad selle rakenduse seadetes. Tagasivõtmine ei mõjuta varasemat lugemist.</td></tr>
+  <tr><td>Teiste inimeste andmed ekraanil, näiteks kliendi aadress</td><td>Pakkumise tuvastamine telefonis. Muuks ma neid ei kasuta ja ma ei saa neid.</td><td>Õigustatud huvi: lugeda pakkumist, mille kõrval need andmed on (IKÜM artikli 6 lõike 1 punkt f). Need pärinevad kullerirakendusest või teisest aknast ekraanil. Rakendus neid ei salvesta.</td></tr>
+  <tr><td>Loenduri tulemused ja IP-aadress nende saatmisel</td><td>Kontrollida, kas rakendus töötab ja kus seda on vaja parandada</td><td>Sinu nõusolek: lülitad sisse valiku „Aita OrderPiloti parandada” (IKÜM artikli 6 lõike 1 punkt a). Võtad selle tagasi sama lülitiga. Tagasivõtmine kehtib edaspidiseks ega mõjuta varasemat saatmist.</td></tr>
+  <tr><td>ML Kiti tehnilised andmed</td><td>Teegi töö, parandamine ja täiustamine, väärkasutuse avastamine</td><td>Sinu nõusolek samalt ekraanilt (IKÜM artikli 6 lõike 1 punkt a). Nõusoleku tagasivõtmine peatab lugemise ja koos sellega teegi. See kehtib edaspidiseks: varem kogutud andmed võib teek veel ära saata.</td></tr>
+  <tr><td>Sinu e-post, kiri ja manused</td><td>Vastamine ja vea parandamine</td><td>Õigustatud huvi: sinu küsimuse lahendamine (IKÜM artikli 6 lõike 1 punkt f)</td></tr>
+  <tr><td>Arvustused, statistika ja krahhiaruanded Google Playst</td><td>Vigade parandamine ja arvustustele vastamine</td><td>Õigustatud huvi: rakenduse täiustamine (IKÜM artikli 6 lõike 1 punkt f)</td></tr>
+  <tr><td>IP-aadress selle lehe ja orderpilot.com.pl avamisel</td><td>Lehtede kuvamine ja kaitsmine</td><td>Õigustatud huvi: töötavad ja turvalised lehed (IKÜM artikli 6 lõike 1 punkt f)</td></tr>
+</table></div>
+<p>Andmete andmine on vabatahtlik. Rakendus ei otsusta sinu eest ega koosta sinust profiili.</p>
+
+<h3>Kes andmeid saab</h3>
+<p>Google: ML Kiti tehnilised andmed, hinnangud ja arvustused. Minu post on Gmailis, seega käivad ka mulle saadetud kirjad läbi Google’i. GitHub: lehti avavate inimeste IP-aadressid. Cloudflare: loenduri tulemused, mida ta hoiab minu ülesandel, ja ühenduse IP-aadress. Ma ei müü andmeid. Rakenduses pole reklaame.</p>
+
+<h3>Andmed väljaspool Euroopa Majanduspiirkonda</h3>
+<p>Andmed võivad jõuda väljapoole EMP-d, näiteks USA-sse. Ettevõtted ütlevad, millele nad tuginevad:</p>
+<ul>
+  <li><strong>Google:</strong> Euroopa Komisjoni otsused, sealhulgas ELi-USA andmekaitseraamistik (Data Privacy Framework), ja kus vaja, lepingu tüüptingimused. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Google’i kirjeldus</a>.</li>
+  <li><strong>GitHub:</strong> lepingu tüüptingimused ja sama raamistik. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubi kirjeldus</a> (inglise keeles).</li>
+  <li><strong>Cloudflare:</strong> sama raamistik, ja kui see enam ei kehtiks, lepingu tüüptingimused. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Andmetöötlusleping</a> (inglise keeles). Ettevõte on USA-st. Loenduri andmebaas asub ELis, kuid pakett ja sinu IP-aadress võivad teel jõuda ettevõtte serverisse väljaspool ELi.</li>
+</ul>
+
+<h3>Kuidas andmeid kaitstakse</h3>
+<p>Pakkumisi töödeldakse telefonis ja need ei jõua minu serverisse. Loendur saadab tulemusi ainult krüpteeritud ühendusega (HTTPS). Rakenduse failid on tema enda kaustas. ML Kiti andmed on Google’i sõnul saatmisel krüpteeritud.</p>
+
+<h3>Kui kaua</h3>
+<ul>
+  <li>Andmed telefonis: nagu tabelis „Mis jääb telefoni”.</li>
+  <li>Loenduri tulemused serveris: 13 kuud, pakettide numbrid nädal või kaks, tehnilistes koopiates kuni 7 päeva kauem.</li>
+  <li>Ühenduse andmed Cloudflare’is: Cloudflare ei nimeta oma privaatsuspoliitikas ajavahemikku.</li>
+  <li>ML Kiti tehnilised andmed: Google ei nimeta selle teegi lehtedel tähtaega.</li>
+  <li>Arvustused, statistika ja krahhiaruanded: näen neid nii kaua, kui Google neid Play Console’is näitab.</li>
+  <li>IP-aadressid GitHubis: GitHub ei nimeta tähtaega.</li>
+  <li>Kirjad mulle: kuni küsimus on lahendatud või kuni palud need kustutada.</li>
+</ul>
+
+<h3>Sinu õigused</h3>
+<p>Võid paluda ligipääsu oma andmetele, nende parandamist, kustutamist, piiramist või ülekandmist. See käib andmete kohta, mis mul on ja mida saan sinuga seostada, näiteks kirjad ja manused. Kirjuta ülaltoodud aadressil, vastan hiljemalt kuu aja jooksul. Ma ei näe sinu telefonis olevaid andmeid ega Google’ile saadetud tehnilisi andmeid, seega ei saa ma neid enda juurest otsida. Samuti ei saa ma öelda, millised loenduri tulemused tulid sinu telefonist.</p>
+<p><strong>Õigus esitada vastuväiteid.</strong> Kui aluseks on õigustatud huvi, võid oma konkreetsest olukorrast lähtudes igal ajal vastuväite esitada. Piisab kirjast samal aadressil.</p>
+<p>Võid esitada ka kaebuse Poola isikuandmete kaitse ameti juhile (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) või selle ELi riigi asutusele, kus elad.</p>
+
+<h3>Lapsed</h3>
+<p>Rakendus on töötavatele kulleritele. See ei ole mõeldud lastele.</p>
+
+<h3>Muudatused</h3>
+<p>Kui midagi muutub, parandan selle teksti, selle versiooni ja kuupäeva lehe all.</p>
+
+<h3 id="wersja-110">Kas sul on veel versioon 1.1.0?</h3>
+<p>Uuenda rakendust kohe, kui poes on uuem versioon. Seni arvesta, et versioon 1.1.0:</p>
+<ul>
+  <li>loeb Uberit ja Wolti ekraanipiltidelt, ka siis, kui pakkumist pole, ega värvi neil teisi rakendusi kinni,</li>
+  <li>salvestab telefoni logi summade, minutite, kilomeetrite ja ekraanil nähtavate rakenduste nimedega,</li>
+  <li>reageerib ka toidutellijate rakendusele Uber Eats,</li>
+  <li>saadab Google’ile samu tehnilisi andmeid, kuid ei ütle seda nõusoleku ekraanil,</li>
+  <li>ei sisalda nõusoleku tagasivõtmise nuppu. Lugemise lõpetab „Stop” ja andmed kustutab rakenduse desinstallimine.</li>
+</ul>
+<p>Versioon 2.0 küsib uuesti nõusolekut ja kustutab käivitumisel kättesaadavad vanad logid ja krahhifailid.</p>
+
+<footer>
+  <p>Poliitika versioon: 2.0 · Viimati uuendatud: 2026-12-29 · Kehtib rakenduse 2.0 kohta, versioonist 1.1.0 räägib viimane osa</p>
+  <p><a href="data-deletion.html#en">Andmete kustutamine</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumendid</a></p>
+</footer>
+
+</body>
+</html>

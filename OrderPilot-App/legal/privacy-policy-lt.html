@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privatumo politika - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Kalba: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Lietuvių</strong></nav>
+  <h1>Privatumo politika</h1>
+  <p class="subtitle">OrderPilot - nepriklausomas įrankis kurjeriams (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>Trumpai:</strong>
+  <ul>
+    <li><strong>Skaito ekraną.</strong> Kai duodate sutikimą ir paspaudžiate „Pradėti“, OrderPilot ieško pasiūlymų kurjerių programėlėse ir skaičiuoja įkainį. Tai daro telefone. Po atnaujinimo gali pradėti iškart, kai vėl duosite sutikimą.</li>
+    <li><strong>Neįrašo pasiūlymų į failą ir jų nesiunčia.</strong> Tai galioja pasiūlymų turiniui ir ekrano vaizdui.</li>
+    <li><strong>Google gauna techninius duomenis.</strong> Google biblioteka, kuri atpažįsta tekstą, siunčia Google duomenis apie telefoną ir savo veikimą, taip pat programėlės diegimo numerį.</li>
+    <li><strong>Galite įjungti „Padėti taisyti OrderPilot“.</strong> Tada programėlė ne dažniau kaip kartą per dieną siunčia man informaciją, ar ji veikia ir ar skaito Uber, Wolt, Glovo ir Bolt Food pasiūlymus, ir SIM kortelės šalį. Iš pradžių tai išjungta. <a href="#licznik">Ką tiksliai siunčia</a>.</li>
+    <li><strong>Jūs tai sustabdote.</strong> „Sustabdyti“ užbaigia skaitymą. Programėlės nustatymuose galite atšaukti sutikimą skaityti ekraną ir išjungti „Padėti taisyti OrderPilot“.</li>
+  </ul>
+</div>
+
+<h2>Ką programėlė skaito ekrane</h2>
+<p>OrderPilot ieško sumos, laiko ir atstumo Uber Driver, Wolt, Glovo ir Bolt Food pasiūlymuose. Programėlėse Wolt, Glovo ir Bolt Food taip pat tikrina, ar už užsakymą mokama grynaisiais. Dar žiūri, kur yra mygtukai, kad juosta jų neuždengtų. Iš sumos, laiko ir atstumo skaičiuoja apytikslį įkainį ir rodo jį juostoje. Taip pat įsimena paskutinių pasiūlymų valiutą ir spalvas, kad parinktų ribas ir pasiūlytų jas pakeisti.</p>
+<p>Naudoja Android pritaikymo neįgaliesiems paslaugą. Pirmą kartą pradeda tik tada, kai duodate sutikimą ekrane „Leiskite skaityti pasiūlymus“ ir paspaudžiate „Pradėti“. Jei skaitymas buvo įjungtas prieš atnaujinimą, po naujo sutikimo jis gali tęstis pats.</p>
+<p>Ką mato:</p>
+<ul>
+  <li><strong>Kurjerių programėlių langus:</strong> visą tekstą ir elementų aprašus lange bei mygtukų vietą. Pasiūlymo duomenis iš jų atrenka telefone.</li>
+  <li><strong>Kitas programėles:</strong> iš jų langų skaito tik programėlės pavadinimą ir vietą ekrane. Tai tikrina maždaug kas 2 sekundes, kad žinotų, ar pasiūlymas yra viršuje.</li>
+  <li><strong>Android 11 ir naujesnė:</strong> kiekvienoje iš keturių programėlių pirma skaito lango tekstą. Ekrano kopiją daro, kai tekste trūksta pasiūlymo arba jo dalies.</li>
+  <li><strong>Android 8, 9 ir 10:</strong> telefonas atskirai klausia, ar bendrinti visą ekraną. Be to arba bendrinimui nutrūkus skaitymas neveikia nė vienoje iš keturių programėlių. Glovo ir Bolt Food programėlė skaito tik iš lango teksto. Uber ir Wolt taip pat pirma iš teksto, o kai jame ko nors trūksta - iš vaizdo. Kol nepaspaudžiate „Sustabdyti“, ima pavienius kadrus. Vaizdo įrašo nedaro.</li>
+</ul>
+<p>Ką verta žinoti apie kopijas:</p>
+<ul>
+  <li>Programėlė jas daro tik tada, kai ekrane matoma kurjerių programėlė. Jos gali dažnai kartotis, net kai pasiūlymo nėra.</li>
+  <li>Kopija apima visą ekraną, todėl joje gali būti pranešimas arba kitos programėlės dalis. Prieš atpažindama tekstą programėlė iškerpa kurjerių programėlės lango sritį ir uždažo aptiktus langus, kurie jį dengia.</li>
+  <li>Sluoksnį per visą arba beveik visą ekraną, pavyzdžiui, šviesos filtrą, programėlė laiko permatomu ir jo neuždažo. Todėl tai, kas jame matoma, gali likti vaizde. Kitos informacijos gali likti ir tada, kai Android parodo programėlei ne visus langus arba ekranas pasikeičia. Tekstas atpažįstamas telefone.</li>
+  <li>Kurjerių programėlės lange gali būti kitų žmonių duomenų, pavyzdžiui, kliento adresas. Programėlei jų skaičiavimui nereikia ir ji jų neįrašo į failą.</li>
+  <li>Perskaičiusi programėlė ištrina kopiją iš atminties. Į failą jos neįrašo. Tačiau dviejų paskutinių vaizdų tekstą ji laiko telefono atmintyje, kad nereikėtų to paties atpažinti du kartus ir būtų taupoma baterija. Jame gali būti ekrane matomas adresas. Tekstas dingsta, kai kurjerių programėlės nebėra ekrane, ekranas užgęsta arba sustabdote skaitymą, paprastai maždaug per 2 sekundes. Į failą jis neįrašomas ir niekur nesiunčiamas. Kad atskirtų naują pasiūlymą nuo ankstesnio, programėlė įsimena ir paskutinį kiekvienos kurjerių programėlės pasiūlymą, be kita ko, sumą, laiką, atstumą ir tai, ar mokama grynaisiais. Programėlėje Glovo tai gali būti ir pirmasis tekstas po suma, pavyzdžiui, įstaigos pavadinimas arba adresas. Tai laiko tik telefono atmintyje, net kai tos kurjerių programėlės nebėra ekrane. Tai pakeičia kitas pasiūlymas, o dingsta vėliausiai tada, kai atšaukiate sutikimą arba telefonas visiškai uždaro programėlę. Tai taip pat neįrašoma į failą ir niekur nesiunčiama.</li>
+</ul>
+<p>OrderPilot neprisijungia prie jūsų kurjerio paskyros. Nieko už jus nespaudžia, užsakymų nepriima ir neatmeta.</p>
+
+<h2 id="licznik">Ką siunčia „Padėti taisyti OrderPilot“</h2>
+<p>Tai skaitiklis, kuris man parodo, ar programėlė veikia ir kur neperskaito pasiūlymų. Iš pradžių jis išjungtas. Jį įjungiate patys, o be jo programėlė veikia taip pat.</p>
+<p>Kai jį įjungiate, programėlė ne dažniau kaip kartą per dieną siunčia į mano serverį:</p>
+<ul>
+  <li><strong>Tris žingsnius, kiekvieną vieną kartą nuo įjungimo:</strong> skaitiklis įjungtas, pirmoji juosta ekrane, juosta ekrane praėjus bent savaitei po tos pirmosios.</li>
+  <li><strong>Rezultatus atskirai apie Uber, Wolt, Glovo ir Bolt Food:</strong> juosta pasirodė, programėlė neperskaitė bent pusės aptiktų pasiūlymų arba per maždaug 30 minučių, kai kurjerių programėlė buvo ekrane, neaptiko nė vieno. Per vieną dieną gali atsirasti daugiau nei vienas rezultatas. Tai apytiksliai duomenys. Patvirtinto rezultato programėlė tą pačią savaitę antrą kartą nesiunčia.</li>
+  <li><strong>SIM kortelės šalį</strong> su kiekvienu tokiu rezultatu, pavyzdžiui, Lenkija. Ji netikrina, kur esate. Šalį, kurios nėra sąraše, arba trūkstamą kortelę siunčia kaip „kita“.</li>
+  <li><strong>Atsitiktinį paketo numerį.</strong> Kiekvienas naujas paketas turi kitą. Kai programėlė tą patį paketą siunčia dar kartą, numeris lieka tas pats, kad serveris jo nesuskaičiuotų du kartus.</li>
+</ul>
+<p>Rezultate yra kurjerių programėlės pavadinimas, todėl iš jo matyti, kad ja naudojatės. Kitų programėlių sąrašo OrderPilot nesiunčia.</p>
+<p>Daugiau nieko į paketą nededa. Jame nėra vardo, adreso, sumų, ekrano vaizdo, nuolatinio diegimo numerio, telefono modelio, Android versijos ir kalbos.</p>
+
+<h3>Kur tai laikoma ir kiek laiko</h3>
+<ul>
+  <li><strong>Telefone:</strong> programėlė skaičiuoja einamosios dienos pasiūlymus, neperskaitytus pasiūlymus ir kurjerių programėlių laiką ekrane. Šių skaičių nesiunčia, siunčia tik rezultatą. Įrašas laukia siuntimo iki 7 dienų, o parengtas paketas patvirtinimo - dar iki 7. Paskui programėlė juos ištrina per kitą patikrinimą, todėl jei ji ilgai neveikia, jie gali likti ilgiau.</li>
+  <li><strong>Serveryje:</strong> įrašai pridedami prie savaitės sumų, pavyzdžiui, „Lenkija, Wolt, juosta: 12“. Serveris neįrašo, kurie įrašai atėjo kartu. Sumas ištrina po 13 mėnesių, o paketų numerius po savaitės ar dviejų. Techninės duomenų bazės kopijos gali likti dar 7 dienas.</li>
+  <li><strong>Mažos grupės:</strong> pasibaigus savaitei serveris šalį pakeičia į „kita“, jei ten nė vienas tos programėlės rezultatas neturi trijų pranešimų. Jis skaičiuoja pranešimus, o ne telefonus: išjungus ir vėl įjungus skaitiklį telefonas gali tą patį pranešti antrą kartą. Pavienis pranešimas gali likti prie šalies, kai kitas tos programėlės rezultatas turi tris. Nežinau, kieno jis.</li>
+  <li><strong>Kas tai laiko:</strong> serveris veikia įmonėje Cloudflare, kuri duomenis laiko mano pavedimu. Skaitiklio duomenų bazė yra Europos Sąjungoje. Paketą pirmiausia priima netoli jūsų telefono esantis Cloudflare serveris, o jis gali būti už Sąjungos ribų. Jungiantis Cloudflare gauna jūsų IP adresą. Mano skaitiklis jo neskaito ir neįrašo į duomenų bazę.</li>
+</ul>
+
+<h3>Kaip tai išjungti</h3>
+<p>Atidarykite programėlės nustatymus ir išjunkite „Padėti taisyti OrderPilot“. Programėlė nepradeda naujo siuntimo, nutraukia vykstantį ir ištrina iš telefono viską, ką surinko skaitiklis. Rezultatas, kurį serveris jau gavo, dar gali būti suskaičiuotas. Tas pats įvyksta atšaukus sutikimą skaityti ekraną.</p>
+<p>Prie sumų jau pridėti rezultatai jose lieka iki 13 mėnesių. Niekas nerodo, iš kurio telefono jie atėjo, todėl negaliu jų rasti ar atimti.</p>
+<p>Vien „Sustabdyti“ skaitiklio neišjungia ir laukiančių rezultatų neištrina. Programėlė dar gali juos išsiųsti. Jungiklis taip pat netaikomas duomenims, kuriuos siunčia toliau aprašyta Google biblioteka.</p>
+
+<h2 id="google">Kas patenka į Google</h2>
+<p>Tekstą kopijose atpažįsta Google ML Kit biblioteka. Tai daro telefone, nesiųsdama vaizdo ir teksto. Ji paleidžiama tik gavus jūsų sutikimą, skaitant pirmą kopiją. Tada ji siunčia Google techninius duomenis, tarp jų:</p>
+<ul>
+  <li>telefono gamintoją ir modelį, Android versiją ir duomenis apie lustus, kurie greitina skaičiavimus,</li>
+  <li>OrderPilot pavadinimą ir versiją,</li>
+  <li>šio programėlės diegimo numerį (juo atskiriami diegimai; Google nurodo, kad jis neskirtas žmogui ar telefonui nustatyti),</li>
+  <li>vaizdo formatą ir dydį, rezultato dydį, funkcijos nustatymus ir versiją, veikimo laiką, įvykio rūšį ir klaidų kodus.</li>
+</ul>
+<p>Google juos naudoja bibliotekai tikrinti, taisyti ir tobulinti bei piktnaudžiavimui aptikti. Biblioteka gali jungtis prie Google ir dėl pataisymų bei informacijos apie telefono suderinamumą. Google nurodo, kad šiuos duomenis siunčia užšifruotus (HTTPS) ir neperduoda kitoms įmonėms. Manęs jie nepasiekia. Išsamus aprašas anglų kalba: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kit duomenų sąrašas</a>.</p>
+<p>Paties šių duomenų siuntimo išjungti negalima. Sutikimą dėl jo duodate ekrane „Leiskite skaityti pasiūlymus“. Jei to nenorite, atšaukite sutikimą skaityti ekraną: programėlė nustos naudoti šią biblioteką, bet juosta neveiks. Duomenis, surinktus prieš atšaukimą, biblioteka dar gali išsiųsti. Programėlė atšaukia suplanuotą siuntimą, o kitą kartą paleista ištrina tai, kas dar laukia. Jau vykstančio siuntimo ji gali nesustabdyti.</p>
+<p>Programėlė turi interneto leidimą dėl šios bibliotekos ir dėl skaitiklio. Pasiūlymų skaitymas ir įkainių skaičiavimas veikia be interneto.</p>
+
+<h2>„Google Play“ ir įvertinimai</h2>
+<p>Programėlė gali paprašyti Google parodyti įvertinimo langą. Ar langas pasirodys, sprendžia Google. Programėlė nesužino, ar įvertinsite.</p>
+<p>Jei parašote atsiliepimą „Google Play“, matau jo turinį, jūsų vardą ir pagrindinius duomenis, pavyzdžiui, telefono modelį ir programėlės versiją. Google man rodo ir bendrą statistiką, pavyzdžiui, kiek žmonių įdiegė programėlę ir iš kurios nuorodos, bei strigčių ataskaitas iš žmonių, kurie Android įjungė diagnostikos duomenų siuntimą.</p>
+
+<h2>„Pranešti apie problemą“</h2>
+<p>Šis mygtukas atidaro jūsų el. paštą su paruoštu laišku: programėlės ir Android versija, telefono gamintojas ir modelis, kalba, programėlės būsena ir kokius leidimus ji turi. Galite jį pakeisti arba ištrinti. Gausiu jį tik tada, kai išsiųsite. Programėlė nieko neprideda. Jei pridėsite savo ekrano kopiją, uždenkite joje kliento duomenis.</p>
+
+<h2>Kas lieka telefone</h2>
+<div class="scroll"><table>
+  <tr><th>Kas</th><th>Kas tai yra ir kiek laiko lieka</th></tr>
+  <tr><td>Nustatymai</td><td>Ribos, filtrai, kalba, juostos išvaizda ir vieta. Taip pat ar programėlė jau prašė įvertinimo ir ar parodė patarimą pirmą kartą paslėpus juostą, o po atnaujinimo iš 1.1.0 ir daugiausia trys datos, kada toje versijoje paspaudėte „Pradėti“, ir žyma, kad jos pasveikinimo ekraną jau praėjote. Lieka, kol neištrinsite programėlės duomenų arba jos nepašalinsite.</td></tr>
+  <tr><td>Programėlės būsena</td><td>Ar skaitymas įjungtas, kurie pradiniai žingsniai atlikti, ar programėlė jau suderino savo kalbą su telefono nustatymais, ar buvo skaitymo arba juostos trikčių ir kurios programėlės riba po pasiūlymo padidėjo. Prie įspėjimo „Neveikia“ programėlė taip pat įsimena priežastį, kada pastebėjo, kad įspėjimas dingo, kiek kartų iki tol buvo įjungtas telefonas ir kada programėlė paskutinį kartą buvo atnaujinta. Ji tai ištrina, kai problema praeina arba sustabdote skaitymą. Atskirai saugomas jūsų sutikimas skaityti ekraną, kol jo neatšauksite. Po atnaujinimo programėlė taip pat gali įsiminti, kiek kartų dar primins apie naują sutikimą ir kada tai tikrino. Ji tai ištrina, kai duodate sutikimą. Visa kita lieka tiek pat, kiek nustatymai.</td></tr>
+  <tr><td>Šalis ir pasiūlymų spalvos</td><td>Šalis, kurios ribas programėlė naudoja (pagal mobiliojo ryšio tinklą, SIM kortelę arba telefono nustatymus; programėlė nenaudoja GPS, bet tinklo šalis gali rodyti, kurioje šalyje esate), kai pasiūlymai eurais, dar ir antra šalis, į kurią programėlė gali pereiti, ir per kiek pasiūlymų ją aptiko, paskutinio pasiūlymo valiuta ir ar kiekvienas iš paskutinių 30 pasiūlymų toje programėlėje ir ta valiuta buvo žalias. Be sumų, datų ir adresų. Atskirai daugiausia trys datos: dienos, kai virš pasiūlymo pasirodė juosta su rezultatu. Jos reikalingos tik tam, kad programėlė vieną kartą paprašytų įvertinimo. Viskas ištrinama atšaukus sutikimą.</td></tr>
+  <tr><td>Skaitiklis</td><td>Tik kai įjungiate „Padėti taisyti OrderPilot“: tai, ką aprašo <a href="#licznik">dalis apie skaitiklį</a>, ir siuntimui reikalingos datos. Ištrinama išjungus skaitiklį arba atšaukus sutikimą.</td></tr>
+  <tr><td>Android žurnalas</td><td>Techniniai įrašai, pavyzdžiui, kad juosta pasirodė arba kad perskaitytame tekste trūko sumos. Be sumų, minučių, kilometrų ir adresų. Įprastos programėlės jo perskaityti negali, bet kai kurios sistemos programėlės gali. Kada įrašai dings, sprendžia Android.</td></tr>
+</table></div>
+<p>Jei naudojate Android atsarginę kopiją, nustatymai gali patekti į jūsų Google paskyrą arba naują telefoną. Kiti lentelės duomenys į atsarginę kopiją nepatenka, todėl naujame telefone programėlė vėl paprašys sutikimo.</p>
+
+<h2>Kaip sustabdyti ir ištrinti</h2>
+<ul>
+  <li><strong>Pertrauka:</strong> paspauskite „Sustabdyti“. Vien uždarius programėlės langą skaitymas neišsijungia. Jei paliksite jį įjungtą, programėlė bandys tęsti ir iš naujo paleidus telefoną.</li>
+  <li><strong>Sutikimo atšaukimas:</strong> programėlės nustatymuose pasirinkite „Atšaukti sutikimą skaityti ekraną“. Skaitymas iškart baigiasi, o programėlė išjungia savo pritaikymo neįgaliesiems paslaugą, jei ji prijungta. Jei jungiklis Android nustatymuose lieka įjungtas, išjunkite jį rankiniu būdu. Programėlė ištrina ir išsaugotą šalį, valiutą bei pasiūlymų spalvas ir viską, ką surinko skaitiklis. Ribos ir juostos išvaizda lieka.</li>
+  <li><strong>Tik skaitiklis:</strong> programėlės nustatymuose išjunkite „Padėti taisyti OrderPilot“. Juosta veikia toliau.</li>
+  <li><strong>Duomenų ištrynimas:</strong> ištrinkite programėlės duomenis arba ją pašalinkite. Žingsnis po žingsnio: <a href="data-deletion.html#en">duomenų ištrynimas</a> (anglų kalba).</li>
+</ul>
+<p>Be prieigos prie ekrano programėlė negali rodyti įkainių.</p>
+
+<h2>Svetainės</h2>
+<p>Šis puslapis ir orderpilot.com.pl veikia GitHub Pages serveriuose, net kai skaičiuoklė įterpta kitoje svetainėje. GitHub saugumo sumetimais registruoja lankytojų IP adresus. Aš pats nepridėjau slapukų ar statistikos įrankių. Į skaičiuoklę įrašyti skaičiai lieka jūsų naršyklėje.</p>
+
+<h2>Kontaktai</h2>
+<p><strong>El. paštas:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Atsakau asmeniškai.</p>
+
+<hr>
+
+<h2>Teisinė dalis (BDAR)</h2>
+
+<h3>Duomenų valdytojas</h3>
+<p>Krzysztof Brzezinski, programėlės OrderPilot autorius, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Kodėl ir kokiu pagrindu</h3>
+<div class="scroll"><table>
+  <tr><th>Duomenys</th><th>Kodėl</th><th>Kokiu pagrindu</th></tr>
+  <tr><td>Jūsų duomenys iš ekrano</td><td>Įkainio skaičiavimas ir ribų siūlymas telefone. Šių duomenų negaunu.</td><td>Jūsų sutikimas iš ekrano „Leiskite skaityti pasiūlymus“ (BDAR 6 straipsnio 1 dalies a punktas). Jį atšaukiate programėlės nustatymuose. Atšaukimas neturi įtakos ankstesniam skaitymui.</td></tr>
+  <tr><td>Kitų žmonių duomenys ekrane, pavyzdžiui, kliento adresas</td><td>Pasiūlymo atpažinimas telefone. Niekam kitam jų nenaudoju ir jų negaunu.</td><td>Teisėtas interesas: perskaityti pasiūlymą, šalia kurio yra šie duomenys (BDAR 6 straipsnio 1 dalies f punktas). Jie gaunami iš kurjerių programėlės arba kito lango ekrane. Programėlė jų neįrašo į failą.</td></tr>
+  <tr><td>Skaitiklio rezultatai ir IP adresas juos siunčiant</td><td>Patikrinti, ar programėlė veikia ir kur ją reikia taisyti</td><td>Jūsų sutikimas: įjungiate „Padėti taisyti OrderPilot“ (BDAR 6 straipsnio 1 dalies a punktas). Jį atšaukiate tuo pačiu jungikliu. Atšaukimas galioja ateičiai ir neturi įtakos ankstesniam siuntimui.</td></tr>
+  <tr><td>ML Kit techniniai duomenys</td><td>Bibliotekos veikimas, taisymas ir tobulinimas, piktnaudžiavimo aptikimas</td><td>Jūsų sutikimas iš to paties ekrano (BDAR 6 straipsnio 1 dalies a punktas). Atšaukus sutikimą sustoja skaitymas, o kartu ir biblioteka. Tai galioja ateičiai: anksčiau surinktus duomenis biblioteka dar gali išsiųsti.</td></tr>
+  <tr><td>Jūsų el. paštas, laiškas ir priedai</td><td>Atsakymas ir klaidos taisymas</td><td>Teisėtas interesas: išspręsti jūsų klausimą (BDAR 6 straipsnio 1 dalies f punktas)</td></tr>
+  <tr><td>Atsiliepimai, statistika ir strigčių ataskaitos iš „Google Play“</td><td>Klaidų taisymas ir atsakymai į atsiliepimus</td><td>Teisėtas interesas: tobulinti programėlę (BDAR 6 straipsnio 1 dalies f punktas)</td></tr>
+  <tr><td>IP adresas atidarant šį puslapį ir orderpilot.com.pl</td><td>Svetainių rodymas ir apsauga</td><td>Teisėtas interesas: veikiančios ir saugios svetainės (BDAR 6 straipsnio 1 dalies f punktas)</td></tr>
+</table></div>
+<p>Duomenis pateikiate savanoriškai. Programėlė už jus nesprendžia ir nekuria jūsų profilio.</p>
+
+<h3>Kas gauna duomenis</h3>
+<p>Google: ML Kit techninius duomenis, įvertinimus ir atsiliepimus. Mano paštas veikia per Gmail, todėl ir laiškai man eina per Google. GitHub: svetaines atidarančių žmonių IP adresus. Cloudflare: skaitiklio rezultatus, kuriuos laiko mano pavedimu, ir ryšio IP adresą. Duomenų neparduodu. Programėlėje nėra reklamų.</p>
+
+<h3>Duomenys už Europos ekonominės erdvės ribų</h3>
+<p>Duomenys gali patekti už EEE ribų, pavyzdžiui, į JAV. Įmonės nurodo, kuo tai grindžia:</p>
+<ul>
+  <li><strong>Google:</strong> Europos Komisijos sprendimai, tarp jų ES ir JAV duomenų privatumo sistema (Data Privacy Framework), o kur reikia - standartinės sutarčių sąlygos. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Google aprašas</a>.</li>
+  <li><strong>GitHub:</strong> standartinės sutarčių sąlygos ir ta pati sistema. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub aprašas</a> (anglų kalba).</li>
+  <li><strong>Cloudflare:</strong> ta pati sistema, o jei ji nustotų galioti, standartinės sutarčių sąlygos. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Duomenų tvarkymo sutartis</a> (anglų kalba). Įmonė yra iš JAV. Skaitiklio duomenų bazė yra ES, bet paketas ir jūsų IP adresas pakeliui gali patekti į jos serverį už ES ribų.</li>
+</ul>
+
+<h3>Kaip duomenys apsaugoti</h3>
+<p>Pasiūlymai apdorojami telefone ir nepatenka į mano serverį. Skaitiklis rezultatus siunčia tik šifruotu ryšiu (HTTPS). Programėlės failai yra jos pačios aplanke. ML Kit duomenys, kaip nurodo Google, siunčiami užšifruoti.</p>
+
+<h3>Kiek laiko</h3>
+<ul>
+  <li>Duomenys telefone: kaip lentelėje „Kas lieka telefone“.</li>
+  <li>Skaitiklio rezultatai serveryje: 13 mėnesių, paketų numeriai savaitę ar dvi, o techninėse kopijose iki 7 dienų ilgiau.</li>
+  <li>Ryšio duomenys Cloudflare: Cloudflare savo privatumo politikoje laikotarpio nenurodo.</li>
+  <li>ML Kit techniniai duomenys: Google šios bibliotekos puslapiuose laikotarpio nenurodo.</li>
+  <li>Atsiliepimai, statistika ir strigčių ataskaitos: matau tol, kol Google juos rodo „Play Console“.</li>
+  <li>IP adresai GitHub: GitHub laikotarpio nenurodo.</li>
+  <li>Laiškai man: kol klausimas išspręstas arba kol paprašysite ištrinti.</li>
+</ul>
+
+<h3>Jūsų teisės</h3>
+<p>Galite prašyti susipažinti su savo duomenimis, juos ištaisyti, ištrinti, apriboti ar perkelti. Tai taikoma duomenims, kuriuos turiu ir galiu su jumis susieti, pavyzdžiui, laiškams ir priedams. Rašykite aukščiau nurodytu adresu, atsakysiu ne vėliau kaip per mėnesį. Nematau duomenų jūsų telefone ir Google išsiųstų techninių duomenų, todėl negaliu jų pas save surasti. Taip pat negaliu nustatyti, kurie skaitiklio rezultatai atėjo iš jūsų telefono.</p>
+<p><strong>Teisė nesutikti.</strong> Kai pagrindas yra teisėtas interesas, galite bet kada nesutikti dėl priežasčių, susijusių su jūsų konkrečiu atveju. Pakanka laiško tuo pačiu adresu.</p>
+<p>Taip pat galite pateikti skundą Lenkijos asmens duomenų apsaugos tarnybos pirmininkui (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) arba ES šalies, kurioje gyvenate, institucijai.</p>
+
+<h3>Vaikai</h3>
+<p>Programėlė skirta dirbantiems kurjeriams. Ji neskirta vaikams.</p>
+
+<h3>Pakeitimai</h3>
+<p>Kai kas nors pasikeis, pataisysiu šį tekstą, jo versiją ir datą apačioje.</p>
+
+<h3 id="wersja-110">Dar turite 1.1.0 versiją?</h3>
+<p>Atnaujinkite programėlę, kai tik parduotuvėje bus naujesnė versija. Iki tol turėkite omenyje, kad 1.1.0 versija:</p>
+<ul>
+  <li>skaito Uber ir Wolt iš ekrano kopijų, net kai pasiūlymo nėra, ir jose neuždažo kitų programėlių,</li>
+  <li>telefone saugo žurnalą su sumomis, minutėmis, kilometrais ir ekrane matomų programėlių pavadinimais,</li>
+  <li>reaguoja ir į Uber Eats, skirtą maistą užsisakantiems žmonėms,</li>
+  <li>siunčia Google tuos pačius techninius duomenis, bet sutikimo ekrane to nepasako,</li>
+  <li>neturi mygtuko sutikimui atšaukti. Skaitymą užbaigia „Stop“, o duomenys ištrinami pašalinus programėlę.</li>
+</ul>
+<p>2.0 versija vėl paprašo sutikimo ir paleidžiama ištrina pasiekiamus senus žurnalus ir strigčių failus.</p>
+
+<footer>
+  <p>Politikos versija: 2.0 · Paskutinis atnaujinimas: 2026-12-29 · Taikoma programėlei 2.0, apie 1.1.0 yra paskutinė dalis</p>
+  <p><a href="data-deletion.html#en">Duomenų ištrynimas</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumentai</a></p>
+</footer>
+
+</body>
+</html>

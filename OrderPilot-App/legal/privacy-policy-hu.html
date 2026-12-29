@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adatvédelmi irányelvek - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Nyelv: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Magyar</strong></nav>
+  <h1>Adatvédelmi irányelvek</h1>
+  <p class="subtitle">OrderPilot - független eszköz futároknak (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>Röviden:</strong>
+  <ul>
+    <li><strong>Olvassa a képernyőt.</strong> Ha hozzájárulsz, és megnyomod ezt: „Indítás”, az OrderPilot ajánlatokat keres a futárappokban, és kiszámolja, mennyit keresel. Ezt a telefonon végzi. Frissítés után rögtön elindulhat, amint újra hozzájárulsz.</li>
+    <li><strong>Nem menti és nem küldi el az ajánlatokat.</strong> Ez az ajánlatok tartalmára és a képernyő képére is igaz.</li>
+    <li><strong>A Google műszaki adatokat kap.</strong> A Google szövegfelismerő programkönyvtára adatokat küld a Google-nek a telefonról és a saját működéséről, köztük az app telepítési számát.</li>
+    <li><strong>Bekapcsolhatod ezt: „Segíts javítani az OrderPilotot”.</strong> Ekkor az app naponta legfeljebb egyszer elküldi nekem, hogy működik-e, és hogy olvassa-e az Uber, a Wolt, a Glovo és a Bolt Food ajánlatait, valamint a SIM-kártya országát. Kezdetben ez ki van kapcsolva. <a href="#licznik">Mit küld pontosan</a>.</li>
+    <li><strong>Te állítod le.</strong> A „Leállítás” gomb befejezi az olvasást. Az app beállításaiban visszavonhatod a képernyő olvasásához adott hozzájárulást, és kikapcsolhatod ezt: „Segíts javítani az OrderPilotot”.</li>
+  </ul>
+</div>
+
+<h2>Mit olvas az app a képernyőről</h2>
+<p>Az OrderPilot az összeget, az időt és a távolságot keresi az Uber Driver, a Wolt, a Glovo és a Bolt Food ajánlataiban. A Wolt, a Glovo és a Bolt Food esetében azt is ellenőrzi, hogy készpénzes-e a rendelés. Azt is nézi, hol vannak a gombok, hogy a sáv ne takarja el őket. Az összegből, az időből és a távolságból kiszámolja a becsült keresetet, és a sávon mutatja. Megjegyzi a legutóbbi ajánlatok pénznemét és színét is, hogy határokat válasszon, és javasolja a módosításukat.</p>
+<p>Az Android kisegítő szolgáltatását használja. Először csak akkor kezdi el, ha hozzájárulsz ezen a képernyőn: „Engedélyezd az ajánlatok olvasását”, és megnyomod ezt: „Indítás”. Ha az olvasás a frissítés előtt be volt kapcsolva, az új hozzájárulás után magától folytatódhat.</p>
+<p>Mit lát:</p>
+<ul>
+  <li><strong>A futárappok ablakait:</strong> az ablak teljes szövegét, az elemek leírását és a gombok helyét. Az ajánlat adatait ebből a telefonon választja ki.</li>
+  <li><strong>Más appokat:</strong> az ablakaikból csak az app nevét és a képernyőn elfoglalt helyét olvassa ki. Körülbelül 2 másodpercenként néz oda, hogy tudja, az ajánlat van-e felül.</li>
+  <li><strong>Android 11 és újabb:</strong> mind a négy appnál először az ablak szövegét olvassa. Akkor készít képernyőképet, ha a szövegből hiányzik az ajánlat vagy egy része.</li>
+  <li><strong>Android 8, 9 és 10:</strong> a telefon külön megkérdezi, megosztod-e a teljes képernyőt. Enélkül, vagy ha a megosztás megszakad, az olvasás a négy app egyikében sem működik. A Glovót és a Bolt Foodot az app csak az ablak szövegéből olvassa. Az Ubert és a Woltot is először a szövegből, és ha abból hiányzik valami, a képről. Amíg meg nem nyomod ezt: „Leállítás”, egyes képkockákat vesz. Videót nem készít.</li>
+</ul>
+<p>Amit a képekről érdemes tudni:</p>
+<ul>
+  <li>Az app csak akkor készít képet, ha futárapp látszik a képernyőn. Ez gyakran ismétlődhet, akkor is, ha nincs ajánlat.</li>
+  <li>A kép a teljes képernyőt mutatja, ezért lehet rajta értesítés vagy egy másik app részlete. A szöveg felismerése előtt az app kivágja a futárapp ablakának területét, és kitakarja az előtte lévő észlelt ablakokat.</li>
+  <li>A teljes vagy majdnem teljes képernyőt fedő réteget, például a fényszűrőt, az app átlátszónak tekinti, és nem takarja ki. Ezért ami azon látszik, a képen maradhat. Más információ akkor is maradhat, ha az Android nem mutat meg minden ablakot az appnak, vagy a képernyő megváltozik. A szöveg felismerése a telefonon történik.</li>
+  <li>A futárapp ablakában mások adatai is lehetnek, például a vevő címe. Az appnak ezek nem kellenek a számoláshoz, és nem menti el őket.</li>
+  <li>Olvasás után az app törli a képet a memóriából. Fájlba nem menti. Az utolsó két kép szövegét viszont a telefon memóriájában tartja, hogy ne ismerje fel kétszer ugyanazt, és kímélje az akkumulátort. Ebben szerepelhet a képernyőn látható cím is. A szöveg eltűnik, ha a futárapp már nincs a képernyőn, a képernyő kikapcsol, vagy leállítod az olvasást, általában körülbelül 2 másodpercen belül. Fájlba nem kerül, és az app nem küldi el. Hogy az új ajánlatot meg tudja különböztetni az előzőtől, az app minden futárapp utolsó ajánlatát is megjegyzi, többek között az összeget, az időt, a távolságot és azt, hogy készpénzes-e. A Glovo esetében ez lehet az összeg alatti első szöveg is, például az étterem neve vagy egy cím. Ezt csak a telefon memóriájában tartja, akkor is, ha az a futárapp már nincs a képernyőn. A következő ajánlat felváltja, és legkésőbb akkor tűnik el, amikor visszavonod a hozzájárulást, vagy a telefon teljesen bezárja az appot. Ez sem kerül fájlba, és az app ezt sem küldi el.</li>
+</ul>
+<p>Az OrderPilot nem lép be a futárfiókodba. Helyetted semmire nem koppint, rendelést nem fogad el és nem utasít el.</p>
+
+<h2 id="licznik">Mit küld ez: „Segíts javítani az OrderPilotot”</h2>
+<p>Ez egy számláló, amely megmondja nekem, hogy működik-e az app, és hol nem olvassa az ajánlatokat. Kezdetben ki van kapcsolva. Te kapcsolod be, és nélküle az app ugyanúgy működik.</p>
+<p>Ha bekapcsolod, az app naponta legfeljebb egyszer ezt küldi a szerveremre:</p>
+<ul>
+  <li><strong>Három lépés, mindegyik egyszer a bekapcsolástól:</strong> a számláló bekapcsolva, az első sáv a képernyőn, egy sáv a képernyőn legalább egy héttel az első után.</li>
+  <li><strong>Eredmények külön az Uber, a Wolt, a Glovo és a Bolt Food esetén:</strong> megjelent a sáv, az app az észlelt ajánlatok legalább felét nem tudta elolvasni, vagy egyet sem észlelt, miközben a futárapp körülbelül 30 percig a képernyőn volt. Egy nap egynél több eredmény is születhet. Ezek tájékoztató adatok. A megerősített eredményt az app ugyanazon a héten nem küldi el még egyszer.</li>
+  <li><strong>A SIM-kártya országa</strong> minden ilyen eredménynél, például Lengyelország. Nem nézi, hol vagy. A listán kívüli országot vagy a hiányzó kártyát így küldi: „egyéb”.</li>
+  <li><strong>A csomag véletlenszerű száma.</strong> Minden új csomagé más. Ha az app ugyanazt a csomagot küldi újra, a szám ugyanaz marad, hogy a szerver ne számolja kétszer.</li>
+</ul>
+<p>Az eredményben benne van a futárapp neve, ezért látszik belőle, hogy használod. A többi appod listáját az OrderPilot nem küldi el.</p>
+<p>Mást nem tesz a csomagba. Nincs benne név, cím, összeg, a képernyő képe, állandó telepítési szám, telefonmodell, Android-verzió vagy nyelv.</p>
+
+<h3>Hol van ez, és meddig</h3>
+<ul>
+  <li><strong>A telefonon:</strong> az app számolja az aktuális nap ajánlatait, az el nem olvasott ajánlatokat és azt, mennyi ideig voltak a futárappok a képernyőn. Ezeket a számokat nem küldi el, csak az eredményt. Egy bejegyzés legfeljebb 7 napig vár a küldésre, a kész csomag pedig legfeljebb további 7 napig a megerősítésre. Ezután az app a következő ellenőrzéskor törli őket, ezért ha sokáig nem fut, tovább is megmaradhatnak.</li>
+  <li><strong>A szerveren:</strong> a bejegyzések heti összegekbe kerülnek, például „Lengyelország, Wolt, sáv: 12”. A szerver nem menti el, mely bejegyzések érkeztek együtt. Az összegeket 13 hónap után törli, a csomagok számát egy vagy két hét után. Az adatbázis technikai másolatai még 7 napig megmaradhatnak.</li>
+  <li><strong>Kis csoportok:</strong> a hét vége után a szerver az országot erre cseréli: „egyéb”, ha ott az adott app egyik eredményének sincs három jelentése. Jelentéseket számol, nem telefonokat: a számláló ki- és újbóli bekapcsolása után egy telefon ugyanazt másodszor is jelentheti. Egyetlen jelentés az országnál maradhat, ha ugyanannak az appnak egy másik eredményéből három van. Nem tudom, kié.</li>
+  <li><strong>Ki őrzi:</strong> a szerver a Cloudflare cégnél működik, amely az adatokat a megbízásomból tárolja. A számláló adatbázisa az Európai Unióban van. A csomagot először egy, a telefonodhoz közeli Cloudflare-szerver fogadja, és ez az Unión kívül is lehet. Csatlakozáskor a Cloudflare megkapja az IP-címedet. Az én számlálóm nem olvassa ki, és nem menti az adatbázisba.</li>
+</ul>
+
+<h3>Hogyan kapcsolod ki</h3>
+<p>Nyisd meg az app beállításait, és kapcsold ki ezt: „Segíts javítani az OrderPilotot”. Az app nem kezd új küldésbe, a folyamatban lévőt megszakítja, és törli a telefonról mindazt, amit a számláló gyűjtött. Az az eredmény, amelyet a szerver már megkapott, még beszámíthat. Ugyanez történik, ha visszavonod a képernyő olvasásához adott hozzájárulást.</p>
+<p>Az összegekhez már hozzáadott eredmények legfeljebb 13 hónapig maradnak ott. Semmi sem mutatja, melyik telefonról jöttek, ezért nem tudom megkeresni vagy levonni őket.</p>
+<p>A „Leállítás” gomb önmagában nem kapcsolja ki a számlálót, és nem törli a várakozó eredményeket. Az app még elküldheti őket. A kapcsoló nem vonatkozik a lentebb leírt Google-programkönyvtár által küldött adatokra sem.</p>
+
+<h2 id="google">Mi megy a Google-höz</h2>
+<p>A képeken lévő szöveget a Google ML Kit programkönyvtár ismeri fel. Ezt a telefonon végzi, a képet és a szöveget nem küldi el. Csak a hozzájárulásod után indul el, az első olvasott képnél. Ekkor műszaki adatokat küld a Google-nek, többek között:</p>
+<ul>
+  <li>a telefon gyártóját és típusát, az Android verzióját és a számítást gyorsító chipek adatait,</li>
+  <li>az OrderPilot nevét és verzióját,</li>
+  <li>az app e telepítésének számát (a telepítéseket különbözteti meg; a Google szerint nem személy vagy telefon azonosítására szolgál),</li>
+  <li>a kép formátumát és méretét, az eredmény méretét, a funkció beállításait és verzióját, a futási időt, az esemény típusát és a hibakódokat.</li>
+</ul>
+<p>A Google ezeket a programkönyvtár ellenőrzésére, javítására és fejlesztésére, valamint a visszaélések felderítésére használja. A programkönyvtár a javítások és a telefon kompatibilitási adatai miatt is kapcsolódhat a Google-höz. A Google szerint ezeket az adatokat titkosítva (HTTPS) küldi, és nem adja át más cégeknek. Hozzám nem jutnak el. A teljes leírás angolul: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">az ML Kit adatainak listája</a>.</p>
+<p>Magát az adatküldést nem lehet kikapcsolni. Ehhez ezen a képernyőn járulsz hozzá: „Engedélyezd az ajánlatok olvasását”. Ha nem szeretnéd, vond vissza a képernyő olvasásához adott hozzájárulást: az app nem használja tovább ezt a programkönyvtárat, de a sáv sem fog működni. A visszavonás előtt gyűjtött adatokat a programkönyvtár még elküldheti. Az app törli az ütemezett küldést, és a következő indításkor azt is, ami még várakozik. A már folyamatban lévő küldést lehet, hogy nem tudja megállítani.</p>
+<p>Az appnak e programkönyvtár és a számláló miatt van internetengedélye. Az ajánlatok olvasása és a számolás internet nélkül is működik.</p>
+
+<h2>A Google Play Áruház és az értékelések</h2>
+<p>Az app kérheti a Google-t, hogy mutassa meg az értékelő ablakot. Azt, hogy az ablak megjelenik-e, a Google dönti el. Az app nem tudja meg, hogy adsz-e értékelést.</p>
+<p>Ha véleményt írsz a Google Play Áruházban, látom a szövegét, a nevedet és az alapadatokat, például a telefon típusát és az app verzióját. A Google összesített statisztikát is mutat nekem, például hányan telepítették az appot és melyik linkről, valamint az összeomlási jelentéseket azoktól, akik az Androidban bekapcsolták a diagnosztikai adatok küldését.</p>
+
+<h2>„Hiba bejelentése”</h2>
+<p>Ez a gomb megnyitja a leveleződet egy kész üzenettel: az app és az Android verziója, a telefon gyártója és típusa, a nyelv, az app állapota és az, hogy milyen engedélyei vannak. Módosíthatod vagy törölheted. Csak akkor kapom meg, ha elküldöd. Az app semmit nem csatol. Ha saját képernyőképet teszel hozzá, takard ki rajta a vevő adatait.</p>
+
+<h2>Mi marad a telefonon</h2>
+<div class="scroll"><table>
+  <tr><th>Mi</th><th>Mit tartalmaz és meddig marad</th></tr>
+  <tr><td>Beállítások</td><td>Határok, szűrők, nyelv, a sáv kinézete és helye. Emellett az, hogy az app kért-e már értékelést, és megmutatta-e a tippet a sáv első elrejtése után, az 1.1.0 verzióról való frissítés után pedig legfeljebb három dátum is, amikor abban a verzióban megnyomtad ezt: „Indítás”, és egy jelzés, hogy túljutottál az üdvözlőképernyőjén. Addig maradnak, amíg nem törlöd az app adatait, vagy nem távolítod el az appot.</td></tr>
+  <tr><td>Az app állapota</td><td>Be van-e kapcsolva az olvasás, mely kezdő lépéseken vagy túl, egyeztette-e már az app a nyelvét a telefon beállításaival, volt-e hiba az olvasásban vagy a sávban, és melyik appnál nőtt a határ javaslat után. „Nem működik” figyelmeztetésnél az app megjegyzi az okot is, azt, hogy mikor vette észre a figyelmeztetés eltűnését, hogy addig hányszor indult el a telefon, és hogy mikor frissült utoljára az app. Ezt törli, amikor a probléma megszűnik, vagy leállítod az olvasást. Az app külön tárolja a képernyő olvasásához adott hozzájárulásodat, amíg vissza nem vonod. Frissítés után az app azt is megjegyezheti, hányszor emlékeztet még az új hozzájárulásra, és mikor ellenőrizte ezt. Ezt törli, amikor megadod a hozzájárulást. A többi addig marad, amíg a beállítások.</td></tr>
+  <tr><td>Az ország és az ajánlatok színe</td><td>Az ország, amelynek határait az app használja (a mobilhálózat, a SIM-kártya vagy a telefon beállításai alapján; az app nem használ GPS-t, de a hálózat országa megmutathatja, melyik országban vagy), eurós ajánlatoknál egy második ország is, amelyre az app átválthat, és hogy hány ajánlatnál észlelte, a legutóbbi ajánlat pénzneme, és az, hogy az adott appban és pénznemben a legutóbbi 30 ajánlat közül melyik volt zöld. Összegek, dátumok és címek nélkül. Külön legfeljebb három dátum: azok a napok, amikor egy ajánlat fölött megjelent a sáv az eredménnyel. Csak arra szolgálnak, hogy az app egyszer értékelést kérjen. A hozzájárulás visszavonása után minden törlődik.</td></tr>
+  <tr><td>Számláló</td><td>Csak ha bekapcsolod ezt: „Segíts javítani az OrderPilotot”. Az, amit <a href="#licznik">a számlálóról szóló rész</a> leír, és a küldéshez szükséges időpontok. Törlődik, ha kikapcsolod a számlálót vagy visszavonod a hozzájárulást.</td></tr>
+  <tr><td>Az Android naplója</td><td>Műszaki bejegyzések, például hogy megjelent a sáv, vagy hogy az olvasott szövegből hiányzott az összeg. Összegek, percek, kilométerek és címek nélkül. A szokásos appok nem tudják elolvasni, egyes rendszerappok viszont igen. Azt, hogy a bejegyzések mikor tűnnek el, az Android dönti el.</td></tr>
+</table></div>
+<p>Ha használod az Android biztonsági mentését, a beállítások a Google-fiókodba vagy az új telefonodra kerülhetnek. A táblázat többi része nem kerül a mentésbe, ezért az új telefonon az app újra kéri a hozzájárulásodat.</p>
+
+<h2>Hogyan állítsd le és töröld</h2>
+<ul>
+  <li><strong>Szünet:</strong> nyomd meg ezt: „Leállítás”. Az app ablakának bezárása önmagában nem kapcsolja ki az olvasást. Ha bekapcsolva hagyod, az app a telefon újraindítása után is megpróbálja folytatni.</li>
+  <li><strong>A hozzájárulás visszavonása:</strong> az app beállításaiban válaszd ezt: „Képernyőolvasási hozzájárulás visszavonása”. Az olvasás azonnal véget ér, és az app kikapcsolja a saját kisegítő szolgáltatását, ha az csatlakozik. Ha az Androidban a kapcsoló bekapcsolva marad, kapcsold ki kézzel. Az app az elmentett országot, pénznemet és az ajánlatok színét is törli, és mindent, amit a számláló gyűjtött. A határok és a sáv kinézete megmarad.</li>
+  <li><strong>Csak a számláló:</strong> az app beállításaiban kapcsold ki ezt: „Segíts javítani az OrderPilotot”. A sáv tovább működik.</li>
+  <li><strong>Az adatok törlése:</strong> töröld az app adatait, vagy távolítsd el az appot. Lépésről lépésre: <a href="data-deletion.html#en">adatok törlése</a> (angolul).</li>
+</ul>
+<p>A képernyőhöz való hozzáférés nélkül az app nem tudja megmutatni, mennyit keresel.</p>
+
+<h2>Weboldalak</h2>
+<p>Ez az oldal és az orderpilot.com.pl a GitHub Pages szerverein működik, akkor is, ha a kalkulátort más oldalba ágyazták be. A GitHub biztonsági okból naplózza a látogatók IP-címét. Én nem tettem az oldalakra sütiket vagy statisztikai eszközöket. A kalkulátorba írt számok a böngésződben maradnak.</p>
+
+<h2>Kapcsolat</h2>
+<p><strong>E-mail:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Személyesen válaszolok.</p>
+
+<hr>
+
+<h2>Jogi rész (GDPR)</h2>
+
+<h3>Adatkezelő</h3>
+<p>Krzysztof Brzezinski, az OrderPilot app készítője, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Miért és milyen alapon</h3>
+<div class="scroll"><table>
+  <tr><th>Adatok</th><th>Miért</th><th>Milyen alapon</th></tr>
+  <tr><td>A te adataid a képernyőről</td><td>A kereset kiszámolása és határok javaslása a telefonon. Ezeket az adatokat nem kapom meg.</td><td>A hozzájárulásod erről a képernyőről: „Engedélyezd az ajánlatok olvasását” (a GDPR 6. cikk (1) bekezdésének a) pontja). Az app beállításaiban vonhatod vissza. A visszavonás nem érinti a korábbi olvasást.</td></tr>
+  <tr><td>Mások adatai a képernyőn, például a vevő címe</td><td>Az ajánlat felismerése a telefonon. Másra nem használom őket, és nem kapom meg őket.</td><td>Jogos érdek: annak az ajánlatnak az elolvasása, amely mellett ezek az adatok vannak (a GDPR 6. cikk (1) bekezdésének f) pontja). A futárappból vagy a képernyő másik ablakából származnak. Az app nem menti el őket.</td></tr>
+  <tr><td>A számláló eredményei és az IP-cím a küldésükkor</td><td>Annak ellenőrzése, hogy működik-e az app, és hol kell javítani</td><td>A hozzájárulásod: bekapcsolod ezt: „Segíts javítani az OrderPilotot” (a GDPR 6. cikk (1) bekezdésének a) pontja). Ugyanazzal a kapcsolóval vonod vissza. A visszavonás a jövőre nézve érvényes, és nem érinti a korábbi küldést.</td></tr>
+  <tr><td>Az ML Kit műszaki adatai</td><td>A programkönyvtár működése, javítása és fejlesztése, a visszaélések felderítése</td><td>A hozzájárulásod ugyanarról a képernyőről (a GDPR 6. cikk (1) bekezdésének a) pontja). A hozzájárulás visszavonása leállítja az olvasást és vele a programkönyvtárat. A jövőre nézve érvényes: a korábban gyűjtött adatokat a programkönyvtár még elküldheti.</td></tr>
+  <tr><td>Az e-mail-címed, az üzeneted és a mellékletek</td><td>Válasz és hibajavítás</td><td>Jogos érdek: az ügyed elintézése (a GDPR 6. cikk (1) bekezdésének f) pontja)</td></tr>
+  <tr><td>A Google Play Áruház véleményei, statisztikái és összeomlási jelentései</td><td>Hibajavítás és válasz a véleményekre</td><td>Jogos érdek: az app fejlesztése (a GDPR 6. cikk (1) bekezdésének f) pontja)</td></tr>
+  <tr><td>Az IP-cím ennek az oldalnak és az orderpilot.com.pl oldalnak a megnyitásakor</td><td>Az oldalak megjelenítése és védelme</td><td>Jogos érdek: működő és biztonságos oldalak (a GDPR 6. cikk (1) bekezdésének f) pontja)</td></tr>
+</table></div>
+<p>Az adatok megadása önkéntes. Az app nem dönt helyetted, és nem készít rólad profilt.</p>
+
+<h3>Ki kapja meg az adatokat</h3>
+<p>Google: az ML Kit műszaki adatai, értékelések és vélemények. A levelezésem Gmailen működik, ezért a nekem írt üzenetek is a Google-ön mennek át. GitHub: az oldalakat megnyitók IP-címe. Cloudflare: a számláló eredményei, amelyeket a megbízásomból tárol, és a kapcsolat IP-címe. Az adatokat nem adom el. Az appban nincs reklám.</p>
+
+<h3>Adatok az Európai Gazdasági Térségen kívül</h3>
+<p>Az adatok az EGT-n kívülre is kerülhetnek, például az USA-ba. A cégek megadják, mire alapozzák ezt:</p>
+<ul>
+  <li><strong>Google:</strong> az Európai Bizottság határozatai, köztük az EU-USA adatvédelmi keret (Data Privacy Framework), és ahol szükséges, általános szerződési feltételek. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">A Google leírása</a>.</li>
+  <li><strong>GitHub:</strong> általános szerződési feltételek és ugyanez a keret. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">A GitHub leírása</a> (angolul).</li>
+  <li><strong>Cloudflare:</strong> ugyanez a keret, és ha már nem lenne érvényes, általános szerződési feltételek. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Adatfeldolgozási szerződés</a> (angolul). A cég az USA-ból való. A számláló adatbázisa az EU-ban van, de a csomag és az IP-címed útközben a cég EU-n kívüli szerverére is kerülhet.</li>
+</ul>
+
+<h3>Hogyan vannak védve az adatok</h3>
+<p>Az ajánlatok feldolgozása a telefonon történik, és nem kerülnek a szerveremre. A számláló csak titkosított kapcsolaton (HTTPS) küldi az eredményeket. Az app fájljai a saját mappájában vannak. Az ML Kit adatai a Google szerint küldés közben titkosítva vannak.</p>
+
+<h3>Meddig</h3>
+<ul>
+  <li>Adatok a telefonon: ahogy ebben a táblázatban: „Mi marad a telefonon”.</li>
+  <li>A számláló eredményei a szerveren: 13 hónap, a csomagok száma egy vagy két hét, a technikai másolatokban legfeljebb 7 nappal tovább.</li>
+  <li>Kapcsolati adatok a Cloudflare-nél: a Cloudflare az adatvédelmi irányelveiben nem ad meg időtartamot.</li>
+  <li>Az ML Kit műszaki adatai: a Google a programkönyvtárról szóló oldalain nem ad meg időtartamot.</li>
+  <li>Vélemények, statisztikák és összeomlási jelentések: addig látom őket, amíg a Google mutatja őket a Play Console-ban.</li>
+  <li>IP-címek a GitHubnál: a GitHub nem ad meg időtartamot.</li>
+  <li>A nekem írt üzenetek: az ügy elintézéséig vagy a törlési kérésedig.</li>
+</ul>
+
+<h3>A jogaid</h3>
+<p>Kérheted az adataidhoz való hozzáférést, a javításukat, törlésüket, korlátozásukat vagy hordozásukat. Ez azokra az adatokra vonatkozik, amelyek nálam vannak, és hozzád tudom kötni őket, például az üzenetekre és a mellékletekre. Írj a fenti címre, legkésőbb egy hónapon belül válaszolok. Nem látom a telefonodon lévő adatokat és a Google-nek küldött műszaki adatokat, ezért ezeket nem tudom kikeresni magamnál. Azt sem tudom megmondani, a számláló mely eredményei jöttek a te telefonodról.</p>
+<p><strong>A tiltakozáshoz való jog.</strong> Ha az alap a jogos érdek, a saját helyzeteddel kapcsolatos okból bármikor tiltakozhatsz. Elég egy üzenet ugyanerre a címre.</p>
+<p>Panaszt is tehetsz a lengyel Személyes Adatok Védelmi Hivatalának elnökénél (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) vagy annak az uniós országnak a hatóságánál, ahol élsz.</p>
+
+<h3>Gyerekek</h3>
+<p>Az app dolgozó futároknak készült. Nem gyerekeknek szól.</p>
+
+<h3>Változások</h3>
+<p>Ha valami változik, javítom ezt a szöveget, valamint lent a verzióját és a dátumát.</p>
+
+<h3 id="wersja-110">Még az 1.1.0 verziód van?</h3>
+<p>Frissítsd az appot, amint újabb verzió lesz az áruházban. Addig tudd, hogy az 1.1.0 verzió:</p>
+<ul>
+  <li>az Ubert és a Woltot képernyőképekről olvassa, akkor is, ha nincs ajánlat, és nem takarja ki rajtuk a többi appot,</li>
+  <li>naplót ment a telefonra összegekkel, percekkel, kilométerekkel és a képernyőn látható appok nevével,</li>
+  <li>az ételt rendelőknek szánt Uber Eatsre is reagál,</li>
+  <li>ugyanazokat a műszaki adatokat küldi a Google-nek, de erről nem szól a hozzájárulás képernyőjén,</li>
+  <li>nincs benne gomb a hozzájárulás visszavonására. Az olvasást a „Stop” gomb fejezi be, az adatokat az app eltávolítása törli.</li>
+</ul>
+<p>A 2.0 verzió újra kéri a hozzájárulást, és indításkor törli az elérhető régi naplókat és összeomlási fájlokat.</p>
+
+<footer>
+  <p>Az irányelvek verziója: 2.0 · Utolsó frissítés: 2026-12-29 · A 2.0 appra vonatkozik, az 1.1.0 verzióról az utolsó rész szól</p>
+  <p><a href="data-deletion.html#en">Adatok törlése</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumentumok</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Idioma: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Español</strong></nav>
+  <h1>Política de privacidad</h1>
+  <p class="subtitle">OrderPilot - una herramienta independiente para repartidores (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>En resumen:</strong>
+  <ul>
+    <li><strong>Lee la pantalla.</strong> Cuando das tu consentimiento y tocas «Iniciar», OrderPilot busca ofertas en las apps de reparto y calcula la tarifa. Lo hace en el móvil. Después de una actualización puede empezar en cuanto vuelvas a dar tu consentimiento.</li>
+    <li><strong>No guarda ofertas en archivos ni las envía.</strong> Esto vale para el contenido de las ofertas y para la imagen de la pantalla.</li>
+    <li><strong>Google recibe datos técnicos.</strong> La biblioteca de Google que reconoce el texto envía a Google datos sobre el móvil y sobre su propio funcionamiento, incluido el número de instalación de la app.</li>
+    <li><strong>Puedes activar «Ayuda a arreglar OrderPilot».</strong> Entonces la app me envía como máximo una vez al día si funciona y si lee las ofertas de Uber, Wolt, Glovo y Bolt Food, y el país de la tarjeta SIM. Al principio está desactivado. <a href="#licznik">Qué envía exactamente</a>.</li>
+    <li><strong>Tú la paras.</strong> «Detener» termina la lectura. En los ajustes de la app puedes retirar el consentimiento para leer la pantalla y desactivar «Ayuda a arreglar OrderPilot».</li>
+  </ul>
+</div>
+
+<h2>Qué lee la app de la pantalla</h2>
+<p>OrderPilot busca el importe, el tiempo y la distancia en las ofertas de Uber Driver, Wolt, Glovo y Bolt Food. En Wolt, Glovo y Bolt Food comprueba también si el pedido se paga en efectivo. Mira además dónde están los botones, para que la barra no los tape. Con el importe, el tiempo y la distancia calcula la tarifa estimada y la muestra en la barra. También recuerda la moneda y los colores de las últimas ofertas, para elegir los límites y proponer cambios.</p>
+<p>Usa el servicio de accesibilidad de Android. La primera vez solo empieza después de que des tu consentimiento en la pantalla «Permite leer las ofertas» y toques «Iniciar». Si la lectura estaba activada antes de la actualización, tras el nuevo consentimiento puede reanudarse sola.</p>
+<p>Qué ve:</p>
+<ul>
+  <li><strong>Ventanas de las apps de reparto:</strong> todo el texto y las descripciones de los elementos de la ventana, y la posición de los botones. De ahí saca los datos de la oferta en el móvil.</li>
+  <li><strong>Otras apps:</strong> de sus ventanas lee solo el nombre de la app y el lugar en la pantalla. Lo mira más o menos cada 2 segundos, para saber si la oferta está delante.</li>
+  <li><strong>Android 11 y posteriores:</strong> en cada una de las cuatro apps lee primero el texto de la ventana. Hace una captura de pantalla cuando en el texto falta la oferta o parte de ella.</li>
+  <li><strong>Android 8, 9 y 10:</strong> el móvil pregunta aparte si quieres compartir toda la pantalla. Sin eso, o si se interrumpe, la lectura no funciona en ninguna de las cuatro apps. La app lee Glovo y Bolt Food solo del texto de la ventana. Uber y Wolt también primero del texto y, cuando falta algo en él, de la imagen. Hasta que toques «Detener», toma imágenes sueltas. No graba vídeo.</li>
+</ul>
+<p>Qué conviene saber sobre las capturas:</p>
+<ul>
+  <li>La app solo las hace cuando se ve en la pantalla una app de reparto. Pueden repetirse a menudo, aunque no haya oferta.</li>
+  <li>La captura abarca toda la pantalla, así que puede incluir una notificación o parte de otra app. Antes de reconocer el texto, la app recorta la zona de la ventana de la app de reparto y tapa las ventanas detectadas que están encima de ella.</li>
+  <li>Una capa sobre toda o casi toda la pantalla, por ejemplo un filtro de luz, la app la considera transparente y no la tapa. Lo que se ve en ella puede quedar, por tanto, en la imagen. También puede quedar otra información si Android no muestra a la app todas las ventanas o la pantalla cambia. El texto se reconoce en el móvil.</li>
+  <li>En la ventana de la app de reparto puede haber datos de otras personas, por ejemplo la dirección del cliente. La app no los necesita para los cálculos y no los guarda en un archivo.</li>
+  <li>Después de leerla, la app borra la captura de la memoria. No la guarda en un archivo. Pero mantiene en la memoria del móvil el texto de las dos últimas imágenes, para no reconocer lo mismo dos veces y ahorrar batería. Ese texto puede incluir una dirección visible en la pantalla. Desaparece cuando la app de reparto deja de estar en la pantalla, la pantalla se apaga o paras la lectura, normalmente en unos 2 segundos. No va a ningún archivo ni se envía. Para distinguir una oferta nueva de la anterior, la app recuerda también la última oferta de cada app de reparto, entre otras cosas el importe, el tiempo, la distancia y si se paga en efectivo. En Glovo puede incluir también el primer texto debajo del importe, por ejemplo el nombre del local o una dirección. Lo mantiene solo en la memoria del móvil, incluso cuando esa app de reparto deja de estar en la pantalla. La siguiente oferta lo sustituye, y desaparece como muy tarde cuando retiras el consentimiento o el móvil cierra la app por completo. Esto tampoco va a ningún archivo ni se envía.</li>
+</ul>
+<p>OrderPilot no entra en tu cuenta de repartidor. No toca nada por ti, no acepta ni rechaza pedidos.</p>
+
+<h2 id="licznik">Qué envía «Ayuda a arreglar OrderPilot»</h2>
+<p>Es un contador que me dice si la app funciona y dónde no puede leer las ofertas. Al principio está desactivado. Lo activas tú, y sin él la app funciona igual.</p>
+<p>Cuando lo activas, la app envía a mi servidor como máximo una vez al día:</p>
+<ul>
+  <li><strong>Tres pasos, cada uno una sola vez desde la activación:</strong> contador activado, primera barra en la pantalla, una barra en la pantalla al menos una semana después de esa primera.</li>
+  <li><strong>Resultados por separado de Uber, Wolt, Glovo y Bolt Food:</strong> la barra apareció, la app no pudo leer al menos la mitad de las ofertas detectadas o no detectó ninguna en unos 30 minutos con la app de reparto en la pantalla. En un día puede haber más de un resultado. Son datos orientativos. Un resultado confirmado no se envía por segunda vez en la misma semana.</li>
+  <li><strong>El país de la tarjeta SIM</strong> con cada uno de esos resultados, por ejemplo Polonia. No comprueba dónde estás. Un país que no está en la lista o la falta de tarjeta se envía como «otro».</li>
+  <li><strong>Un número aleatorio del paquete.</strong> Cada paquete nuevo tiene uno distinto. Cuando la app vuelve a enviar el mismo paquete, el número no cambia, para que el servidor no lo cuente dos veces.</li>
+</ul>
+<p>El resultado contiene el nombre de la app de reparto, así que muestra que la usas. OrderPilot no envía la lista de tus otras apps.</p>
+<p>No pone nada más en el paquete. No hay nombre, dirección, importes, imagen de la pantalla, número de instalación permanente, modelo del móvil, versión de Android ni idioma.</p>
+
+<h3>Dónde están los datos y cuánto tiempo</h3>
+<ul>
+  <li><strong>En el móvil:</strong> la app cuenta las ofertas del día en curso, las que no pudo leer y el tiempo de las apps de reparto en la pantalla. No envía esos números, solo el resultado. Un registro espera el envío hasta 7 días, y un paquete preparado espera la confirmación hasta otros 7. Después la app los borra en la siguiente comprobación, así que, si no funciona durante mucho tiempo, pueden quedarse más.</li>
+  <li><strong>En el servidor:</strong> los registros se suman a totales semanales, por ejemplo «Polonia, Wolt, barra: 12». El servidor no guarda qué registros llegaron juntos. Borra los totales a los 13 meses y los números de los paquetes a la semana o a las dos semanas. Las copias técnicas de la base de datos pueden quedarse otros 7 días.</li>
+  <li><strong>Grupos pequeños:</strong> al terminar la semana, el servidor cambia el país por «otro» si allí ningún resultado de esa app tiene tres avisos. Cuenta avisos, no móviles: después de desactivar y volver a activar el contador, un móvil puede avisar de lo mismo por segunda vez. Un solo aviso puede quedarse con el país cuando otro resultado de esa app tiene tres. No sé de quién es.</li>
+  <li><strong>Quién los guarda:</strong> el servidor funciona en la empresa Cloudflare, que guarda los datos por encargo mío. La base de datos del contador está en la Unión Europea. El paquete lo recibe primero un servidor de Cloudflare cercano a tu móvil, que puede estar fuera de la Unión. Al conectarse, Cloudflare recibe tu dirección IP. Mi contador no la lee ni la guarda en la base de datos.</li>
+</ul>
+
+<h3>Cómo desactivarlo</h3>
+<p>Abre los ajustes de la app y desactiva «Ayuda a arreglar OrderPilot». La app no empieza nuevos envíos, interrumpe el que esté en curso y borra del móvil todo lo que ha recogido el contador. Un resultado que el servidor ya ha recibido todavía puede contarse. Lo mismo ocurre cuando retiras el consentimiento para leer la pantalla.</p>
+<p>Los resultados ya sumados a los totales se quedan allí hasta 13 meses. Nada muestra de qué móvil llegaron, así que no puedo encontrarlos ni restarlos.</p>
+<p>«Detener» por sí solo no desactiva el contador ni borra los resultados en espera. La app todavía puede enviarlos. El interruptor tampoco afecta a los datos que envía la biblioteca de Google descrita más abajo.</p>
+
+<h2 id="google">Qué llega a Google</h2>
+<p>El texto de las capturas lo reconoce la biblioteca Google ML Kit. Lo hace en el móvil, sin enviar la imagen ni el texto. Solo se pone en marcha después de tu consentimiento, con la primera captura leída. Entonces envía a Google datos técnicos, entre ellos:</p>
+<ul>
+  <li>fabricante y modelo del móvil, versión de Android y datos sobre los chips que aceleran los cálculos,</li>
+  <li>nombre y versión de OrderPilot,</li>
+  <li>el número de esta instalación de la app (distingue las instalaciones; Google indica que no sirve para identificar a la persona ni al móvil),</li>
+  <li>formato y tamaño de la imagen, tamaño del resultado, ajustes y versión de la función, tiempo de ejecución, tipo de evento y códigos de error.</li>
+</ul>
+<p>Google los usa para comprobar, corregir y mejorar la biblioteca y para detectar abusos. La biblioteca también puede conectarse con Google por correcciones y por información sobre la compatibilidad del móvil. Google indica que envía estos datos cifrados (HTTPS) y que no los pasa a otras empresas. A mí no me llegan. Descripción completa en inglés: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">lista de datos de ML Kit</a>.</p>
+<p>El envío de estos datos en sí no se puede desactivar. Das tu consentimiento para ello en la pantalla «Permite leer las ofertas». Si no lo quieres, retira el consentimiento para leer la pantalla: la app dejará de usar esta biblioteca, pero la barra no funcionará. La biblioteca todavía puede enviar los datos recogidos antes de la retirada. La app cancela el envío programado y, la próxima vez que se inicie, borra lo que todavía espera. Es posible que no pueda detener un envío ya en curso.</p>
+<p>La app tiene permiso para usar internet por esta biblioteca y por el contador. La lectura de ofertas y el cálculo de tarifas funcionan sin internet.</p>
+
+<h2>Google Play y valoraciones</h2>
+<p>La app puede pedir a Google que muestre una ventana de valoración. Google decide si la ventana aparece. La app no se entera de si pones una valoración.</p>
+<p>Si escribes una reseña en Google Play, veo su contenido, tu nombre y datos básicos, por ejemplo el modelo del móvil y la versión de la app. Google también me muestra estadísticas generales, por ejemplo cuántas personas han instalado la app y desde qué enlace, e informes de fallos de quienes han activado en Android el envío de datos de diagnóstico.</p>
+
+<h2>«Informar de un problema»</h2>
+<p>Este botón abre tu correo con un mensaje listo: versión de la app y de Android, fabricante y modelo del móvil, idioma, estado de la app y qué permisos tiene. Puedes cambiarlo o borrarlo. Solo lo recibo cuando lo envías. La app no adjunta nada. Si añades una captura de pantalla tuya, tapa en ella los datos del cliente.</p>
+
+<h2>Qué queda en el móvil</h2>
+<div class="scroll"><table>
+  <tr><th>Qué</th><th>Qué contiene y cuánto tiempo queda</th></tr>
+  <tr><td>Ajustes</td><td>Límites, filtros, idioma, aspecto y posición de la barra. Además, si la app ya ha pedido una valoración, si ha mostrado el consejo tras ocultar la barra por primera vez y, tras actualizar desde la 1.1.0, como máximo tres fechas en las que tocaste «Iniciar» en esa versión y una nota de que pasaste su pantalla de bienvenida. Quedan hasta que borres los datos de la app o la desinstales.</td></tr>
+  <tr><td>Estado de la app</td><td>Si la lectura está activada, qué pasos iniciales has hecho, si la app ya ha coordinado su idioma con los ajustes del móvil, si han fallado la lectura o la barra y en qué app subió el límite tras una sugerencia. En un aviso «No funciona», la app también recuerda el motivo, cuándo notó que el aviso había desaparecido, cuántas veces se había encendido el móvil hasta entonces y cuándo se actualizó la app por última vez. Lo borra cuando el problema se resuelve o detienes la lectura. Tu consentimiento para leer la pantalla se guarda aparte, hasta que lo retires. Tras una actualización, la app también puede recordar cuántas veces más te avisará del nuevo consentimiento y cuándo lo comprobó. Lo borra cuando das tu consentimiento. Lo demás queda tanto tiempo como los ajustes.</td></tr>
+  <tr><td>País y colores de las ofertas</td><td>El país cuyos límites usa la app (de la red móvil, la tarjeta SIM o los ajustes del móvil; la app no usa GPS, pero el país de la red puede mostrar en qué país estás), en ofertas en euros también un segundo país al que la app puede cambiar y en cuántas ofertas lo detectó, la moneda de la última oferta y si cada una de las últimas 30 ofertas en una app y moneda determinadas era verde. Sin importes, fechas ni direcciones. Aparte, como máximo tres fechas: los días en que apareció sobre una oferta la barra con el resultado. Solo sirven para pedir una valoración una vez. Todo se borra al retirar el consentimiento.</td></tr>
+  <tr><td>Contador</td><td>Solo cuando activas «Ayuda a arreglar OrderPilot»: lo que describe la <a href="#licznik">parte sobre el contador</a> y las fechas necesarias para el envío. Se borra cuando desactivas el contador o retiras el consentimiento.</td></tr>
+  <tr><td>Registro de Android</td><td>Entradas técnicas, por ejemplo que apareció la barra o que en el texto leído faltaba el importe. Sin importes, minutos, kilómetros ni direcciones. Las apps normales no pueden leerlo, pero algunas del sistema sí. Android decide cuándo desaparecen las entradas.</td></tr>
+</table></div>
+<p>Si usas la copia de seguridad de Android, los ajustes pueden pasar a tu cuenta de Google o a un móvil nuevo. El resto de la tabla no entra en la copia, así que en el móvil nuevo la app volverá a pedirte el consentimiento.</p>
+
+<h2>Cómo pararlo y borrarlo</h2>
+<ul>
+  <li><strong>Pausa:</strong> toca «Detener». Cerrar solo la ventana de la app no desactiva la lectura. Si la dejas activada, la app intentará seguir incluso después de reiniciar el móvil.</li>
+  <li><strong>Retirar el consentimiento:</strong> en los ajustes de la app elige «Retirar el consentimiento para leer la pantalla». La lectura termina enseguida y la app desactiva su servicio de accesibilidad, si está conectado. Si el interruptor sigue activado en Android, desactívalo a mano. La app borra también el país, la moneda y los colores de las ofertas guardados, además de todo lo que ha recogido el contador. Los límites y el aspecto de la barra se quedan.</li>
+  <li><strong>Solo el contador:</strong> en los ajustes de la app desactiva «Ayuda a arreglar OrderPilot». La barra sigue funcionando.</li>
+  <li><strong>Borrar los datos:</strong> borra los datos de la app o desinstálala. Paso a paso: <a href="data-deletion.html#en">borrar los datos</a> (en inglés).</li>
+</ul>
+<p>Sin acceso a la pantalla, la app no puede mostrar las tarifas.</p>
+
+<h2>Sitios web</h2>
+<p>Esta página y orderpilot.com.pl funcionan en los servidores de GitHub Pages, también cuando la calculadora está insertada en otra web. GitHub registra las direcciones IP de los visitantes por motivos de seguridad. Yo no he añadido cookies ni herramientas de estadística. Los números que escribes en la calculadora se quedan en tu navegador.</p>
+
+<h2>Contacto</h2>
+<p><strong>Correo:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Respondo personalmente.</p>
+
+<hr>
+
+<h2>Parte legal (RGPD)</h2>
+
+<h3>Responsable del tratamiento</h3>
+<p>Krzysztof Brzezinski, autor de la app OrderPilot, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Por qué y con qué base</h3>
+<div class="scroll"><table>
+  <tr><th>Datos</th><th>Por qué</th><th>Con qué base</th></tr>
+  <tr><td>Tus datos de la pantalla</td><td>Calcular la tarifa y proponer límites en el móvil. Yo no recibo estos datos.</td><td>Tu consentimiento de la pantalla «Permite leer las ofertas» (artículo 6, apartado 1, letra a), del RGPD). Lo retiras en los ajustes de la app. La retirada no afecta a la lectura anterior.</td></tr>
+  <tr><td>Datos de otras personas en la pantalla, por ejemplo la dirección del cliente</td><td>Reconocer la oferta en el móvil. No los uso para nada más y no los recibo.</td><td>Interés legítimo: leer la oferta junto a la que están esos datos (artículo 6, apartado 1, letra f), del RGPD). Proceden de la app de reparto o de otra ventana de la pantalla. La app no los guarda en un archivo.</td></tr>
+  <tr><td>Resultados del contador y dirección IP al enviarlos</td><td>Comprobar si la app funciona y dónde hay que arreglarla</td><td>Tu consentimiento: activas «Ayuda a arreglar OrderPilot» (artículo 6, apartado 1, letra a), del RGPD). Lo retiras con el mismo interruptor. Retirarlo vale para el futuro y no afecta a los envíos anteriores.</td></tr>
+  <tr><td>Datos técnicos de ML Kit</td><td>Funcionamiento, corrección y mejora de la biblioteca, detección de abusos</td><td>Tu consentimiento de la misma pantalla (artículo 6, apartado 1, letra a), del RGPD). Retirarlo detiene la lectura y, con ella, la biblioteca. Vale para el futuro: la biblioteca todavía puede enviar los datos recogidos antes.</td></tr>
+  <tr><td>Tu correo, el mensaje y los archivos adjuntos</td><td>Responder y corregir un error</td><td>Interés legítimo: resolver tu consulta (artículo 6, apartado 1, letra f), del RGPD)</td></tr>
+  <tr><td>Reseñas, estadísticas e informes de fallos de Google Play</td><td>Corregir errores y responder a las reseñas</td><td>Interés legítimo: mejorar la app (artículo 6, apartado 1, letra f), del RGPD)</td></tr>
+  <tr><td>Dirección IP al abrir esta página y orderpilot.com.pl</td><td>Mostrar y proteger las webs</td><td>Interés legítimo: webs que funcionan y son seguras (artículo 6, apartado 1, letra f), del RGPD)</td></tr>
+</table></div>
+<p>Dar los datos es voluntario. La app no decide por ti ni crea un perfil tuyo.</p>
+
+<h3>Quién recibe los datos</h3>
+<p>Google: datos técnicos de ML Kit, valoraciones y reseñas. Mi correo está en Gmail, así que los mensajes que me envías también pasan por Google. GitHub: direcciones IP de quienes abren las webs. Cloudflare: resultados del contador, que guarda por encargo mío, y dirección IP de la conexión. No vendo datos. En la app no hay anuncios.</p>
+
+<h3>Datos fuera del Espacio Económico Europeo</h3>
+<p>Los datos pueden salir del EEE, por ejemplo a EE. UU. Las empresas indican en qué se basan:</p>
+<ul>
+  <li><strong>Google:</strong> decisiones de la Comisión Europea, incluido el Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework), y, donde haga falta, cláusulas contractuales tipo. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Descripción de Google</a>.</li>
+  <li><strong>GitHub:</strong> cláusulas contractuales tipo y el mismo marco. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Descripción de GitHub</a> (en inglés).</li>
+  <li><strong>Cloudflare:</strong> el mismo marco y, si dejara de aplicarse, cláusulas contractuales tipo. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Acuerdo de tratamiento de datos</a> (en inglés). La empresa es de EE. UU. La base de datos del contador está en la UE, pero el paquete y tu dirección IP pueden pasar por el camino por un servidor suyo fuera de la UE.</li>
+</ul>
+
+<h3>Cómo se protegen los datos</h3>
+<p>Las ofertas se procesan en el móvil y no llegan a mi servidor. El contador envía los resultados solo por una conexión cifrada (HTTPS). Los archivos de la app están en su propia carpeta. Según Google, los datos de ML Kit van cifrados durante el envío.</p>
+
+<h3>Cuánto tiempo</h3>
+<ul>
+  <li>Datos en el móvil: como en la tabla «Qué queda en el móvil».</li>
+  <li>Resultados del contador en el servidor: 13 meses, números de los paquetes una o dos semanas, y en las copias técnicas hasta 7 días más.</li>
+  <li>Datos de las conexiones en Cloudflare: Cloudflare no indica un plazo en su política de privacidad.</li>
+  <li>Datos técnicos de ML Kit: Google no indica un plazo en las páginas sobre esta biblioteca.</li>
+  <li>Reseñas, estadísticas e informes de fallos: los veo mientras Google los muestre en Play Console.</li>
+  <li>Direcciones IP en GitHub: GitHub no indica un plazo.</li>
+  <li>Mensajes para mí: hasta que se resuelva el asunto o me pidas que los borre.</li>
+</ul>
+
+<h3>Tus derechos</h3>
+<p>Puedes pedir acceso a tus datos, su rectificación, supresión, limitación o portabilidad. Se refiere a los datos que tengo y que puedo relacionar contigo, por ejemplo mensajes y archivos adjuntos. Escribe a la dirección de arriba, respondo en un mes como máximo. No veo los datos de tu móvil ni los datos técnicos enviados a Google, así que no puedo buscarlos por mi parte. Tampoco puedo saber qué resultados del contador llegaron de tu móvil.</p>
+<p><strong>Derecho de oposición.</strong> Cuando la base es el interés legítimo, puedes oponerte en cualquier momento por motivos relacionados con tu situación particular. Basta un mensaje a la misma dirección.</p>
+<p>También puedes presentar una reclamación ante el presidente de la Oficina de Protección de Datos Personales de Polonia (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) o ante la autoridad del país de la UE donde vives.</p>
+
+<h3>Menores</h3>
+<p>La app es para repartidores que trabajan. No está dirigida a menores.</p>
+
+<h3>Cambios</h3>
+<p>Cuando algo cambie, corregiré este texto, su versión y la fecha de abajo.</p>
+
+<h3 id="wersja-110">¿Todavía tienes la versión 1.1.0?</h3>
+<p>Actualiza la app en cuanto haya una versión más reciente en la tienda. Hasta entonces, ten en cuenta que la versión 1.1.0:</p>
+<ul>
+  <li>lee Uber y Wolt a partir de capturas de pantalla, aunque no haya oferta, y no tapa en ellas las demás apps,</li>
+  <li>guarda en el móvil un registro con importes, minutos, kilómetros y nombres de las apps visibles en la pantalla,</li>
+  <li>reacciona también a Uber Eats para quienes piden comida,</li>
+  <li>envía a Google los mismos datos técnicos, pero no lo dice en la pantalla del consentimiento,</li>
+  <li>no tiene un botón para retirar el consentimiento. «Stop» termina la lectura y los datos se borran al desinstalar la app.</li>
+</ul>
+<p>La versión 2.0 vuelve a pedir el consentimiento y, al iniciarse, borra los registros antiguos y los archivos de fallos a los que tiene acceso.</p>
+
+<footer>
+  <p>Versión de la política: 2.0 · Última actualización: 2026-12-29 · Se aplica a la app 2.0, la última parte trata de la 1.1.0</p>
+  <p><a href="data-deletion.html#en">Borrar los datos</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Documentos</a></p>
+</footer>
+
+</body>
+</html>

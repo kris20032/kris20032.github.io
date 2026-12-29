@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Usunięcie danych / Data Deletion — OrderPilot</title>
+<title>Usunięcie danych / Data Deletion - OrderPilot</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -59,6 +59,10 @@
   hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
   footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
   section.lang-block { margin-bottom: 3rem; }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
 </style>
 </head>
 <body>
@@ -66,94 +70,131 @@
 <header>
   <nav class="lang">Język / Language: <a href="#pl">Polski</a> · <a href="#en">English</a></nav>
   <h1>Usunięcie danych / Data Deletion</h1>
-  <p class="subtitle">OrderPilot — aplikacja dla kurierów</p>
+  <p class="subtitle">OrderPilot - niezależne narzędzie dla kurierów / an independent tool for couriers</p>
 </header>
 
 <section class="lang-block" id="pl">
-
-<h2>PL — Żądanie usunięcia danych</h2>
+<h2>PL - Jak usunąć dane</h2>
 
 <div class="tldr">
-  <strong>Nie mamy Twoich danych.</strong> OrderPilot nie posiada serwera, nie zbiera żadnych danych osobowych i nie wysyła niczego poza Twój telefon. Nie istnieją nasze kopie, które moglibyśmy usunąć.
+  <strong>To, co OrderPilot zapisał w telefonie, usuniesz sam.</strong> OrderPilot nie ma kont. Na mój serwer trafiają tylko wyniki licznika „Pomóż naprawiać OrderPilota”, jeśli go włączysz. Dane techniczne wysyła do Google biblioteka rozpoznająca tekst. Ich na Twoją prośbę nie skasuję, bo do mnie nie trafiają. Więcej: <a href="privacy-policy.html">polityka prywatności</a>.
 </div>
 
-<p>Wszystkie dane używane przez aplikację (ustawienia, logi, bufor analityczny) są przechowywane wyłącznie na Twoim telefonie. Aby je usunąć, masz dwie opcje:</p>
+<p>Ta strona dotyczy wersji 2.0 i starszej 1.1.0. Różnice są opisane w tekście. Licznik jest tylko w wersji 2.0.</p>
 
-<h2>Opcja 1 — Odinstaluj aplikację</h2>
+<h3>Sposób 1: odinstaluj apkę</h3>
 <ol>
   <li>Otwórz <strong>Ustawienia → Aplikacje → OrderPilot</strong>.</li>
-  <li>Dotknij <strong>Odinstaluj</strong>.</li>
+  <li>Stuknij <strong>Odinstaluj</strong>.</li>
 </ol>
-<p>Odinstalowanie usuwa wszystkie dane aplikacji — ustawienia, logi, zapisane preferencje. Nic nie pozostaje.</p>
 
-<h2>Opcja 2 — Wyczyść dane aplikacji (bez odinstalowywania)</h2>
+<h3>Sposób 2: wyczyść dane i zostaw apkę</h3>
 <ol>
-  <li>Otwórz <strong>Ustawienia → Aplikacje → OrderPilot</strong>.</li>
-  <li>Wybierz <strong>Pamięć</strong> (lub „Storage").</li>
-  <li>Dotknij <strong>Wyczyść dane</strong> (lub „Clear data").</li>
+  <li>Stuknij <strong>Zatrzymaj</strong> w OrderPilocie. W wersji 1.1.0 ten przycisk nazywa się <strong>Stop</strong>.</li>
+  <li>Otwórz <strong>Ustawienia → Aplikacje → OrderPilot → Pamięć</strong>.</li>
+  <li>Stuknij <strong>Wyczyść dane</strong>.</li>
 </ol>
-<p>Ta opcja usuwa ustawienia, logi i zgody, ale aplikacja pozostaje zainstalowana. Przy następnym uruchomieniu aplikacja zachowa się jak po świeżej instalacji.</p>
+<p>Nazwy w Twoim telefonie mogą się trochę różnić. Oba sposoby usuwają prywatne dane apki z telefonu:</p>
+<ul>
+  <li><strong>w obu wersjach:</strong> ustawienia i zgodę,</li>
+  <li><strong>w wersji 2.0:</strong> także kraj, walutę i kolory ofert oraz dane licznika,</li>
+  <li><strong>w wersji 1.1.0:</strong> także dziennik z liczbami z ofert, zapisane logi i plik po awarii.</li>
+</ul>
 
-<h2>A co z kopiami w chmurze?</h2>
-<p>Android może automatycznie backupować ustawienia aplikacji w ramach <strong>Android Auto Backup</strong> (Google Drive). Żeby usunąć tę kopię:</p>
+<h3>Sposób 3, tylko w wersji 2.0: cofnij zgodę, a progi zostaw</h3>
 <ol>
-  <li>Aplikacja <strong>Google Drive</strong> → ustawienia → <strong>Kopie zapasowe</strong>.</li>
-  <li>Znajdź wpis „OrderPilot" i usuń.</li>
+  <li>Otwórz ustawienia w OrderPilocie.</li>
+  <li>Stuknij <strong>Cofnij zgodę na odczyt ekranu</strong> i potwierdź.</li>
 </ol>
-<p>Alternatywnie: Settings → Google → Backup → Manage storage.</p>
+<p>Apka przestaje czytać ekran i kasuje zapisany kraj, walutę i kolory ofert oraz wszystko, co zebrał licznik. Progi i wygląd belki zostają. Jeśli przełącznik OrderPilota w ułatwieniach dostępu Androida nadal będzie włączony, wyłącz go ręcznie. W wersji 1.1.0 nie ma cofania zgody, więc użyj sposobu 1 albo 2.</p>
+<p>Chcesz usunąć tylko dane licznika? W tych samych ustawieniach wyłącz <strong>Pomóż naprawiać OrderPilota</strong>.</p>
 
-<h2>Kontakt</h2>
-<p>Jeśli masz dodatkowe pytania lub chcesz, żebym potwierdził na piśmie, że nie mamy żadnych Twoich danych, napisz:</p>
-<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a></p>
-<p>Odpowiadam w ciągu kilku dni.</p>
+<h3>Co może zostać</h3>
+<ul>
+  <li><strong>Wyniki licznika dodane już do sum na serwerze.</strong> Znikają po 13 miesiącach. Nie ma przy nich śladu, z którego telefonu przyszły, więc nie umiem ich odszukać.</li>
+  <li><strong>Losowe numery paczek licznika na serwerze.</strong> Znikają po tygodniu lub dwóch.</li>
+  <li><strong>Kopie techniczne bazy licznika.</strong> Mogą zostać do 7 dni dłużej niż same dane.</li>
+  <li><strong>Wpisy w dzienniku systemowym Androida.</strong> W wersji 1.1.0 są w nich też liczby z ofert. Android sam zastępuje je nowymi.</li>
+  <li><strong>Kopia zapasowa Androida.</strong> Mogą w niej być ustawienia OrderPilota. Po ponownej instalacji mogą wrócić.</li>
+  <li><strong>Dane techniczne biblioteki Google.</strong> Wysyłają je obie wersje. Zostają te, które Google już dostał. W wersji 2.0 biblioteka może też jeszcze wysłać to, co zebrała przed cofnięciem zgody. W wersji 1.1.0 nie ma osobnego wyłącznika, więc wysyłanie kończy odinstalowanie apki. Google nie podaje, jak długo trzyma te dane.</li>
+  <li><strong>Opinia w Sklepie Play.</strong> Możesz ją tam skasować.</li>
+  <li><strong>Wiadomości wysłane do mnie.</strong> Napisz, a je usunę.</li>
+</ul>
 
+<h3>Poproś mnie o usunięcie</h3>
+<p>Usunę dane, które mam i mogę przypisać do Ciebie, np. wiadomości i załączniki. Wystarczy email na adres poniżej. To, co jest tylko w telefonie, usuniesz jednym ze sposobów powyżej.</p>
+
+<h3>Kopia zapasowa: uważaj</h3>
+<p>Opcje kopii znajdziesz w ustawieniach telefonu, zwykle w <strong>Google → Kopia zapasowa</strong>. Usunięcie kopii telefonu kasuje też kopie danych innych aplikacji. Nie rób tego, jeśli chcesz usunąć tylko dane OrderPilota.</p>
+
+<h3>Kontakt</h3>
+<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Odpowiem najpóźniej w ciągu miesiąca.</p>
 </section>
 
 <hr>
 
 <section class="lang-block" id="en">
-
-<h2>EN — Data Deletion Request</h2>
+<h2>EN - How to delete data</h2>
 
 <div class="tldr">
-  <strong>We do not have your data.</strong> OrderPilot has no server, collects no personal data, and transmits nothing off your phone. No copies exist on our side that we could delete.
+  <strong>You can delete what OrderPilot saved on your phone yourself.</strong> OrderPilot has no accounts. Only the results of the “Help fix OrderPilot” counter reach my server, if you turn it on. The text recognition library sends technical data to Google. I cannot delete that data at your request, because it does not reach me. More: <a href="privacy-policy-en.html">privacy policy</a>.
 </div>
 
-<p>All data used by the app (settings, logs, analytical buffer) is stored exclusively on your phone. To delete it, you have two options:</p>
+<p>This page covers version 2.0 and the older 1.1.0. The text says where they differ. Only version 2.0 has the counter.</p>
 
-<h2>Option 1 — Uninstall the app</h2>
+<h3>Option 1: uninstall the app</h3>
 <ol>
   <li>Open <strong>Settings → Apps → OrderPilot</strong>.</li>
   <li>Tap <strong>Uninstall</strong>.</li>
 </ol>
-<p>Uninstalling removes all app data — settings, logs, saved preferences. Nothing remains.</p>
 
-<h2>Option 2 — Clear app data (without uninstalling)</h2>
+<h3>Option 2: clear the data and keep the app</h3>
 <ol>
-  <li>Open <strong>Settings → Apps → OrderPilot</strong>.</li>
-  <li>Choose <strong>Storage</strong>.</li>
+  <li>Tap <strong>Stop</strong> in OrderPilot.</li>
+  <li>Open <strong>Settings → Apps → OrderPilot → Storage</strong>.</li>
   <li>Tap <strong>Clear data</strong>.</li>
 </ol>
-<p>This option removes settings, logs, and consents, but the app remains installed. On next launch the app behaves as if freshly installed.</p>
+<p>The names on your phone may differ slightly. Both options remove the app’s private data from the phone:</p>
+<ul>
+  <li><strong>in both versions:</strong> the settings and the consent,</li>
+  <li><strong>in version 2.0:</strong> also the country, currency and offer colours and the counter’s data,</li>
+  <li><strong>in version 1.1.0:</strong> also the log with numbers from offers, saved logs and the crash file.</li>
+</ul>
 
-<h2>What about cloud backups?</h2>
-<p>Android may automatically back up app settings via <strong>Android Auto Backup</strong> (Google Drive). To delete this backup:</p>
+<h3>Option 3, only in version 2.0: withdraw consent and keep your limits</h3>
 <ol>
-  <li><strong>Google Drive</strong> app → settings → <strong>Backups</strong>.</li>
-  <li>Find the „OrderPilot" entry and delete it.</li>
+  <li>Open the settings in OrderPilot.</li>
+  <li>Tap <strong>Withdraw consent to screen reading</strong> and confirm.</li>
 </ol>
-<p>Alternatively: Settings → Google → Backup → Manage storage.</p>
+<p>The app stops reading the screen and deletes the saved country, currency and offer colours and everything the counter has collected. Your limits and the look of the bar stay. If OrderPilot’s switch in Android’s accessibility settings stays on, turn it off manually. Version 1.1.0 has no way to withdraw consent, so use option 1 or 2.</p>
+<p>Want to delete only the counter’s data? In the same settings turn off <strong>Help fix OrderPilot</strong>.</p>
 
-<h2>Contact</h2>
-<p>If you have further questions or want written confirmation that we hold no data about you, write to:</p>
-<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a></p>
-<p>I reply within a few days.</p>
+<h3>What may remain</h3>
+<ul>
+  <li><strong>Counter results already added to the totals on the server.</strong> They disappear after 13 months. Nothing shows which phone they came from, so I cannot find them.</li>
+  <li><strong>Random numbers of the counter’s packets on the server.</strong> They disappear after a week or two.</li>
+  <li><strong>Technical copies of the counter’s database.</strong> They may remain up to 7 days longer than the data itself.</li>
+  <li><strong>Entries in the Android system log.</strong> In version 1.1.0 they also contain numbers from offers. Android replaces them with new ones by itself.</li>
+  <li><strong>Android backup.</strong> It may contain OrderPilot’s settings. They may come back after you reinstall the app.</li>
+  <li><strong>The Google library’s technical data.</strong> Both versions send it. Data that Google has already received remains. In version 2.0 the library may also still send what it collected before you withdrew consent. Version 1.1.0 has no separate switch, so uninstalling the app is what ends the sending. Google does not state how long it keeps this data.</li>
+  <li><strong>Your review on Google Play.</strong> You can delete it there.</li>
+  <li><strong>Messages sent to me.</strong> Write to me and I will delete them.</li>
+</ul>
 
+<h3>Ask me to delete data</h3>
+<p>I will delete data that I have and can link to you, such as messages and attachments. An email to the address below is enough. You can delete what is only on your phone with one of the options above.</p>
+
+<h3>Backup: be careful</h3>
+<p>You will find the backup options in your phone settings, usually under <strong>Google → Backup</strong>. Deleting the phone’s backup also deletes the backups of other apps’ data. Do not do this if you only want to delete OrderPilot’s data.</p>
+
+<h3>Contact</h3>
+<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. I will reply within a month at the latest.</p>
 </section>
 
 <footer>
-  <p>Wersja / Version: 1.0 · 21 kwietnia 2026 / 21 April 2026</p>
-  <p><a href="privacy-policy.html">Polityka Prywatności</a> · <a href="privacy-policy-en.html">Privacy Policy</a></p>
+  <p>Wersja / Version: 2.0 · 29 grudnia 2026 / 29 December 2026</p>
+  <p>Dotyczy apki 2.0 i 1.1.0 / Applies to app 2.0 and 1.1.0</p>
+  <p><a href="privacy-policy.html">Polityka Prywatności</a> · <a href="privacy-policy-en.html">Privacy Policy</a> · <a href="index.html">Dokumenty / Documents</a></p>
 </footer>
 
 </body>

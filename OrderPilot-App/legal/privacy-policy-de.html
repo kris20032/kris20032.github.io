@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutzerklärung - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Sprache: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Deutsch</strong></nav>
+  <h1>Datenschutzerklärung</h1>
+  <p class="subtitle">OrderPilot - ein unabhängiges Werkzeug für Kuriere (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>Kurz gesagt:</strong>
+  <ul>
+    <li><strong>Liest den Bildschirm.</strong> Wenn du einwilligst und auf „Starten“ tippst, sucht OrderPilot in den Kurier-Apps nach Angeboten und berechnet den Verdienst. Das passiert auf dem Handy. Nach einem Update kann es sofort loslegen, sobald du erneut einwilligst.</li>
+    <li><strong>Speichert keine Angebote in Dateien und verschickt sie nicht.</strong> Das gilt für den Inhalt der Angebote und das Bild des Bildschirms.</li>
+    <li><strong>Google bekommt technische Daten.</strong> Die Google-Bibliothek, die den Text erkennt, schickt Google Daten über das Handy und ihre Arbeit, darunter die Installationsnummer der App.</li>
+    <li><strong>Du kannst „Hilf mit, OrderPilot zu reparieren“ einschalten.</strong> Dann schickt mir die App höchstens einmal am Tag die Information, ob sie funktioniert und ob sie Angebote von Uber, Wolt, Glovo und Bolt Food lesen kann, sowie das Land der SIM-Karte. Am Anfang ist das ausgeschaltet. <a href="#licznik">Was sie genau schickt</a>.</li>
+    <li><strong>Du stoppst es.</strong> „Stoppen“ beendet das Lesen. In den Einstellungen der App kannst du die Einwilligung zum Lesen des Bildschirms widerrufen und „Hilf mit, OrderPilot zu reparieren“ ausschalten.</li>
+  </ul>
+</div>
+
+<h2>Was die App vom Bildschirm liest</h2>
+<p>OrderPilot sucht Betrag, Zeit und Strecke in den Angeboten von Uber Driver, Wolt, Glovo und Bolt Food. Bei Wolt, Glovo und Bolt Food prüft es auch, ob die Bestellung bar bezahlt wird. Es schaut außerdem, wo die Buttons sind, damit die Leiste sie nicht verdeckt. Aus Betrag, Zeit und Strecke berechnet es den geschätzten Verdienst und zeigt ihn auf der Leiste. Es merkt sich auch Währung und Farben der letzten Angebote, um Grenzwerte zu wählen und Änderungen vorzuschlagen.</p>
+<p>Es nutzt die Bedienungshilfen von Android. Zum ersten Mal beginnt es erst, wenn du auf dem Bildschirm „Lesen der Angebote erlauben“ einwilligst und auf „Starten“ tippst. War das Lesen vor dem Update eingeschaltet, kann es nach der neuen Einwilligung von selbst weitergehen.</p>
+<p>Was es sieht:</p>
+<ul>
+  <li><strong>Fenster der Kurier-Apps:</strong> den gesamten Text und die Beschreibungen der Elemente im Fenster sowie die Lage der Buttons. Die Daten des Angebots sucht es daraus auf dem Handy heraus.</li>
+  <li><strong>Andere Apps:</strong> Aus ihren Fenstern liest es nur den Namen der App und den Platz auf dem Bildschirm. Es schaut etwa alle 2 Sekunden nach, um zu wissen, ob das Angebot vorne ist.</li>
+  <li><strong>Android 11 und neuer:</strong> In jeder der vier Apps liest es zuerst den Text des Fensters. Einen Screenshot macht es, wenn im Text das Angebot oder ein Teil davon fehlt.</li>
+  <li><strong>Android 8, 9 und 10:</strong> Das Handy fragt extra, ob du den ganzen Bildschirm teilen willst. Ohne das, oder wenn das Teilen abbricht, funktioniert das Lesen in keiner der vier Apps. Glovo und Bolt Food liest die App nur aus dem Text des Fensters. Uber und Wolt auch zuerst aus dem Text und, wenn darin etwas fehlt, aus dem Bild. Bis du auf „Stoppen“ tippst, macht sie einzelne Bilder. Ein Video nimmt sie nicht auf.</li>
+</ul>
+<p>Gut zu wissen über die Screenshots:</p>
+<ul>
+  <li>Die App macht sie nur, wenn eine Kurier-App auf dem Bildschirm zu sehen ist. Sie können sich oft wiederholen, auch wenn kein Angebot da ist.</li>
+  <li>Ein Screenshot zeigt den ganzen Bildschirm, also kann darauf eine Benachrichtigung oder ein Stück einer anderen App sein. Bevor die App den Text erkennt, schneidet sie den Bereich des Kurier-App-Fensters aus und übermalt erkannte Fenster, die es verdecken.</li>
+  <li>Eine Ebene über dem ganzen oder fast ganzen Bildschirm, zum Beispiel einen Lichtfilter, hält die App für durchsichtig und übermalt sie nicht. Was darauf zu sehen ist, kann also im Bild bleiben. Andere Informationen können auch bleiben, wenn Android der App nicht alle Fenster zeigt oder sich der Bildschirm ändert. Der Text wird auf dem Handy erkannt.</li>
+  <li>Im Fenster der Kurier-App können Daten anderer Menschen stehen, zum Beispiel die Adresse des Kunden. Die App braucht sie nicht zum Rechnen und speichert sie nicht in einer Datei.</li>
+  <li>Nach dem Lesen löscht die App den Screenshot aus dem Speicher. In einer Datei speichert sie ihn nicht. Den Text aus den letzten zwei Bildern behält sie aber im Speicher des Handys, um dasselbe nicht zweimal zu erkennen und den Akku zu schonen. Darin kann eine Adresse stehen, die auf dem Bildschirm zu sehen ist. Der Text verschwindet, wenn die Kurier-App nicht mehr auf dem Bildschirm ist, der Bildschirm ausgeht oder du das Lesen stoppst, meist innerhalb von etwa 2 Sekunden. Er kommt in keine Datei und wird nicht verschickt. Um ein neues Angebot vom vorherigen zu unterscheiden, merkt sich die App auch das letzte Angebot jeder Kurier-App, unter anderem Betrag, Zeit, Strecke und ob bar bezahlt wird. Bei Glovo kann auch der erste Text unter dem Betrag dabei sein, zum Beispiel der Name des Lokals oder eine Adresse. Das behält sie nur im Speicher des Handys, auch wenn diese Kurier-App nicht mehr auf dem Bildschirm ist. Das nächste Angebot ersetzt es, und es verschwindet spätestens, wenn du die Einwilligung widerrufst oder das Handy die App ganz beendet. Auch das kommt in keine Datei und wird nicht verschickt.</li>
+</ul>
+<p>OrderPilot meldet sich nicht in deinem Kurierkonto an. Es tippt nichts für dich an, nimmt keine Bestellungen an und lehnt keine ab.</p>
+
+<h2 id="licznik">Was „Hilf mit, OrderPilot zu reparieren“ schickt</h2>
+<p>Das ist ein Zähler, der mir sagt, ob die App funktioniert und wo sie Angebote nicht lesen kann. Am Anfang ist er ausgeschaltet. Du schaltest ihn selbst ein, und ohne ihn funktioniert die App genauso.</p>
+<p>Wenn du ihn einschaltest, schickt die App höchstens einmal am Tag an meinen Server:</p>
+<ul>
+  <li><strong>Drei Schritte, jeden einmal nach dem Einschalten:</strong> Zähler eingeschaltet, erste Leiste auf dem Bildschirm, eine Leiste auf dem Bildschirm mindestens eine Woche nach dieser ersten.</li>
+  <li><strong>Ergebnisse, getrennt für Uber, Wolt, Glovo und Bolt Food:</strong> Die Leiste ist erschienen, die App konnte mindestens die Hälfte der erkannten Angebote nicht lesen, oder sie hat keines erkannt, obwohl die Kurier-App etwa 30 Minuten auf dem Bildschirm war. An einem Tag kann mehr als ein Ergebnis entstehen. Das sind ungefähre Angaben. Ein bestätigtes Ergebnis schickt die App in derselben Woche nicht noch einmal.</li>
+  <li><strong>Das Land der SIM-Karte</strong> bei jedem solchen Ergebnis, zum Beispiel Polen. Sie prüft nicht, wo du bist. Ein Land außerhalb der Liste oder eine fehlende Karte schickt sie als „andere“.</li>
+  <li><strong>Eine zufällige Paketnummer.</strong> Jedes neue Paket hat eine andere. Wenn die App dasselbe Paket noch einmal schickt, bleibt die Nummer gleich, damit der Server es nicht doppelt zählt.</li>
+</ul>
+<p>Das Ergebnis enthält den Namen der Kurier-App, man sieht daran also, dass du sie nutzt. Eine Liste deiner anderen Apps schickt OrderPilot nicht.</p>
+<p>Sonst kommt nichts in das Paket. Es enthält keinen Namen, keine Adresse, keine Beträge, kein Bild des Bildschirms, keine feste Installationsnummer, kein Handymodell, keine Android-Version und keine Sprache.</p>
+
+<h3>Wo das liegt und wie lange</h3>
+<ul>
+  <li><strong>Auf dem Handy:</strong> Die App zählt die Angebote des laufenden Tages, die nicht gelesenen Angebote und die Zeit der Kurier-Apps auf dem Bildschirm. Diese Zahlen schickt sie nicht, nur das Ergebnis. Ein Eintrag wartet bis zu 7 Tage auf das Senden, ein fertiges Paket bis zu weitere 7 Tage auf die Bestätigung. Danach löscht die App sie bei der nächsten Prüfung. Läuft sie lange nicht, können sie also länger bleiben.</li>
+  <li><strong>Auf dem Server:</strong> Die Einträge kommen in Wochensummen, zum Beispiel „Polen, Wolt, Leiste: 12“. Der Server speichert nicht, welche Einträge zusammen angekommen sind. Die Summen löscht er nach 13 Monaten, die Paketnummern nach ein bis zwei Wochen. Technische Kopien der Datenbank können noch 7 Tage länger bleiben.</li>
+  <li><strong>Kleine Gruppen:</strong> Nach dem Ende der Woche ersetzt der Server das Land durch „andere“, wenn dort kein Ergebnis der jeweiligen App drei Meldungen hat. Er zählt Meldungen, nicht Handys: Wird der Zähler aus- und wieder eingeschaltet, kann ein Handy dasselbe ein zweites Mal melden. Eine einzelne Meldung kann beim Land bleiben, wenn ein anderes Ergebnis dieser App drei hat. Von wem sie ist, weiß ich nicht.</li>
+  <li><strong>Wer das aufbewahrt:</strong> Der Server läuft bei der Firma Cloudflare, die die Daten in meinem Auftrag aufbewahrt. Die Datenbank des Zählers liegt in der Europäischen Union. Das Paket nimmt zuerst ein Cloudflare-Server in der Nähe deines Handys an, und der kann außerhalb der Union stehen. Bei der Verbindung erhält Cloudflare deine IP-Adresse. Mein Zähler liest sie nicht aus und speichert sie nicht in der Datenbank.</li>
+</ul>
+
+<h3>So schaltest du es aus</h3>
+<p>Öffne die Einstellungen der App und schalte „Hilf mit, OrderPilot zu reparieren“ aus. Die App beginnt kein neues Senden, bricht ein laufendes ab und löscht vom Handy alles, was der Zähler gesammelt hat. Ein Ergebnis, das der Server schon bekommen hat, kann noch gezählt werden. Dasselbe passiert, wenn du die Einwilligung zum Lesen des Bildschirms widerrufst.</p>
+<p>Ergebnisse, die schon in den Summen sind, bleiben dort bis zu 13 Monate. Nichts daran zeigt, von welchem Handy sie kamen, deshalb kann ich sie weder finden noch abziehen.</p>
+<p>„Stoppen“ allein schaltet den Zähler nicht aus und löscht keine wartenden Ergebnisse. Die App kann sie noch schicken. Der Schalter gilt auch nicht für die Daten, die die unten beschriebene Google-Bibliothek schickt.</p>
+
+<h2 id="google">Was an Google geht</h2>
+<p>Den Text auf den Screenshots erkennt die Bibliothek Google ML Kit. Das macht sie auf dem Handy, ohne Bild und Text zu verschicken. Sie startet erst nach deiner Einwilligung, beim ersten gelesenen Screenshot. Dann schickt sie Google technische Daten, unter anderem:</p>
+<ul>
+  <li>Hersteller und Modell des Handys, Android-Version und Angaben zu den Chips, die das Rechnen beschleunigen,</li>
+  <li>Name und Version von OrderPilot,</li>
+  <li>die Nummer dieser Installation der App (sie unterscheidet Installationen; laut Google dient sie nicht dazu, eine Person oder ein Handy zu bestimmen),</li>
+  <li>Format und Größe des Bildes, Größe des Ergebnisses, Einstellungen und Version der Funktion, Laufzeit, Art des Ereignisses und Fehlercodes.</li>
+</ul>
+<p>Google nutzt sie, um die Bibliothek zu prüfen, zu reparieren und zu verbessern und um Missbrauch zu erkennen. Die Bibliothek kann sich auch wegen Korrekturen und Angaben zur Kompatibilität des Handys mit Google verbinden. Google gibt an, diese Daten verschlüsselt (HTTPS) zu senden und nicht an andere Firmen weiterzugeben. Bei mir kommen sie nicht an. Vollständige Beschreibung auf Englisch: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">Liste der ML-Kit-Daten</a>.</p>
+<p>Das Senden dieser Daten selbst lässt sich nicht abschalten. Du willigst auf dem Bildschirm „Lesen der Angebote erlauben“ darin ein. Wenn du das nicht willst, widerrufe die Einwilligung zum Lesen des Bildschirms: Die App nutzt diese Bibliothek dann nicht mehr, aber die Leiste funktioniert nicht. Daten, die vor dem Widerruf gesammelt wurden, kann die Bibliothek noch senden. Die App bricht das geplante Senden ab und löscht beim nächsten Start, was noch wartet. Ein Senden, das schon läuft, kann sie möglicherweise nicht stoppen.</p>
+<p>Die App hat die Berechtigung für das Internet wegen dieser Bibliothek und wegen des Zählers. Das Lesen der Angebote und das Berechnen des Verdiensts funktionieren ohne Internet.</p>
+
+<h2>Google Play und Bewertungen</h2>
+<p>Die App kann Google bitten, ein Bewertungsfenster zu zeigen. Ob das Fenster erscheint, entscheidet Google. Die App erfährt nicht, ob du eine Bewertung abgibst.</p>
+<p>Wenn du bei Google Play eine Rezension schreibst, sehe ich ihren Inhalt, deinen Namen und Grunddaten, zum Beispiel das Handymodell und die App-Version. Google zeigt mir auch zusammengefasste Statistiken, zum Beispiel wie viele Leute die App installiert haben und über welchen Link, sowie Absturzberichte von Leuten, die in Android das Senden von Diagnosedaten eingeschaltet haben.</p>
+
+<h2>„Problem melden“</h2>
+<p>Dieser Button öffnet dein E-Mail-Programm mit einer fertigen Nachricht: Version der App und von Android, Hersteller und Modell des Handys, Sprache, Zustand der App und welche Berechtigungen sie hat. Du kannst sie ändern oder löschen. Ich bekomme sie erst, wenn du sie abschickst. Die App hängt nichts an. Wenn du einen eigenen Screenshot hinzufügst, verdecke darauf die Daten des Kunden.</p>
+
+<h2>Was auf dem Handy bleibt</h2>
+<div class="scroll"><table>
+  <tr><th>Was</th><th>Was es enthält und wie lange es bleibt</th></tr>
+  <tr><td>Einstellungen</td><td>Grenzwerte, Filter, Sprache, Aussehen und Platz der Leiste. Dazu, ob die App schon um eine Bewertung gebeten hat und ob sie den Hinweis nach dem ersten Ausblenden der Leiste gezeigt hat, und nach einem Update von 1.1.0 auch höchstens drei Tage, an denen du in jener Version auf „Starten“ getippt hast, und der Vermerk, dass du dort den Willkommensbildschirm hinter dir hast. Sie bleiben, bis du die Daten der App löschst oder sie deinstallierst.</td></tr>
+  <tr><td>Zustand der App</td><td>Ob das Lesen eingeschaltet ist, welche ersten Schritte erledigt sind, ob die App ihre Sprache schon mit den Handyeinstellungen abgeglichen hat, ob das Lesen oder die Leiste ausgefallen ist und bei welcher App der Grenzwert nach einem Vorschlag gestiegen ist. Bei einer Warnung „Läuft nicht“ merkt sich die App auch den Grund, wann sie bemerkt hat, dass die Warnung verschwunden ist, wie oft das Handy bis dahin gestartet wurde und wann die App zuletzt aktualisiert wurde. Sie löscht das, wenn das Problem vorbei ist oder du das Lesen stoppst. Getrennt davon wird deine Einwilligung zum Lesen des Bildschirms gespeichert, bis du sie widerrufst. Nach einem Update kann sich die App auch merken, wie oft sie dich noch an die neue Einwilligung erinnert und wann sie das geprüft hat. Sie löscht das, sobald du einwilligst. Der Rest bleibt so lange wie die Einstellungen.</td></tr>
+  <tr><td>Land und Farben der Angebote</td><td>Das Land, dessen Grenzwerte die App nutzt (aus dem Mobilfunknetz, der SIM-Karte oder den Handyeinstellungen; die App nutzt kein GPS, aber das Land des Netzes kann zeigen, in welchem Land du bist), bei Angeboten in Euro auch ein zweites Land, zu dem die App wechseln kann, und bei wie vielen Angeboten sie es erkannt hat, die Währung des letzten Angebots und ob jedes der letzten 30 Angebote in einer App und Währung grün war. Ohne Beträge, Datumsangaben und Adressen. Getrennt davon höchstens drei Datumsangaben: Tage, an denen über einem Angebot die Leiste mit dem Ergebnis erschienen ist. Sie dienen nur dazu, einmal um eine Bewertung zu bitten. Alles wird nach dem Widerruf der Einwilligung gelöscht.</td></tr>
+  <tr><td>Zähler</td><td>Nur wenn du „Hilf mit, OrderPilot zu reparieren“ einschaltest: das, was der <a href="#licznik">Abschnitt über den Zähler</a> beschreibt, und die für das Senden nötigen Zeitangaben. Wird gelöscht, wenn du den Zähler ausschaltest oder die Einwilligung widerrufst.</td></tr>
+  <tr><td>Android-Protokoll</td><td>Technische Einträge, zum Beispiel dass die Leiste erschienen ist oder dass im gelesenen Text der Betrag fehlte. Ohne Beträge, Minuten, Kilometer und Adressen. Normale Apps können es nicht lesen, manche System-Apps aber schon. Wann die Einträge verschwinden, entscheidet Android.</td></tr>
+</table></div>
+<p>Wenn du die Android-Sicherung nutzt, können die Einstellungen in dein Google-Konto oder auf ein neues Handy gelangen. Der Rest der Tabelle kommt nicht in die Sicherung, deshalb fragt die App auf dem neuen Handy erneut nach der Einwilligung.</p>
+
+<h2>So stoppst und löschst du</h2>
+<ul>
+  <li><strong>Pause:</strong> Tippe auf „Stoppen“. Wenn du nur das Fenster der App schließt, schaltet sich das Lesen nicht aus. Lässt du es an, versucht die App auch nach einem Neustart des Handys weiterzumachen.</li>
+  <li><strong>Einwilligung widerrufen:</strong> Wähle in den Einstellungen der App „Einwilligung zum Lesen des Bildschirms widerrufen“. Das Lesen endet sofort, und die App schaltet ihre Bedienungshilfe aus, wenn sie verbunden ist. Bleibt der Schalter in Android an, schalte ihn von Hand aus. Die App löscht auch das gespeicherte Land, die Währung und die Farben der Angebote und alles, was der Zähler gesammelt hat. Grenzwerte und Aussehen der Leiste bleiben.</li>
+  <li><strong>Nur der Zähler:</strong> Schalte in den Einstellungen der App „Hilf mit, OrderPilot zu reparieren“ aus. Die Leiste funktioniert weiter.</li>
+  <li><strong>Daten löschen:</strong> Lösche die Daten der App oder deinstalliere sie. Schritt für Schritt: <a href="data-deletion.html#en">Daten löschen</a> (auf Englisch).</li>
+</ul>
+<p>Ohne Zugriff auf den Bildschirm kann die App keinen Verdienst zeigen.</p>
+
+<h2>Webseiten</h2>
+<p>Diese Seite und orderpilot.com.pl laufen auf den Servern von GitHub Pages, auch wenn der Rechner in eine andere Seite eingebaut ist. GitHub speichert aus Sicherheitsgründen die IP-Adressen der Besucher. Ich selbst habe keine Cookies und keine Statistik-Werkzeuge hinzugefügt. Die Zahlen, die du in den Rechner eingibst, bleiben in deinem Browser.</p>
+
+<h2>Kontakt</h2>
+<p><strong>E-Mail:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Ich antworte persönlich.</p>
+
+<hr>
+
+<h2>Rechtlicher Teil (DSGVO)</h2>
+
+<h3>Verantwortlicher</h3>
+<p>Krzysztof Brzezinski, Autor der App OrderPilot, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Warum und auf welcher Grundlage</h3>
+<div class="scroll"><table>
+  <tr><th>Daten</th><th>Warum</th><th>Auf welcher Grundlage</th></tr>
+  <tr><td>Deine Daten vom Bildschirm</td><td>Berechnung des Verdiensts und Vorschlagen von Grenzwerten auf dem Handy. Diese Daten bekomme ich nicht.</td><td>Deine Einwilligung vom Bildschirm „Lesen der Angebote erlauben“ (Artikel 6 Absatz 1 Buchstabe a DSGVO). Du widerrufst sie in den Einstellungen der App. Der Widerruf ändert nichts am früheren Lesen.</td></tr>
+  <tr><td>Daten anderer Menschen auf dem Bildschirm, zum Beispiel die Adresse des Kunden</td><td>Erkennen des Angebots auf dem Handy. Ich nutze sie für nichts anderes und bekomme sie nicht.</td><td>Berechtigtes Interesse: das Lesen des Angebots, neben dem diese Daten stehen (Artikel 6 Absatz 1 Buchstabe f DSGVO). Sie stammen aus der Kurier-App oder einem anderen Fenster auf dem Bildschirm. Die App speichert sie nicht in einer Datei.</td></tr>
+  <tr><td>Ergebnisse des Zählers und die IP-Adresse beim Senden</td><td>Prüfen, ob die App funktioniert und wo sie repariert werden muss</td><td>Deine Einwilligung: Du schaltest „Hilf mit, OrderPilot zu reparieren“ ein (Artikel 6 Absatz 1 Buchstabe a DSGVO). Du widerrufst sie mit demselben Schalter. Der Widerruf gilt für die Zukunft und ändert nichts am früheren Senden.</td></tr>
+  <tr><td>Technische Daten von ML Kit</td><td>Betrieb, Reparatur und Verbesserung der Bibliothek, Erkennen von Missbrauch</td><td>Deine Einwilligung vom selben Bildschirm (Artikel 6 Absatz 1 Buchstabe a DSGVO). Der Widerruf stoppt das Lesen und damit auch die Bibliothek. Er gilt für die Zukunft: Früher gesammelte Daten kann die Bibliothek noch senden.</td></tr>
+  <tr><td>Deine E-Mail-Adresse, Nachricht und Anhänge</td><td>Antwort und Fehlerbehebung</td><td>Berechtigtes Interesse: dein Anliegen klären (Artikel 6 Absatz 1 Buchstabe f DSGVO)</td></tr>
+  <tr><td>Rezensionen, Statistiken und Absturzberichte von Google Play</td><td>Fehlerbehebung und Antworten auf Rezensionen</td><td>Berechtigtes Interesse: die App verbessern (Artikel 6 Absatz 1 Buchstabe f DSGVO)</td></tr>
+  <tr><td>IP-Adresse beim Öffnen dieser Seite und von orderpilot.com.pl</td><td>Anzeige und Schutz der Seiten</td><td>Berechtigtes Interesse: funktionierende und sichere Seiten (Artikel 6 Absatz 1 Buchstabe f DSGVO)</td></tr>
+</table></div>
+<p>Du gibst die Daten freiwillig an. Die App entscheidet nicht für dich und erstellt kein Profil von dir.</p>
+
+<h3>Wer Daten bekommt</h3>
+<p>Google: technische Daten von ML Kit, Bewertungen und Rezensionen. Meine Post läuft über Gmail, deshalb gehen auch Nachrichten an mich durch Google. GitHub: IP-Adressen der Leute, die die Seiten öffnen. Cloudflare: Ergebnisse des Zählers, die es in meinem Auftrag aufbewahrt, und die IP-Adresse der Verbindung. Ich verkaufe keine Daten. In der App gibt es keine Werbung.</p>
+
+<h3>Daten außerhalb des Europäischen Wirtschaftsraums</h3>
+<p>Daten können den EWR verlassen, zum Beispiel in die USA. Die Firmen geben an, worauf sie das stützen:</p>
+<ul>
+  <li><strong>Google:</strong> Beschlüsse der Europäischen Kommission, darunter der Datenschutzrahmen EU-USA (Data Privacy Framework), und wo nötig Standardvertragsklauseln. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Beschreibung von Google</a>.</li>
+  <li><strong>GitHub:</strong> Standardvertragsklauseln und derselbe Rahmen. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Beschreibung von GitHub</a> (auf Englisch).</li>
+  <li><strong>Cloudflare:</strong> derselbe Rahmen, und falls er nicht mehr gilt, Standardvertragsklauseln. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Vertrag zur Datenverarbeitung</a> (auf Englisch). Die Firma ist aus den USA. Die Datenbank des Zählers liegt in der EU, aber das Paket und deine IP-Adresse können unterwegs auf einen ihrer Server außerhalb der EU gelangen.</li>
+</ul>
+
+<h3>Wie die Daten geschützt sind</h3>
+<p>Angebote werden auf dem Handy verarbeitet und landen nicht auf meinem Server. Der Zähler schickt die Ergebnisse nur über eine verschlüsselte Verbindung (HTTPS). Die Dateien der App liegen in ihrem eigenen Ordner. Die Daten von ML Kit sind laut Google bei der Übertragung verschlüsselt.</p>
+
+<h3>Wie lange</h3>
+<ul>
+  <li>Daten auf dem Handy: wie in der Tabelle „Was auf dem Handy bleibt“.</li>
+  <li>Ergebnisse des Zählers auf dem Server: 13 Monate, Paketnummern ein bis zwei Wochen, in technischen Kopien bis zu 7 Tage länger.</li>
+  <li>Verbindungsdaten bei Cloudflare: Cloudflare nennt in seiner Datenschutzerklärung keinen Zeitraum.</li>
+  <li>Technische Daten von ML Kit: Google nennt auf den Seiten zu dieser Bibliothek keinen Zeitraum.</li>
+  <li>Rezensionen, Statistiken und Absturzberichte: Ich sehe sie so lange, wie Google sie in der Play Console zeigt.</li>
+  <li>IP-Adressen bei GitHub: GitHub nennt keinen Zeitraum.</li>
+  <li>Nachrichten an mich: bis die Sache geklärt ist oder du um Löschung bittest.</li>
+</ul>
+
+<h3>Deine Rechte</h3>
+<p>Du kannst Auskunft über deine Daten, ihre Berichtigung, Löschung, Einschränkung oder Übertragung verlangen. Das gilt für Daten, die ich habe und dir zuordnen kann, zum Beispiel Nachrichten und Anhänge. Schreib an die Adresse oben, ich antworte spätestens innerhalb eines Monats. Ich sehe weder die Daten auf deinem Handy noch die technischen Daten, die an Google gehen, deshalb kann ich sie bei mir nicht heraussuchen. Ich kann auch nicht sagen, welche Ergebnisse des Zählers von deinem Handy kamen.</p>
+<p><strong>Widerspruchsrecht.</strong> Wenn die Grundlage ein berechtigtes Interesse ist, kannst du jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben. Eine Nachricht an dieselbe Adresse genügt.</p>
+<p>Du kannst dich auch beim Präsidenten des polnischen Amtes für den Schutz personenbezogener Daten (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) oder bei der Behörde des EU-Landes beschweren, in dem du lebst.</p>
+
+<h3>Kinder</h3>
+<p>Die App ist für Kuriere, die arbeiten. Sie richtet sich nicht an Kinder.</p>
+
+<h3>Änderungen</h3>
+<p>Wenn sich etwas ändert, passe ich diesen Text, seine Version und das Datum unten an.</p>
+
+<h3 id="wersja-110">Hast du noch Version 1.1.0?</h3>
+<p>Aktualisiere die App, sobald es im Store eine neuere Version gibt. Denk bis dahin daran, dass Version 1.1.0:</p>
+<ul>
+  <li>Uber und Wolt aus Screenshots liest, auch wenn kein Angebot da ist, und andere Apps darauf nicht übermalt,</li>
+  <li>auf dem Handy ein Protokoll mit Beträgen, Minuten, Kilometern und Namen der auf dem Bildschirm sichtbaren Apps speichert,</li>
+  <li>auch auf Uber Eats für Leute reagiert, die Essen bestellen,</li>
+  <li>Google dieselben technischen Daten schickt, das auf dem Bildschirm zur Einwilligung aber nicht sagt,</li>
+  <li>keinen Button zum Widerrufen der Einwilligung hat. „Stop“ beendet das Lesen, und die Daten löschst du, indem du die App deinstallierst.</li>
+</ul>
+<p>Version 2.0 fragt erneut nach der Einwilligung und löscht beim Start die alten Protokolle und Absturzdateien, auf die sie zugreifen kann.</p>
+
+<footer>
+  <p>Version der Erklärung: 2.0 · Letzte Aktualisierung: 2026-12-29 · Gilt für die App 2.0, um 1.1.0 geht es im letzten Teil</p>
+  <p><a href="data-deletion.html#en">Daten löschen</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumente</a></p>
+</footer>
+
+</body>
+</html>

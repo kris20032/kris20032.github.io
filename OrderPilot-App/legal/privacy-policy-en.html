@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — OrderPilot</title>
+<title>Privacy Policy - OrderPilot</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -65,130 +65,191 @@
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
   th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
   th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
 </style>
 </head>
 <body>
 
 <header>
-  <nav class="lang">Language: <a href="privacy-policy.html">Polski</a> · <strong>English</strong></nav>
+  <nav class="lang">Language: <a href="privacy-policy.html">Polski</a> · <strong>English</strong> · <a href="privacy-policy-ro.html" lang="ro">Română</a> · <a href="privacy-policy-cs.html" lang="cs">Čeština</a> · <a href="privacy-policy-sk.html" lang="sk">Slovenčina</a> · <a href="privacy-policy-sl.html" lang="sl">Slovenščina</a> · <a href="privacy-policy-hr.html" lang="hr">Hrvatski</a> · <a href="privacy-policy-sr.html" lang="sr-Latn">Srpski</a> · <a href="privacy-policy-hu.html" lang="hu">Magyar</a> · <a href="privacy-policy-bg.html" lang="bg">Български</a> · <a href="privacy-policy-el.html" lang="el">Ελληνικά</a> · <a href="privacy-policy-lt.html" lang="lt">Lietuvių</a> · <a href="privacy-policy-lv.html" lang="lv">Latviešu</a> · <a href="privacy-policy-et.html" lang="et">Eesti</a> · <a href="privacy-policy-fi.html" lang="fi">Suomi</a> · <a href="privacy-policy-de.html" lang="de">Deutsch</a> · <a href="privacy-policy-it.html" lang="it">Italiano</a> · <a href="privacy-policy-pt.html" lang="pt">Português</a> · <a href="privacy-policy-es.html" lang="es">Español</a> · <a href="privacy-policy-uk.html" lang="uk">Українська</a> · <a href="privacy-policy-ru.html" lang="ru">Русский</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="subtitle">OrderPilot — a productivity app for couriers (Uber, Wolt, Glovo, Bolt Food)</p>
+  <p class="subtitle">OrderPilot - an independent tool for couriers (Uber, Wolt, Glovo, Bolt Food)</p>
 </header>
 
 <div class="tldr">
-  <strong>TL;DR: OrderPilot collects zero data about you. None. Zilch.</strong><br>
-  The app does not even have Internet permission — it is technically incapable of sending anything anywhere.
+  <strong>In short:</strong>
+  <ul>
+    <li><strong>It reads the screen.</strong> After you agree and tap “Start”, OrderPilot looks for offers in courier apps and works out the rate. It does this on your phone. After an update it may start as soon as you agree again.</li>
+    <li><strong>It does not save or send offers.</strong> This covers offer content and screen images.</li>
+    <li><strong>Google receives technical data.</strong> The Google library that recognises text sends Google data about the phone and how it runs, including an installation ID of the app.</li>
+    <li><strong>You can turn on “Help fix OrderPilot”.</strong> At most once a day the app then sends me information on whether it works and whether it can read offers from Uber, Wolt, Glovo and Bolt Food, and the country of the SIM card. It is off at the start. <a href="#licznik">What exactly it sends</a>.</li>
+    <li><strong>You can stop it.</strong> “Stop” ends the reading. In the app’s settings you can withdraw your consent to screen reading and turn off “Help fix OrderPilot”.</li>
+  </ul>
 </div>
 
-<h2>What does this actually mean?</h2>
-
-<h3>No server</h3>
-<p>The app runs 100% on your phone. There is no backend, no cloud, no API, no user account. When you uninstall OrderPilot, everything related to the app ceases to exist.</p>
-
-<h3>No Internet connection</h3>
-<p>Android requires every app to declare the <code>android.permission.INTERNET</code> permission in order to communicate with the network. OrderPilot <strong>does not declare</strong> this permission. This is not just a statement — it is a system-level technical enforcement.</p>
-<p>How to verify:</p>
+<h2>What the app reads from the screen</h2>
+<p>OrderPilot looks for the pay, time and distance in offers from Uber Driver, Wolt, Glovo and Bolt Food. In Wolt, Glovo and Bolt Food it also checks whether the order is paid in cash. It also looks at where the buttons are, so that the bar does not cover them. It uses the pay, time and distance to work out an estimated rate and shows it on the bar. It also remembers the currency and colours of recent offers, to choose limits and suggest changing them.</p>
+<p>It uses the Android accessibility service. The first time, it starts only after you agree on the “Allow offer reading” screen and tap “Start”. If reading was on before an update, it may resume by itself when you agree again.</p>
+<p>What it sees:</p>
 <ul>
-  <li>Settings → Apps → OrderPilot → Permissions — you will not find „Internet" in the list.</li>
-  <li>Via <code>adb shell dumpsys package com.orderpilot.app | grep INTERNET</code> — returns empty.</li>
+  <li><strong>Windows of courier apps:</strong> all the text and element descriptions in the window, and the position of the buttons. It picks the offer data out of this on the phone.</li>
+  <li><strong>Other apps:</strong> from their windows it reads only the name of the app and its place on the screen. It checks about every 2 seconds to know whether an offer is on top.</li>
+  <li><strong>Android 11 and newer:</strong> in each of the four apps it first reads the window text. It takes a screenshot when the text lacks the offer or part of it.</li>
+  <li><strong>Android 8, 9 and 10:</strong> the phone asks you separately about sharing the whole screen. Without this, or if sharing is interrupted, reading does not work in any of the four apps. The app reads Glovo and Bolt Food only from the window text. It also reads Uber and Wolt from the text first, and from the image when something is missing in the text. Until “Stop” it takes single frames. It does not record a video.</li>
+</ul>
+<p>Good to know about screenshots:</p>
+<ul>
+  <li>The app takes them only when a courier app is visible on the screen. They may be repeated often, also when there is no offer.</li>
+  <li>A screenshot covers the whole screen, so it may show a notification or part of another app. Before recognising text, the app cuts out the area of the courier app’s window and paints over the windows it has detected on top of it.</li>
+  <li>The app treats an overlay that covers all or almost all of the screen, such as a light filter, as see-through and does not paint over it. What it shows may therefore remain in the image. Other information may also remain if Android does not report every window to the app or the screen changes. The text is recognised on the phone.</li>
+  <li>The courier app’s window may show other people’s data, such as a customer’s address. The app does not need it for its calculations and does not save it.</li>
+  <li>After reading a screenshot, the app removes it from memory. It does not save it to a file. However, it keeps the text from the last two images in the phone’s memory, so that it does not recognise the same thing twice and to save battery. That text may include an address visible on the screen. It disappears when the courier app leaves the screen, the screen turns off or you stop the reading, usually within about 2 seconds. It is not saved to a file and is not sent. To tell a new offer from the previous one, the app also remembers the last offer from each courier app, including the pay, time, distance and whether it is paid in cash. In Glovo this may also include the first text under the pay, such as a venue name or an address. It keeps this only in the phone’s memory, even after that courier app leaves the screen. The next offer replaces it, and it disappears at the latest when you withdraw consent or the phone fully closes the app. This is not saved to a file or sent either.</li>
+</ul>
+<p>OrderPilot does not log in to your courier account. It does not tap anything for you, and does not accept or decline orders.</p>
+
+<h2 id="licznik">What “Help fix OrderPilot” sends</h2>
+<p>This is a counter that tells me whether the app works and where it cannot read offers. It is off at the start. You turn it on yourself, and the app works the same without it.</p>
+<p>When you turn it on, the app sends the following to my server at most once a day:</p>
+<ul>
+  <li><strong>Three steps, each once after you turn it on:</strong> counter turned on, first bar on the screen, a bar on the screen at least a week after that first one.</li>
+  <li><strong>Results, separately for Uber, Wolt, Glovo and Bolt Food:</strong> the bar was shown, the app could not read at least half of the offers it detected, or it detected none during about 30 minutes of the courier app being on the screen. More than one result may be recorded in a day. These are estimates. Once a result is confirmed, the app does not send it again in the same week.</li>
+  <li><strong>The country of the SIM card</strong> with each such result, for example Poland. It does not check where you are. A country outside the list or no SIM card is sent as “other”.</li>
+  <li><strong>A random packet number.</strong> Each new packet has a different one. When the app sends the same packet again, the number stays the same, so that the server does not count it twice.</li>
+</ul>
+<p>A result contains the name of the courier app, so it shows that you use it. OrderPilot does not send a list of your other apps.</p>
+<p>It puts nothing else in the packet. There is no name, address, pay, screen image, permanent installation ID, phone model, Android version or language.</p>
+
+<h3>Where it is kept and for how long</h3>
+<ul>
+  <li><strong>On your phone:</strong> the app counts the current day’s offers, the offers it could not read and the time each courier app was on the screen. It does not send these numbers, only the result. An entry waits up to 7 days to be sent, and a prepared packet up to another 7 days for confirmation. After that the app deletes them at the next check, so if it has not been running for a long time, they may stay longer.</li>
+  <li><strong>On the server:</strong> entries are added to weekly totals, for example “Poland, Wolt, bar: 12”. The server does not save which entries arrived together. It deletes totals after 13 months and packet numbers after a week or two. Technical copies of the database may remain for another 7 days.</li>
+  <li><strong>Small groups:</strong> after the week ends, the server replaces the country with “other” if no result of a given app has three reports there. It counts reports, not phones: after the counter is turned off and on again, a phone may report the same thing a second time. A single report may stay with the country when another result of that app has three. I do not know whose it is.</li>
+  <li><strong>Who keeps it:</strong> the server runs at Cloudflare, a company that stores the data on my behalf. The counter’s database is in the European Union. A Cloudflare server near your phone receives the packet first, and that server may be outside the Union. Cloudflare receives your IP address when your phone connects. My counter does not read it or save it in the database.</li>
 </ul>
 
-<h3>No tracking</h3>
-<p>We do not use Google Analytics, Firebase, Crashlytics, Facebook SDK, or any other tracker. The advertising identifier (<code>AD_ID</code>) has been <em>explicitly removed</em> in the app manifest.</p>
+<h3>How to turn it off</h3>
+<p>Go to the app’s settings and turn off “Help fix OrderPilot”. The app starts no new sending, cancels any in progress and deletes everything the counter has collected from the phone. A result the server has already received may still be counted. The same happens when you withdraw your consent to screen reading.</p>
+<p>Results already added to the totals stay there for up to 13 months. Nothing shows which phone they came from, so I cannot find or subtract them.</p>
+<p>“Stop” alone does not turn off the counter and does not delete waiting results. The app may still send them. The switch also does not cover the data sent by the Google library described below.</p>
 
-<h3>No accounts</h3>
-<p>No login, no registration, no password, no email. The app does not know you exist and never will.</p>
-
-<h2>What about the data the app sees?</h2>
-
-<p>OrderPilot uses two mechanisms to detect courier offers:</p>
-
-<h3>1. Accessibility Service</h3>
-<p>Android allows apps to read text displayed on screen by other apps — a mechanism originally designed for blind users (screen readers). OrderPilot uses it to see the offer text displayed by Uber, Wolt, Glovo, or Bolt Food.</p>
+<h2 id="google">What goes to Google</h2>
+<p>The text in screenshots is recognised by the Google ML Kit library. It does this on the phone, without sending the image or the text. It starts only after you agree, with the first screenshot it reads. It then sends Google technical data, including:</p>
 <ul>
-  <li><strong>What the app sees:</strong> courier offer text (e.g., „2.3 km, $8.20, Gdansk, 12 min").</li>
-  <li><strong>What the app does NOT see:</strong> it does not browse your history, messages, contacts, or the contents of any other apps. The service activates only on the screens of the four listed courier apps — elsewhere it remains inactive (filter by <code>packageNames</code> in the service configuration).</li>
-  <li><strong>What it does with the text:</strong> analyzes it (calculates hourly rate), displays a colored bar above the offer, then forgets it.</li>
+  <li>the phone’s manufacturer and model, the Android version and information about chips that speed up calculations,</li>
+  <li>the name and version of OrderPilot,</li>
+  <li>a number of this installation of the app (it tells installations apart; Google states that it is not meant to identify a person or a phone),</li>
+  <li>the format and size of the image, the size of the result, the settings and version of the feature, the running time, the type of event and error codes.</li>
 </ul>
+<p>Google uses them to check, fix and improve the library and to detect misuse. The library may also contact Google for fixes and information about phone compatibility. Google states that it sends this data encrypted (HTTPS) and does not pass it on to other companies. It does not reach me. Full description: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kit data list</a>.</p>
+<p>You cannot switch off only the sending of this data. You agree to it on the “Allow offer reading” screen. If you do not want it, withdraw your consent to screen reading: the app will stop using this library, but the bar will not work. The library may still send data it collected before you withdrew. The app cancels the scheduled sending and, the next time it starts, deletes what is still waiting. It may not be able to stop a sending already in progress.</p>
+<p>The app has the Internet permission for this library and for the counter. Reading offers and working out rates work without Internet.</p>
 
-<h3>2. OCR — text recognition from screen captures</h3>
-<p>When Uber or Wolt do not expose the offer text via Accessibility (because they use React Native, which does not build a complete accessibility tree), OrderPilot takes a screenshot and recognizes text locally using Google ML Kit Text Recognition.</p>
+<h2>Google Play and ratings</h2>
+<p>The app may ask Google to show a rating window. Google decides whether the window appears. The app does not find out whether you leave a rating.</p>
+<p>If you write a review on Google Play, I see its content, your name and basic data such as the phone model and the app version. Google also shows me combined statistics, such as how many people installed the app and from which link, and crash reports from people who turned on sending diagnostic data in Android.</p>
+
+<h2>“Report a problem”</h2>
+<p>This button opens your mail app with a prepared message: the app and Android version, the phone’s manufacturer and model, the language, the state of the app and which permissions it has. You can change or delete it. I receive it only when you send it. The app attaches nothing. If you add a screenshot yourself, cover the customer’s details in it.</p>
+
+<h2>What stays on your phone</h2>
+<div class="scroll"><table>
+  <tr><th>What</th><th>What it contains and how long it stays</th></tr>
+  <tr><td>Settings</td><td>Limits, filters, language, the look and position of the bar. Also whether the app has already asked for a rating, whether it has shown the hint after you first hid the bar and, after an update from 1.1.0, at most three dates of tapping “Start” in that version and a note that you passed its welcome screen. They stay until you clear the app’s data or uninstall it.</td></tr>
+  <tr><td>State of the app</td><td>Whether reading is on, which setup steps you have completed, whether the app has already matched its language with the phone’s settings, whether reading or the bar has failed, and for which app the limit was raised after a hint. For a “Not working” warning, the app also remembers the reason, when it noticed the warning was gone, how many times the phone had been started and when the app was last updated. It deletes this when the problem is over or you stop the reading. Your consent to screen reading is saved separately, until you withdraw it. After an update, the app may also remember how many more times it will remind you about the new consent and when it checked this. It deletes this when you agree. The rest stays as long as the settings.</td></tr>
+  <tr><td>Country and offer colours</td><td>The country whose limits the app uses (from the mobile network, SIM card or phone settings; the app does not use GPS, but the network’s country may show which country you are in), for offers in euros also a second country the app may switch to and how many offers it was detected with, the currency of the last offer, and whether each of the last 30 offers in a given app and currency was green. No amounts, dates or addresses. Separately, at most three dates: days when the bar with a result appeared over an offer. They are used only to ask for a rating once. All of this is deleted when you withdraw your consent.</td></tr>
+  <tr><td>Counter</td><td>Only when you turn on “Help fix OrderPilot”: what the <a href="#licznik">counter section</a> describes, and the dates needed for sending. Deleted when you turn off the counter or withdraw your consent.</td></tr>
+  <tr><td>Android log</td><td>Technical entries, for example that the bar was shown or that the text read had no amount. No amounts, minutes, kilometres or addresses. Ordinary apps cannot read it, but some system apps can. Android decides when the entries disappear.</td></tr>
+</table></div>
+<p>If you use Android backup, the settings may go to your Google account or to a new phone. The rest of the table is not included, so on a new phone the app will ask for your consent again.</p>
+
+<h2>How to stop it and delete data</h2>
 <ul>
-  <li><strong>What the app sees:</strong> visual contents of the screen at the moment of the offer.</li>
-  <li><strong>What it does next:</strong> crops the bottom 30–60% of the screen (where the offer is shown), extracts text, then discards the screenshot.</li>
-  <li><strong>What it does NOT do:</strong> the screenshot never leaves your phone. It is not saved, not transmitted, not cached in persistent storage.</li>
+  <li><strong>A break:</strong> tap “Stop”. Closing the app’s window alone does not turn reading off. If you leave it on, the app will also try to resume after the phone restarts.</li>
+  <li><strong>Withdrawing consent:</strong> in the app’s settings choose “Withdraw consent to screen reading”. Reading ends at once, and the app turns off its accessibility service if it is connected. If the switch in Android stays on, turn it off manually. The app also deletes the saved country, currency and offer colours and everything the counter has collected. Your limits and the look of the bar stay.</li>
+  <li><strong>The counter alone:</strong> turn off “Help fix OrderPilot” in the app’s settings. The bar keeps working.</li>
+  <li><strong>Deleting data:</strong> clear the app’s data or uninstall it. Step by step: <a href="data-deletion.html#en">data deletion</a>.</li>
 </ul>
-<p>ML Kit Text Recognition, which we use, performs processing on-device (locally) per Google's documentation. Even if the library were to try to transmit data, without Internet permission it is technically not possible.</p>
+<p>Without access to the screen the app cannot show rates.</p>
 
-<h2>What about diagnostic logs?</h2>
-<p>OrderPilot has a built-in rotating diagnostic log buffer — the last ~200 text lines describing what the app was doing (offer X detected, parser returned Y, etc.). The logs:</p>
-<ul>
-  <li>Are stored exclusively on your phone, in the app's private storage (no other apps can access them).</li>
-  <li>Are discarded when you uninstall the app.</li>
-  <li>Can be exported at any time (the „Save logs" button in settings) — the file then lands in your public storage (Downloads folder) and you decide what to do with it (send to the developer, delete it).</li>
-</ul>
-<p>Logs may contain offer amounts and distances you saw. They do not contain personal data, contacts, client addresses, or any information that would allow the identification of third parties.</p>
-
-<h2>What about my app settings?</h2>
-<p>Settings (profitability color thresholds, UI language, overlay position, user preferences) are stored in your phone's internal memory using the standard Android <code>SharedPreferences</code> mechanism. They are accessible only to OrderPilot.</p>
-<p>The file containing consent to the Prominent Disclosure policy (<code>order_pilot_disclosure.xml</code>) is <strong>excluded</strong> from Android Auto Backup — meaning that after restoring a phone from the cloud, the user will be asked again to accept the information about accessibility service usage. Other settings may be restored if you have Android Auto Backup enabled — this is a standard Google mechanism, independent of the app.</p>
-
-<h2>Google Play Services</h2>
-<p>The app does not directly call Google Play Services. However, Google Play (the store itself) may collect information when you download and install the app — this is beyond the app's control and is governed by the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
-
-<h2>Changes to this policy</h2>
-<p>In the event of updates to this policy, the version and date below will be updated. Significant changes (e.g., if we ever started collecting any data) will be announced in the Google Play Store release notes and in the app itself.</p>
+<h2>Websites</h2>
+<p>This page and orderpilot.com.pl run on GitHub Pages servers, also when the calculator is embedded in another website. GitHub logs visitors’ IP addresses for security reasons. I have not added cookies or statistics tools to them myself. The numbers you type into the calculator stay in your browser.</p>
 
 <h2>Contact</h2>
-<p>Got a question? Found something concerning? Want to talk?</p>
-<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a></p>
-<p>I reply personally — I am a solo developer, not a large company. A reply may take a few days.</p>
+<p><strong>Email:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. I reply personally.</p>
 
 <hr>
 
-<h2>Legal section (GDPR)</h2>
+<h2>Legal part (GDPR)</h2>
 
 <h3>Data controller</h3>
-<p>Krzysztof Brzezinski, natural person (not a registered business), contact: <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+<p>Krzysztof Brzezinski, developer of the OrderPilot app, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
 
-<h3>Legal basis for processing</h3>
-<p>Because OrderPilot does not process any personal data beyond the user's device and does not transmit it to any third party, no legal basis for processing arises under Article 6 GDPR. All operations are performed locally, under the exclusive control of the user, who is also the sole recipient of the analysis results.</p>
+<h3>Why and on what basis</h3>
+<div class="scroll"><table>
+  <tr><th>Data</th><th>Why</th><th>On what basis</th></tr>
+  <tr><td>Your data from the screen</td><td>Working out the rate and suggesting limits on the phone. I do not receive this data.</td><td>Your consent from the “Allow offer reading” screen (Art. 6(1)(a) GDPR). You can withdraw it in the app’s settings. Withdrawal does not affect earlier reading.</td></tr>
+  <tr><td>Other people’s data on the screen, such as a customer’s address</td><td>Recognising the offer on the phone. I do not use it for anything else and do not receive it.</td><td>Legitimate interest: reading the offer that this data appears next to (Art. 6(1)(f) GDPR). It comes from the courier app or from another window on the screen. The app does not save it.</td></tr>
+  <tr><td>Counter results and the IP address when they are sent</td><td>Checking whether the app works and where it needs fixing</td><td>Your consent: you turn on “Help fix OrderPilot” (Art. 6(1)(a) GDPR). You withdraw it with the same switch. Withdrawal works for the future and does not affect what was sent before.</td></tr>
+  <tr><td>ML Kit technical data</td><td>Running, fixing and improving the library, detecting misuse</td><td>Your consent from the same screen (Art. 6(1)(a) GDPR). Withdrawing it stops reading and the library with it. It works for the future: the library may still send data it collected earlier.</td></tr>
+  <tr><td>Your email, message and attachments</td><td>Replying and fixing the error</td><td>Legitimate interest: handling your matter (Art. 6(1)(f) GDPR)</td></tr>
+  <tr><td>Reviews, statistics and crash reports from Google Play</td><td>Fixing errors and replying to reviews</td><td>Legitimate interest: improving the app (Art. 6(1)(f) GDPR)</td></tr>
+  <tr><td>IP address when you open this page and orderpilot.com.pl</td><td>Displaying and protecting the websites</td><td>Legitimate interest: websites that work and are secure (Art. 6(1)(f) GDPR)</td></tr>
+</table></div>
+<p>Providing data is voluntary. The app does not make decisions for you and does not build a profile of you.</p>
 
-<h3>Purposes of processing</h3>
-<p>Local real-time analysis of courier offers, to support the user in assessing the profitability (hourly rate calculation) of a delivery job. The app does not provide financial advice — the results are strictly computational and informational.</p>
+<h3>Who receives data</h3>
+<p>Google: ML Kit technical data, ratings and reviews. My mailbox runs on Gmail, so messages to me also pass through Google. GitHub: IP addresses of people who open the websites. Cloudflare: counter results, which it stores on my behalf, and the IP address of the connection. I do not sell data. The app has no ads.</p>
 
-<h3>Data categories</h3>
-<table>
-  <tr><th>Category</th><th>Description</th></tr>
-  <tr><td>Data visible to the app</td><td>Courier offer text (amount, distance, time, city) read from the screens of Uber / Wolt / Glovo / Bolt Food courier apps.</td></tr>
-  <tr><td>Data stored locally</td><td>User settings (thresholds, language, UI preferences), rotating diagnostic log buffer.</td></tr>
-  <tr><td>Data transmitted externally</td><td>None.</td></tr>
-</table>
-
-<h3>Data recipients</h3>
-<p>None. Data does not leave the user's device.</p>
-
-<h3>Retention period</h3>
+<h3>Data outside the European Economic Area</h3>
+<p>Data may go outside the EEA, for example to the USA. The companies state what they rely on:</p>
 <ul>
-  <li>Diagnostic logs: rotating buffer of ~200 lines — older entries are overwritten automatically.</li>
-  <li>User settings: until the app is uninstalled or manually cleared (Settings → Apps → OrderPilot → Storage → Clear data).</li>
+  <li><strong>Google:</strong> European Commission decisions, including the EU-US Data Privacy Framework, and standard contractual clauses where needed. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Google’s description</a>.</li>
+  <li><strong>GitHub:</strong> standard contractual clauses and the same framework. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub’s description</a>.</li>
+  <li><strong>Cloudflare:</strong> the same framework, and standard contractual clauses if it stops applying. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Data processing agreement</a>. The company is from the USA. The counter’s database is in the EU, but the packet and your IP address may reach one of its servers outside the EU on the way.</li>
 </ul>
 
-<h3>User rights (GDPR Articles 15–22)</h3>
-<p>Because we do not collect personal data in the GDPR sense, most Article 15–22 rights do not directly apply — there is no data we could share, rectify, or delete in our systems (we have no systems). If you nevertheless wish to exercise any of these rights, write to the above email — I will respond within 30 days.</p>
+<h3>How data is protected</h3>
+<p>Offers are processed on the phone and do not reach my server. The counter sends its results only over an encrypted connection (HTTPS). The app’s files are in its own folder. According to Google, ML Kit data is encrypted in transit.</p>
 
-<h3>Transfer of data outside the EEA</h3>
-<p>We do not transmit any data, including outside the European Economic Area.</p>
+<h3>How long</h3>
+<ul>
+  <li>Data on the phone: as in the table “What stays on your phone”.</li>
+  <li>Counter results on the server: 13 months, packet numbers a week or two, and up to 7 days longer in technical copies.</li>
+  <li>Connection data at Cloudflare: Cloudflare does not state a period in its privacy policy.</li>
+  <li>ML Kit technical data: Google does not state a period on the pages about this library.</li>
+  <li>Reviews, statistics and crash reports: I can see them for as long as Google shows them in Play Console.</li>
+  <li>IP addresses at GitHub: GitHub does not state a period.</li>
+  <li>Messages to me: until the matter is settled or until you ask me to delete them.</li>
+</ul>
+
+<h3>Your rights</h3>
+<p>You can ask for access to your data, for its correction, deletion, restriction or transfer. This covers data that I have and can link to you, such as messages and attachments. Write to the address above, and I will reply within a month at the latest. I cannot see the data on your phone or the technical data sent to Google, so I cannot look it up on my side. I also cannot tell which counter results came from your phone.</p>
+<p><strong>Right to object.</strong> Where the basis is legitimate interest, you can object at any time on grounds relating to your particular situation. A message to the same address is enough.</p>
+<p>You can also complain to the President of the Polish Personal Data Protection Office (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) or to the authority in the EU country where you live.</p>
 
 <h3>Children</h3>
-<p>The app is intended for professional couriers, in practice adults. We do not knowingly collect any data from persons under 16 years of age (or above — we do not collect anything from anyone).</p>
+<p>The app is for working couriers. I do not direct it at children.</p>
 
-<h3>Complaint to supervisory authority</h3>
-<p>If you believe your GDPR rights are being violated, you have the right to file a complaint with the President of the Personal Data Protection Office (UODO) in Poland: <a href="https://uodo.gov.pl" rel="noopener">https://uodo.gov.pl</a>. Residents of other EU countries may contact their local data protection authority.</p>
+<h3>Changes</h3>
+<p>When something changes, I will correct this text and its version and date at the bottom.</p>
+
+<h3 id="wersja-110">Still on version 1.1.0?</h3>
+<p>Update the app as soon as a newer version is in the store. Until then, keep in mind that version 1.1.0:</p>
+<ul>
+  <li>reads Uber and Wolt from screenshots, also when there is no offer, and does not paint over other apps in them,</li>
+  <li>keeps a log on the phone with amounts, minutes, kilometres and the names of apps visible on the screen,</li>
+  <li>also reacts to Uber Eats for people ordering food,</li>
+  <li>sends Google the same technical data, but does not say so on its consent screen,</li>
+  <li>has no button to withdraw consent. “Stop” ends reading, and uninstalling the app deletes its data.</li>
+</ul>
+<p>Version 2.0 asks for consent again and, when it starts, removes the old logs and crash files it can access.</p>
 
 <footer>
-  <p>Policy version: 1.0 · Last updated: 21 April 2026</p>
-  <p><a href="data-deletion.html">Data Deletion Request</a> · <a href="privacy-policy.html">Wersja polska</a></p>
+  <p>Policy version: 2.0 · Last updated: 29 December 2026 · Applies to app 2.0; the last section covers 1.1.0</p>
+  <p><a href="data-deletion.html#en">Data deletion</a> · <a href="privacy-policy.html">Wersja polska</a> · <a href="index.html">Documents</a></p>
 </footer>
 
 </body>

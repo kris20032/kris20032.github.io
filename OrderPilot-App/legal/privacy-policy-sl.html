@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pravilnik o zasebnosti - OrderPilot</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a5cff;
+    --border: #e5e5e5;
+    --code-bg: #f4f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --accent: #5a9dff;
+      --border: #2a2a2a;
+      --code-bg: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; }
+  nav.lang { font-size: 0.9em; color: var(--muted); margin-bottom: 0.5rem; }
+  nav.lang a { color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  nav.lang a:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95em; margin: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.75rem; }
+  .tldr {
+    background: var(--code-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .tldr strong { font-size: 1.05em; }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85em; text-align: center; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  h1, h2, h3, p, li, td, a { overflow-wrap: break-word; }
+  code { overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 480px) { th, td { padding: 0.45rem 0.5rem; } table { font-size: 0.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="lang">Jezik: <a href="privacy-policy.html">Polski</a> · <a href="privacy-policy-en.html">English</a> · <strong>Slovenščina</strong></nav>
+  <h1>Pravilnik o zasebnosti</h1>
+  <p class="subtitle">OrderPilot - neodvisno orodje za dostavljavce (Uber, Wolt, Glovo, Bolt Food)</p>
+</header>
+
+<div class="tldr">
+  <strong>Na kratko:</strong>
+  <ul>
+    <li><strong>Bere zaslon.</strong> Ko daš soglasje in tapneš »Zaženi«, OrderPilot išče ponudbe v aplikacijah za dostavo in izračuna postavko. To dela v telefonu. Po posodobitvi se lahko zažene takoj, ko znova daš soglasje.</li>
+    <li><strong>Ponudb ne shranjuje in ne pošilja.</strong> To velja za vsebino ponudb in sliko zaslona.</li>
+    <li><strong>Google dobi tehnične podatke.</strong> Knjižnica Google, ki prepozna besedilo, pošilja Googlu podatke o telefonu in svojem delovanju, tudi številko namestitve aplikacije.</li>
+    <li><strong>Vklopiš lahko »Pomagaj popravljati OrderPilot«.</strong> Aplikacija mi potem največ enkrat na dan pošlje podatek, ali deluje in ali bere ponudbe iz aplikacij Uber, Wolt, Glovo in Bolt Food, ter državo kartice SIM. Na začetku je to izklopljeno. <a href="#licznik">Kaj točno pošilja</a>.</li>
+    <li><strong>Ustaviš jo ti.</strong> »Ustavi« konča branje. V nastavitvah aplikacije lahko prekličeš soglasje za branje zaslona in izklopiš »Pomagaj popravljati OrderPilot«.</li>
+  </ul>
+</div>
+
+<h2>Kaj aplikacija bere z zaslona</h2>
+<p>OrderPilot išče znesek, čas in razdaljo v ponudbah iz aplikacij Uber Driver, Wolt, Glovo in Bolt Food. V aplikacijah Wolt, Glovo in Bolt Food preveri tudi, ali se naročilo plača z gotovino. Pogleda še, kje so gumbi, da jih vrstica ne prekrije. Iz zneska, časa in razdalje izračuna ocenjeno postavko in jo pokaže v vrstici. Zapomni si tudi valuto in barve zadnjih ponudb, da izbere meje in predlaga njihovo spremembo.</p>
+<p>Uporablja storitev za dostopnost v Androidu. Prvič začne šele, ko daš soglasje na zaslonu »Dovoli branje ponudb« in tapneš »Zaženi«. Če je bilo branje pred posodobitvijo vklopljeno, se lahko po novem soglasju nadaljuje samo.</p>
+<p>Kaj vidi:</p>
+<ul>
+  <li><strong>Okna aplikacij za dostavo:</strong> vse besedilo in opise elementov v oknu ter položaj gumbov. Podatke o ponudbi iz tega izbere v telefonu.</li>
+  <li><strong>Druge aplikacije:</strong> iz njihovih oken prebere samo ime aplikacije in mesto na zaslonu. To preveri približno vsaki 2 sekundi, da ve, ali je na vrhu ponudba.</li>
+  <li><strong>Android 11 in novejši:</strong> v vsaki od štirih aplikacij najprej prebere besedilo okna. Posnetek zaslona naredi, ko v besedilu manjka ponudba ali njen del.</li>
+  <li><strong>Android 8, 9 in 10:</strong> telefon te posebej vpraša za deljenje celotnega zaslona. Brez tega ali če se deljenje prekine, branje ne deluje v nobeni od štirih aplikacij. Glovo in Bolt Food bere samo iz besedila okna. Uber in Wolt prav tako najprej iz besedila, če v njem kaj manjka, pa iz slike. Dokler ne tapneš »Ustavi«, jemlje posamezne sličice. Videa ne snema.</li>
+</ul>
+<p>Kaj je dobro vedeti o posnetkih:</p>
+<ul>
+  <li>Aplikacija jih dela samo, ko je na zaslonu vidna aplikacija za dostavo. Lahko se pogosto ponavljajo, tudi ko ni ponudbe.</li>
+  <li>Posnetek zajame ves zaslon, zato je na njem lahko obvestilo ali del druge aplikacije. Preden aplikacija prepozna besedilo, izreže območje okna aplikacije za dostavo in prebarva zaznana okna, ki ga prekrivajo.</li>
+  <li>Prekrivni sloj čez ves ali skoraj ves zaslon, na primer svetlobni filter, ima aplikacija za prozoren in ga ne prebarva. To, kar je na njem vidno, lahko zato ostane na sliki. Drugi podatki lahko ostanejo tudi, če Android aplikaciji ne pokaže vseh oken ali se zaslon spremeni. Besedilo se prepozna v telefonu.</li>
+  <li>V oknu aplikacije za dostavo so lahko podatki drugih ljudi, na primer naslov stranke. Aplikacija jih za izračun ne potrebuje in jih ne shranjuje.</li>
+  <li>Po branju aplikacija posnetek odstrani iz pomnilnika. V datoteko ga ne shrani. Besedilo z zadnjih dveh slik pa zadrži v pomnilniku telefona, da istega ne prepoznava dvakrat in varčuje z baterijo. V njem je lahko naslov, viden na zaslonu. Besedilo izgine, ko aplikacije za dostavo ni več na zaslonu, ko zaslon ugasne ali ko ustaviš branje, običajno v približno 2 sekundah. V datoteko se ne zapiše in se ne pošilja. Da novo ponudbo loči od prejšnje, si aplikacija zapomni tudi zadnjo ponudbo iz vsake aplikacije za dostavo, med drugim znesek, čas, razdaljo in to, ali se plača z gotovino. Pri Glovu je to lahko tudi prvo besedilo pod zneskom, na primer ime lokala ali naslov. To zadrži samo v pomnilniku telefona, tudi ko te aplikacije ni več na zaslonu. Nadomesti ga naslednja ponudba, izgine pa najpozneje, ko prekličeš soglasje ali ko telefon aplikacijo povsem zapre. Tudi to se ne zapiše v datoteko in se ne pošilja.</li>
+</ul>
+<p>OrderPilot se ne prijavlja v tvoj dostavljavski račun. Namesto tebe ničesar ne tapne, naročil ne sprejema in ne zavrača.</p>
+
+<h2 id="licznik">Kaj pošilja »Pomagaj popravljati OrderPilot«</h2>
+<p>To je števec, ki mi pove, ali aplikacija deluje in kje ne prebere ponudb. Na začetku je izklopljen. Vklopiš ga ti, brez njega pa aplikacija deluje enako.</p>
+<p>Ko ga vklopiš, aplikacija največ enkrat na dan na moj strežnik pošlje:</p>
+<ul>
+  <li><strong>Tri korake, vsakega enkrat od vklopa:</strong> števec vklopljen, prva vrstica na zaslonu, vrstica na zaslonu vsaj en teden po tej prvi.</li>
+  <li><strong>Rezultate ločeno za Uber, Wolt, Glovo in Bolt Food:</strong> vrstica se je pokazala, aplikacija ni prebrala vsaj polovice zaznanih ponudb ali pa v približno 30 minutah aplikacije za dostavo na zaslonu ni zaznala nobene. V enem dnevu lahko nastane več kot en rezultat. To so okvirni podatki. Potrjenega rezultata aplikacija v istem tednu ne pošlje drugič.</li>
+  <li><strong>Državo kartice SIM</strong> pri vsakem takem rezultatu, na primer Poljska. Ne preverja, kje si. Državo zunaj seznama ali manjkajočo kartico pošlje kot »drugo«.</li>
+  <li><strong>Naključno številko paketa.</strong> Vsak nov paket ima drugo. Ko aplikacija isti paket pošlje znova, številka ostane enaka, da ga strežnik ne šteje dvakrat.</li>
+</ul>
+<p>Rezultat vsebuje ime aplikacije za dostavo, zato se iz njega vidi, da jo uporabljaš. Seznama drugih aplikacij OrderPilot ne pošilja.</p>
+<p>Ničesar drugega ne da v paket. V njem ni imena, naslova, zneskov, slike zaslona, stalne številke namestitve, modela telefona, različice Androida in jezika.</p>
+
+<h3>Kje je to in kako dolgo</h3>
+<ul>
+  <li><strong>V telefonu:</strong> aplikacija šteje ponudbe tekočega dne, neprebrane ponudbe in čas aplikacij za dostavo na zaslonu. Teh številk ne pošilja, pošlje samo rezultat. Vnos čaka na pošiljanje do 7 dni, pripravljen paket pa na potrditev še do 7. Potem jih aplikacija izbriše ob naslednjem preverjanju, zato lahko ostanejo dlje, če dolgo ne deluje.</li>
+  <li><strong>Na strežniku:</strong> vnosi se prištejejo k tedenskim vsotam, na primer »Poljska, Wolt, vrstica: 12«. Strežnik ne shrani, kateri vnosi so prišli skupaj. Vsote izbriše po 13 mesecih, številke paketov pa po enem ali dveh tednih. Tehnične kopije baze lahko ostanejo še 7 dni.</li>
+  <li><strong>Majhne skupine:</strong> po koncu tedna strežnik državo zamenja z »drugo«, če tam noben rezultat posamezne aplikacije nima treh prijav. Šteje prijave, ne telefonov: po izklopu in ponovnem vklopu števca lahko telefon isto prijavi drugič. Posamezna prijava lahko ostane pri državi, če ima drug rezultat te aplikacije tri. Ne vem, čigava je.</li>
+  <li><strong>Kdo to hrani:</strong> strežnik deluje pri podjetju Cloudflare, ki podatke hrani po mojem naročilu. Baza števca je v Evropski uniji. Paket najprej sprejme strežnik Cloudflare blizu tvojega telefona, ta pa je lahko zunaj Unije. Ob povezavi Cloudflare dobi tvoj naslov IP. Moj števec ga ne prebere in ga ne shrani v bazo.</li>
+</ul>
+
+<h3>Kako to izklopiš</h3>
+<p>Odpri nastavitve aplikacije in izklopi »Pomagaj popravljati OrderPilot«. Aplikacija ne začne novega pošiljanja, prekine tisto, ki poteka, in s telefona izbriše vse, kar je zbral števec. Rezultat, ki ga je strežnik že dobil, se lahko še šteje. Enako se zgodi po preklicu soglasja za branje zaslona.</p>
+<p>Rezultati, ki so že prišteti k vsotam, tam ostanejo do 13 mesecev. Pri njih nič ne kaže, s katerega telefona so prišli, zato jih ne morem najti in ne odšteti.</p>
+<p>Samo »Ustavi« ne izklopi števca in ne izbriše čakajočih rezultatov. Aplikacija jih lahko še pošlje. Stikalo tudi ne velja za podatke, ki jih pošilja spodaj opisana knjižnica Google.</p>
+
+<h2 id="google">Kaj gre h Googlu</h2>
+<p>Besedilo na posnetkih prepozna knjižnica Google ML Kit. To naredi v telefonu, slike in besedila ne pošilja. Zažene se šele po tvojem soglasju, pri prvem prebranem posnetku. Takrat Googlu pošlje tehnične podatke, med drugim:</p>
+<ul>
+  <li>proizvajalca in model telefona, različico Androida in podatek o čipih, ki pospešijo izračune,</li>
+  <li>ime in različico aplikacije OrderPilot,</li>
+  <li>številko te namestitve aplikacije (razlikuje namestitve; Google navaja, da ni namenjena ugotavljanju osebe ali telefona),</li>
+  <li>obliko in velikost slike, velikost rezultata, nastavitve in različico funkcije, čas delovanja, vrsto dogodka in kode napak.</li>
+</ul>
+<p>Google jih uporablja za preverjanje, popravljanje in izboljševanje knjižnice ter za odkrivanje zlorab. Knjižnica se lahko poveže z Googlom tudi zaradi popravkov in podatkov o združljivosti telefona. Google navaja, da te podatke pošilja šifrirano (HTTPS) in jih ne daje drugim podjetjem. K meni ne pridejo. Celoten opis v angleščini: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">seznam podatkov ML Kit</a>.</p>
+<p>Samo pošiljanja teh podatkov ni mogoče izklopiti. Soglasje zanje daš na zaslonu »Dovoli branje ponudb«. Če tega ne želiš, prekliči soglasje za branje zaslona: aplikacija ne bo več uporabljala te knjižnice, vrstica pa ne bo delovala. Podatke, zbrane pred preklicem, lahko knjižnica še pošlje. Aplikacija prekliče načrtovano pošiljanje, ob naslednjem zagonu pa izbriše, kar še čaka. Pošiljanja, ki že poteka, morda ne bo mogla ustaviti.</p>
+<p>Aplikacija ima dovoljenje za internet zaradi te knjižnice in zaradi števca. Branje ponudb in izračun postavk delujeta brez interneta.</p>
+
+<h2>Trgovina Google Play in ocene</h2>
+<p>Aplikacija lahko Google prosi, da pokaže okno za oceno. Ali se okno pojavi, odloča Google. Aplikacija ne izve, ali oddaš oceno.</p>
+<p>Če v trgovini Google Play napišeš mnenje, vidim njegovo vsebino, tvoje ime in osnovne podatke, na primer model telefona in različico aplikacije. Google mi pokaže tudi skupno statistiko, na primer koliko ljudi je namestilo aplikacijo in s katere povezave, ter poročila o zrušitvah od ljudi, ki so v Androidu vklopili pošiljanje diagnostičnih podatkov.</p>
+
+<h2>»Prijavi težavo«</h2>
+<p>Ta gumb odpre tvojo e-pošto s pripravljenim sporočilom: različica aplikacije in Androida, proizvajalec in model telefona, jezik, stanje aplikacije in to, katera dovoljenja ima. Lahko ga spremeniš ali izbrišeš. Dobim ga šele, ko ga pošlješ. Aplikacija ničesar ne priloži. Če posnetek zaslona dodaš ti, na njem zakrij podatke stranke.</p>
+
+<h2>Kaj ostane v telefonu</h2>
+<div class="scroll"><table>
+  <tr><th>Kaj</th><th>Kaj vsebuje in kako dolgo ostane</th></tr>
+  <tr><td>Nastavitve</td><td>Meje, filtri, jezik, videz in mesto vrstice. Poleg tega podatek, ali je aplikacija že prosila za oceno in ali je pokazala namig po prvem skritju vrstice, po posodobitvi z 1.1.0 pa tudi največ trije datumi, ko je bil v tisti različici tapnjen »Zaženi«, in zaznamek, da je njen pozdravni zaslon že za tabo. Ostanejo, dokler ne izbrišeš podatkov aplikacije ali je ne odstraniš.</td></tr>
+  <tr><td>Stanje aplikacije</td><td>Ali je branje vklopljeno, katere začetne korake imaš za sabo, ali je aplikacija svoj jezik že uskladila z nastavitvami telefona, ali je branje ali vrstica odpovedala in za katero aplikacijo se je meja po predlogu zvišala. Pri opozorilu »Ne deluje« si aplikacija zapomni tudi razlog, kdaj je opazila, da je opozorilo izginilo, kolikokrat je bil telefon do takrat zagnan in kdaj je bila aplikacija nazadnje posodobljena. To izbriše, ko težava mine ali ustaviš branje. Posebej se shrani tvoje soglasje za branje zaslona, dokler ga ne prekličeš. Po posodobitvi si lahko aplikacija zapomni tudi, kolikokrat te bo še opomnila na novo soglasje in kdaj je to preverjala. To izbriše, ko daš soglasje. Drugo ostane enako dolgo kot nastavitve.</td></tr>
+  <tr><td>Država in barve ponudb</td><td>Država, katere meje uporablja aplikacija (iz mobilnega omrežja, kartice SIM ali nastavitev telefona; aplikacija ne uporablja GPS-a, vendar lahko država omrežja pokaže, v kateri državi si), pri ponudbah v evrih tudi druga država, na katero lahko aplikacija preklopi, in pri koliko ponudbah jo je zaznala, valuta zadnje ponudbe in to, ali je bila vsaka od zadnjih 30 ponudb v dani aplikaciji in valuti zelena. Brez zneskov, datumov in naslovov. Posebej največ trije datumi: dnevi, ko se je nad ponudbo pokazala vrstica z rezultatom. Služijo samo temu, da aplikacija enkrat prosi za oceno. Vse se izbriše po preklicu soglasja.</td></tr>
+  <tr><td>Števec</td><td>Samo ko vklopiš »Pomagaj popravljati OrderPilot«: to, kar opisuje <a href="#licznik">del o števcu</a>, in časi, potrebni za pošiljanje. Izbriše se po izklopu števca ali preklicu soglasja.</td></tr>
+  <tr><td>Dnevnik Androida</td><td>Tehnični zapisi, na primer da se je vrstica pokazala ali da je v prebranem besedilu manjkal znesek. Brez zneskov, minut, kilometrov in naslovov. Običajne aplikacije ga ne morejo prebrati, nekatere sistemske pa lahko. Kdaj zapisi izginejo, odloča Android.</td></tr>
+</table></div>
+<p>Če uporabljaš varnostno kopiranje v Androidu, lahko nastavitve pridejo v tvoj račun Google ali v nov telefon. Drugo iz tabele ne gre v kopijo, zato te bo aplikacija v novem telefonu znova prosila za soglasje.</p>
+
+<h2>Kako branje ustaviš in podatke izbrišeš</h2>
+<ul>
+  <li><strong>Premor:</strong> tapni »Ustavi«. Če samo zapreš okno aplikacije, se branje ne izklopi. Če ga pustiš vklopljenega, bo aplikacija poskusila nadaljevati tudi po ponovnem zagonu telefona.</li>
+  <li><strong>Preklic soglasja:</strong> v nastavitvah aplikacije izberi »Prekliči soglasje za branje zaslona«. Branje se takoj konča, aplikacija pa izklopi svojo storitev za dostopnost, če je povezana. Če stikalo v Androidu ostane vklopljeno, ga izklopi ročno. Aplikacija izbriše tudi shranjeno državo, valuto in barve ponudb ter vse, kar je zbral števec. Meje in videz vrstice ostanejo.</li>
+  <li><strong>Samo števec:</strong> v nastavitvah aplikacije izklopi »Pomagaj popravljati OrderPilot«. Vrstica deluje naprej.</li>
+  <li><strong>Izbris podatkov:</strong> izbriši podatke aplikacije ali jo odstrani. Korak za korakom: <a href="data-deletion.html#en">izbris podatkov</a> (v angleščini).</li>
+</ul>
+<p>Brez dostopa do zaslona aplikacija ne more pokazati postavk.</p>
+
+<h2>Spletne strani</h2>
+<p>Ta stran in orderpilot.com.pl delujeta na strežnikih GitHub Pages, tudi kadar je kalkulator vstavljen na drugi strani. GitHub iz varnostnih razlogov beleži naslove IP obiskovalcev. Sam nisem dodal piškotkov ali orodij za statistiko. Številke, ki jih vpišeš v kalkulator, ostanejo v tvojem brskalniku.</p>
+
+<h2>Stik</h2>
+<p><strong>E-pošta:</strong> <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>. Odgovarjam osebno.</p>
+
+<hr>
+
+<h2>Pravni del (GDPR)</h2>
+
+<h3>Upravljavec podatkov</h3>
+<p>Krzysztof Brzezinski, avtor aplikacije OrderPilot, <a href="mailto:krzychu.brzezi@gmail.com">krzychu.brzezi@gmail.com</a>.</p>
+
+<h3>Zakaj in na kateri podlagi</h3>
+<div class="scroll"><table>
+  <tr><th>Podatki</th><th>Zakaj</th><th>Na kateri podlagi</th></tr>
+  <tr><td>Tvoji podatki z zaslona</td><td>Izračun postavke in predlaganje mej v telefonu. Teh podatkov ne dobim.</td><td>Tvoje soglasje z zaslona »Dovoli branje ponudb« (točka (a) člena 6(1) GDPR). Prekličeš ga v nastavitvah aplikacije. Preklic ne vpliva na prejšnje branje.</td></tr>
+  <tr><td>Podatki drugih ljudi na zaslonu, na primer naslov stranke</td><td>Prepoznavanje ponudbe v telefonu. Za nič drugega jih ne uporabljam in jih ne dobim.</td><td>Zakoniti interes: branje ponudbe, ob kateri so ti podatki (točka (f) člena 6(1) GDPR). Prihajajo iz aplikacije za dostavo ali iz drugega okna na zaslonu. Aplikacija jih ne shranjuje.</td></tr>
+  <tr><td>Rezultati števca in naslov IP ob pošiljanju</td><td>Preverjanje, ali aplikacija deluje in kje jo je treba popraviti</td><td>Tvoje soglasje: vklopiš »Pomagaj popravljati OrderPilot« (točka (a) člena 6(1) GDPR). Prekličeš ga z istim stikalom. Preklic velja za naprej in ne vpliva na prejšnje pošiljanje.</td></tr>
+  <tr><td>Tehnični podatki ML Kit</td><td>Delovanje, popravljanje in izboljševanje knjižnice, odkrivanje zlorab</td><td>Tvoje soglasje z istega zaslona (točka (a) člena 6(1) GDPR). Preklic soglasja ustavi branje in z njim knjižnico. Velja za naprej: prej zbrane podatke lahko knjižnica še pošlje.</td></tr>
+  <tr><td>Tvoja e-pošta, sporočilo in priloge</td><td>Odgovor in popravilo napake</td><td>Zakoniti interes: rešitev tvoje zadeve (točka (f) člena 6(1) GDPR)</td></tr>
+  <tr><td>Mnenja, statistika in poročila o zrušitvah iz trgovine Google Play</td><td>Popravljanje napak in odgovori na mnenja</td><td>Zakoniti interes: izboljševanje aplikacije (točka (f) člena 6(1) GDPR)</td></tr>
+  <tr><td>Naslov IP ob odprtju te strani in orderpilot.com.pl</td><td>Prikaz in zaščita strani</td><td>Zakoniti interes: delujoče in varne strani (točka (f) člena 6(1) GDPR)</td></tr>
+</table></div>
+<p>Podatke daš prostovoljno. Aplikacija ne odloča namesto tebe in ne ustvarja tvojega profila.</p>
+
+<h3>Kdo dobi podatke</h3>
+<p>Google: tehnične podatke ML Kit, ocene in mnenja. Moja pošta je v Gmailu, zato gredo tudi sporočila meni prek Googla. GitHub: naslove IP ljudi, ki odprejo strani. Cloudflare: rezultate števca, ki jih hrani po mojem naročilu, in naslov IP povezave. Podatkov ne prodajam. V aplikaciji ni oglasov.</p>
+
+<h3>Podatki zunaj Evropskega gospodarskega prostora</h3>
+<p>Podatki lahko pridejo zunaj EGP, na primer v ZDA. Podjetji navajata, na kaj se opirata:</p>
+<ul>
+  <li><strong>Google:</strong> sklepi Evropske komisije, tudi okvir za varstvo zasebnosti podatkov med EU in ZDA (Data Privacy Framework), kjer je treba, pa standardna pogodbena določila. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">Googlov opis</a>.</li>
+  <li><strong>GitHub:</strong> standardna pogodbena določila in isti okvir. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Opis GitHuba</a> (v angleščini).</li>
+  <li><strong>Cloudflare:</strong> isti okvir, če ta ne bi več veljal, pa standardna pogodbena določila. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Pogodba o obdelavi podatkov</a> (v angleščini). Podjetje je iz ZDA. Baza števca je v EU, vendar lahko paket in tvoj naslov IP na poti prideta na njegov strežnik zunaj EU.</li>
+</ul>
+
+<h3>Kako so podatki zaščiteni</h3>
+<p>Ponudbe se obdelajo v telefonu in ne pridejo na moj strežnik. Števec pošilja rezultate samo po šifrirani povezavi (HTTPS). Datoteke aplikacije so v njeni mapi. Podatki ML Kit so po navedbah Googla med prenosom šifrirani.</p>
+
+<h3>Kako dolgo</h3>
+<ul>
+  <li>Podatki v telefonu: kot v tabeli »Kaj ostane v telefonu«.</li>
+  <li>Rezultati števca na strežniku: 13 mesecev, številke paketov en teden ali dva, v tehničnih kopijah pa do 7 dni dlje.</li>
+  <li>Podatki o povezavah pri Cloudflare: Cloudflare v svojem pravilniku o zasebnosti ne navaja obdobja.</li>
+  <li>Tehnični podatki ML Kit: Google na straneh o tej knjižnici ne navaja obdobja.</li>
+  <li>Mnenja, statistika in poročila o zrušitvah: vidim jih tako dolgo, kot jih Google kaže v Konzoli Play.</li>
+  <li>Naslovi IP pri GitHubu: GitHub ne navaja obdobja.</li>
+  <li>Sporočila meni: do rešitve zadeve ali do tvoje prošnje za izbris.</li>
+</ul>
+
+<h3>Tvoje pravice</h3>
+<p>Zaprosiš lahko za dostop do svojih podatkov, njihov popravek, izbris, omejitev ali prenos. To velja za podatke, ki jih imam in jih lahko povežem s tabo, na primer sporočila in priloge. Piši na zgornji naslov, odgovorim najpozneje v enem mesecu. Nimam vpogleda v podatke v tvojem telefonu niti v tehnične podatke, poslane Googlu, zato jih pri sebi ne morem poiskati. Prav tako ne morem določiti, kateri rezultati števca so prišli s tvojega telefona.</p>
+<p><strong>Pravica do ugovora.</strong> Kadar je podlaga zakoniti interes, lahko kadar koli ugovarjaš iz razlogov, povezanih s tvojim posebnim položajem. Dovolj je sporočilo na isti naslov.</p>
+<p>Pritožbo lahko vložiš tudi pri predsedniku poljskega Urada za varstvo osebnih podatkov (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>) ali pri organu v državi EU, v kateri živiš.</p>
+
+<h3>Otroci</h3>
+<p>Aplikacija je za dostavljavce, ki delajo. Ni namenjena otrokom.</p>
+
+<h3>Spremembe</h3>
+<p>Ko se kaj spremeni, popravim to besedilo ter njegovo različico in datum na dnu.</p>
+
+<h3 id="wersja-110">Imaš še različico 1.1.0?</h3>
+<p>Posodobi aplikacijo, takoj ko bo v trgovini novejša različica. Do takrat upoštevaj, da različica 1.1.0:</p>
+<ul>
+  <li>bere Uber in Wolt s posnetkov zaslona, tudi ko ni ponudbe, in na njih ne prebarva drugih aplikacij,</li>
+  <li>v telefonu shranjuje dnevnik z zneski, minutami, kilometri in imeni aplikacij, vidnih na zaslonu,</li>
+  <li>se odzove tudi na Uber Eats za ljudi, ki naročajo hrano,</li>
+  <li>Googlu pošilja iste tehnične podatke, vendar tega na zaslonu za soglasje ne pove,</li>
+  <li>nima gumba za preklic soglasja. Branje konča »Stop«, podatke pa izbriše odstranitev aplikacije.</li>
+</ul>
+<p>Različica 2.0 znova prosi za soglasje in ob zagonu odstrani dostopne stare dnevnike in datoteke po zrušitvah.</p>
+
+<footer>
+  <p>Različica pravilnika: 2.0 · Zadnja posodobitev: 2026-12-29 · Velja za aplikacijo 2.0, o 1.1.0 govori zadnji del</p>
+  <p><a href="data-deletion.html#en">Izbris podatkov</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenti</a></p>
+</footer>
+
+</body>
+</html>
