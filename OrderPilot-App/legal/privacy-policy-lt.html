@@ -85,14 +85,14 @@
     <li><strong>Skaito ekraną.</strong> Kai duodate sutikimą ir paspaudžiate „Pradėti“, OrderPilot ieško pasiūlymų kurjerių programėlėse ir skaičiuoja įkainį. Tai daro telefone. Po atnaujinimo gali pradėti iškart, kai vėl duosite sutikimą.</li>
     <li><strong>Neįrašo pasiūlymų į failą ir jų nesiunčia.</strong> Tai galioja pasiūlymų turiniui ir ekrano vaizdui.</li>
     <li><strong>Google gauna techninius duomenis.</strong> Google biblioteka, kuri atpažįsta tekstą, siunčia Google duomenis apie telefoną ir savo veikimą, taip pat programėlės diegimo numerį.</li>
-    <li><strong>Galite įjungti „Padėti taisyti OrderPilot“.</strong> Tada programėlė ne dažniau kaip kartą per dieną siunčia man informaciją, ar ji veikia ir ar skaito Uber, Wolt, Glovo ir Bolt Food pasiūlymus, ir SIM kortelės šalį. Iš pradžių tai išjungta. <a href="#licznik">Ką tiksliai siunčia</a>.</li>
+    <li><strong>Galite įjungti „Padėti taisyti OrderPilot“.</strong> Tada programėlė ne dažniau kaip kartą per dieną siunčia man informaciją, ar ji veikia ir ar skaito Uber, Wolt, Glovo ir Bolt Food pasiūlymus, ir SIM kortelės šalį. Iš šių rezultatų taip pat matyti, kurias iš šių programėlių naudojate. Iš pradžių tai išjungta. <a href="#licznik">Ką tiksliai siunčia</a>.</li>
     <li><strong>Jūs tai sustabdote.</strong> „Sustabdyti“ užbaigia skaitymą. Programėlės nustatymuose galite atšaukti sutikimą skaityti ekraną ir išjungti „Padėti taisyti OrderPilot“.</li>
   </ul>
 </div>
 
 <h2>Ką programėlė skaito ekrane</h2>
 <p>OrderPilot ieško sumos, laiko ir atstumo Uber Driver, Wolt, Glovo ir Bolt Food pasiūlymuose. Programėlėse Wolt, Glovo ir Bolt Food taip pat tikrina, ar už užsakymą mokama grynaisiais. Dar žiūri, kur yra mygtukai, kad juosta jų neuždengtų. Iš sumos, laiko ir atstumo skaičiuoja apytikslį įkainį ir rodo jį juostoje. Taip pat įsimena paskutinių pasiūlymų valiutą ir spalvas, kad parinktų ribas ir pasiūlytų jas pakeisti.</p>
-<p>Naudoja Android pritaikymo neįgaliesiems paslaugą. Pirmą kartą pradeda tik tada, kai duodate sutikimą ekrane „Leiskite skaityti pasiūlymus“ ir paspaudžiate „Pradėti“. Jei skaitymas buvo įjungtas prieš atnaujinimą, po naujo sutikimo jis gali tęstis pats.</p>
+<p>Naudoja Android pritaikymo neįgaliesiems paslaugą (AccessibilityService API). Pirmą kartą pradeda tik tada, kai duodate sutikimą ekrane „Leiskite skaityti pasiūlymus“ ir paspaudžiate „Pradėti“. Jei skaitymas buvo įjungtas prieš atnaujinimą, po naujo sutikimo jis gali tęstis pats.</p>
 <p>Ką mato:</p>
 <ul>
   <li><strong>Kurjerių programėlių langus:</strong> visą tekstą ir elementų aprašus lange bei mygtukų vietą. Pasiūlymo duomenis iš jų atrenka telefone.</li>
@@ -119,6 +119,12 @@
   <li><strong>SIM kortelės šalį</strong> su kiekvienu tokiu rezultatu, pavyzdžiui, Lenkija. Ji netikrina, kur esate. Šalį, kurios nėra sąraše, arba trūkstamą kortelę siunčia kaip „kita“.</li>
   <li><strong>Atsitiktinį paketo numerį.</strong> Kiekvienas naujas paketas turi kitą. Kai programėlė tą patį paketą siunčia dar kartą, numeris lieka tas pats, kad serveris jo nesuskaičiuotų du kartus.</li>
 </ul>
+<p>Sutikimo ekrane ir Google formose šie duomenys vadinami taip:</p>
+<ul>
+  <li><strong>Puslapių peržiūros ir palietimai programoje (sąveikos su programa):</strong> kad ši parinktis įjungta, kad pasirodė pirmoji juosta ir kad juosta po savaitės vis dar veikia.</li>
+  <li><strong>Įdiegtos programos:</strong> kurias iš šių kurjerio programėlių naudojate.</li>
+  <li><strong>Diagnostika:</strong> ar pritaikymo neįgaliesiems paslauga gali jose nuskaityti pasiūlymus.</li>
+</ul>
 <p>Rezultate yra kurjerių programėlės pavadinimas, todėl iš jo matyti, kad ja naudojatės. Kitų programėlių sąrašo OrderPilot nesiunčia.</p>
 <p>Daugiau nieko į paketą nededa. Jame nėra vardo, adreso, sumų, ekrano vaizdo, nuolatinio diegimo numerio, telefono modelio, Android versijos ir kalbos.</p>
 
@@ -142,6 +148,11 @@
   <li>OrderPilot pavadinimą ir versiją,</li>
   <li>šio programėlės diegimo numerį (juo atskiriami diegimai; Google nurodo, kad jis neskirtas žmogui ar telefonui nustatyti),</li>
   <li>vaizdo formatą ir dydį, rezultato dydį, funkcijos nustatymus ir versiją, veikimo laiką, įvykio rūšį ir klaidų kodus.</li>
+</ul>
+<p>Sutikimo ekrane ir Google formose šie duomenys vadinami taip:</p>
+<ul>
+  <li><strong>Diagnostika:</strong> techniniai telefono duomenys ir duomenys apie bibliotekos veikimą.</li>
+  <li><strong>Įrenginio arba kiti ID:</strong> šios programėlės diegimo numeris.</li>
 </ul>
 <p>Google juos naudoja bibliotekai tikrinti, taisyti ir tobulinti bei piktnaudžiavimui aptikti. Biblioteka gali jungtis prie Google ir dėl pataisymų bei informacijos apie telefono suderinamumą. Google nurodo, kad šiuos duomenis siunčia užšifruotus (HTTPS) ir neperduoda kitoms įmonėms. Manęs jie nepasiekia. Išsamus aprašas anglų kalba: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kit duomenų sąrašas</a>.</p>
 <p>Paties šių duomenų siuntimo išjungti negalima. Sutikimą dėl jo duodate ekrane „Leiskite skaityti pasiūlymus“. Jei to nenorite, atšaukite sutikimą skaityti ekraną: programėlė nustos naudoti šią biblioteką, bet juosta neveiks. Duomenis, surinktus prieš atšaukimą, biblioteka dar gali išsiųsti. Programėlė atšaukia suplanuotą siuntimą, o kitą kartą paleista ištrina tai, kas dar laukia. Jau vykstančio siuntimo ji gali nesustabdyti.</p>
@@ -242,13 +253,14 @@
   <li>skaito Uber ir Wolt iš ekrano kopijų, net kai pasiūlymo nėra, ir jose neuždažo kitų programėlių,</li>
   <li>telefone saugo žurnalą su sumomis, minutėmis, kilometrais ir ekrane matomų programėlių pavadinimais,</li>
   <li>reaguoja ir į Uber Eats, skirtą maistą užsisakantiems žmonėms,</li>
-  <li>siunčia Google tuos pačius techninius duomenis, bet sutikimo ekrane to nepasako,</li>
+  <li>siunčia Google tuos pačius techninius duomenis (Diagnostika; Įrenginio arba kiti ID), bet sutikimo ekrane to nepasako,</li>
+  <li>neturi parinkties „Padėti taisyti OrderPilot“, todėl nesiunčia rezultatų į mano serverį,</li>
   <li>neturi mygtuko sutikimui atšaukti. Skaitymą užbaigia „Stop“, o duomenys ištrinami pašalinus programėlę.</li>
 </ul>
 <p>2.0 versija vėl paprašo sutikimo ir paleidžiama ištrina pasiekiamus senus žurnalus ir strigčių failus.</p>
 
 <footer>
-  <p>Politikos versija: 2.0 · Paskutinis atnaujinimas: 2026-12-29 · Taikoma programėlei 2.0, apie 1.1.0 yra paskutinė dalis</p>
+  <p>Politikos versija: 2.1 · Paskutinis atnaujinimas: 2027-01-01 · Taikoma programėlei 2.0, apie 1.1.0 yra paskutinė dalis</p>
   <p><a href="data-deletion.html#en">Duomenų ištrynimas</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumentai</a></p>
 </footer>
 

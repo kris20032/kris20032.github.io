@@ -85,14 +85,14 @@
     <li><strong>Číta obrazovku.</strong> Keď dáš súhlas a klepneš na „Spustiť“, OrderPilot hľadá ponuky v kuriérskych aplikáciách a počíta sadzbu. Robí to v telefóne. Po aktualizácii sa môže spustiť hneď, ako znova dáš súhlas.</li>
     <li><strong>Neukladá a neodosiela ponuky.</strong> Platí to pre obsah ponúk aj pre snímky obrazovky.</li>
     <li><strong>Google dostáva technické údaje.</strong> Knižnica Google, ktorá rozpoznáva text, posiela Googlu údaje o telefóne a o svojom fungovaní vrátane čísla inštalácie aplikácie.</li>
-    <li><strong>Môžeš zapnúť „Pomôž nám opravovať OrderPilot“.</strong> Aplikácia mi potom najviac raz denne pošle informáciu, či funguje a či číta ponuky z aplikácií Uber, Wolt, Glovo a Bolt Food, a krajinu SIM karty. Na začiatku je to vypnuté. <a href="#licznik">Čo presne posiela</a>.</li>
+    <li><strong>Môžeš zapnúť „Pomôž nám opravovať OrderPilot“.</strong> Aplikácia mi potom najviac raz denne pošle informáciu, či funguje a či číta ponuky z aplikácií Uber, Wolt, Glovo a Bolt Food, a krajinu SIM karty. Z týchto výsledkov vidno aj to, ktoré z týchto aplikácií používaš. Na začiatku je to vypnuté. <a href="#licznik">Čo presne posiela</a>.</li>
     <li><strong>Zastavíš to ty.</strong> „Zastaviť“ ukončí čítanie. V nastaveniach aplikácie môžeš odvolať súhlas s čítaním obrazovky a vypnúť „Pomôž nám opravovať OrderPilot“.</li>
   </ul>
 </div>
 
 <h2>Čo aplikácia číta z obrazovky</h2>
 <p>OrderPilot hľadá sumu, čas a vzdialenosť v ponukách z aplikácií Uber Driver, Wolt, Glovo a Bolt Food. Vo Wolte, Glove a Bolt Food kontroluje aj to, či sa objednávka platí v hotovosti. Pozerá sa aj, kde sú tlačidlá, aby ich lišta nezakryla. Zo sumy, času a vzdialenosti počíta odhadovanú sadzbu a ukazuje ju na lište. Pamätá si aj menu a farby posledných ponúk, aby zvolil hranice a navrhol ich zmenu.</p>
-<p>Používa službu dostupnosti Androidu. Prvýkrát začne až po tom, čo dáš súhlas na obrazovke „Povoľ čítanie ponúk“ a klepneš na „Spustiť“. Ak bolo čítanie zapnuté pred aktualizáciou, po novom súhlase sa môže obnoviť samo.</p>
+<p>Používa službu dostupnosti Androidu (AccessibilityService API). Prvýkrát začne až po tom, čo dáš súhlas na obrazovke „Povoľ čítanie ponúk“ a klepneš na „Spustiť“. Ak bolo čítanie zapnuté pred aktualizáciou, po novom súhlase sa môže obnoviť samo.</p>
 <p>Čo vidí:</p>
 <ul>
   <li><strong>Okná kuriérskych aplikácií:</strong> celý text a popisy prvkov v okne a umiestnenie tlačidiel. Údaje o ponuke z toho vyberá v telefóne.</li>
@@ -119,6 +119,12 @@
   <li><strong>Krajina SIM karty</strong> pri každom takom výsledku, napríklad Poľsko. Nezisťuje, kde si. Krajinu mimo zoznamu alebo chýbajúcu kartu posiela ako „iné“.</li>
   <li><strong>Náhodné číslo balíka.</strong> Každý nový balík má iné. Keď aplikácia posiela ten istý balík znova, číslo zostáva rovnaké, aby ho server nezapočítal dvakrát.</li>
 </ul>
+<p>Na obrazovke súhlasu a vo formulároch Googlu sa tieto údaje volajú:</p>
+<ul>
+  <li><strong>Zobrazenia stránky a klepnutia v aplikácii (interakcie s aplikáciou):</strong> že je táto voľba zapnutá, že sa ukázala prvá lišta a že lišta po týždni stále funguje.</li>
+  <li><strong>Nainštalované aplikácie:</strong> ktoré z týchto kuriérskych aplikácií používaš.</li>
+  <li><strong>Diagnostika:</strong> či v nich služba dostupnosti dokáže čítať ponuky.</li>
+</ul>
 <p>Výsledok obsahuje názov kuriérskej aplikácie, takže z neho vidno, že ju používaš. Zoznam iných aplikácií OrderPilot neposiela.</p>
 <p>Nič ďalšie do balíka nedáva. Nie je v ňom meno, adresa, sumy, snímka obrazovky, stále číslo inštalácie, model telefónu, verzia Androidu ani jazyk.</p>
 
@@ -142,6 +148,11 @@
   <li>názov a verziu OrderPilotu,</li>
   <li>číslo tejto inštalácie aplikácie (rozlišuje inštalácie; Google uvádza, že neslúži na určenie osoby ani telefónu),</li>
   <li>formát a veľkosť obrazu, veľkosť výsledku, nastavenia a verziu funkcie, čas behu, typ udalosti a kódy chýb.</li>
+</ul>
+<p>Na obrazovke súhlasu a vo formulároch Googlu sa tieto údaje volajú:</p>
+<ul>
+  <li><strong>Diagnostika:</strong> technické údaje o telefóne a o tom, ako knižnica funguje.</li>
+  <li><strong>Identifikátory zariadenia alebo iné:</strong> číslo inštalácie tejto aplikácie.</li>
 </ul>
 <p>Google ich používa na kontrolu, opravy a vylepšovanie knižnice a na odhaľovanie zneužitia. Knižnica sa môže spojiť s Googlom aj kvôli opravám a informáciám o kompatibilite telefónu. Google uvádza, že tieto údaje posiela šifrovane (HTTPS) a neodovzdáva ich iným firmám. Ku mne sa nedostanú. Úplný opis v angličtine: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">zoznam údajov ML Kit</a>.</p>
 <p>Samotné posielanie týchto údajov sa nedá vypnúť. Súhlasíš s ním na obrazovke „Povoľ čítanie ponúk“. Ak ho nechceš, odvolaj súhlas s čítaním obrazovky: aplikácia prestane túto knižnicu používať, ale lišta nebude fungovať. Údaje nazbierané pred odvolaním môže knižnica ešte poslať. Aplikácia naplánované posielanie zruší a pri najbližšom spustení vymaže to, čo ešte čaká. Posielanie, ktoré už prebieha, sa jej nemusí podariť zastaviť.</p>
@@ -242,13 +253,14 @@
   <li>číta Uber a Wolt zo snímok obrazovky, aj keď žiadna ponuka nie je, a nezamaľúva na nich iné aplikácie,</li>
   <li>ukladá v telefóne denník so sumami, minútami, kilometrami a názvami aplikácií viditeľných na obrazovke,</li>
   <li>reaguje aj na Uber Eats pre ľudí, ktorí si objednávajú jedlo,</li>
-  <li>posiela Googlu tie isté technické údaje, ale na obrazovke so súhlasom o tom nehovorí,</li>
+  <li>posiela Googlu tie isté technické údaje (Diagnostika; Identifikátory zariadenia alebo iné), ale na obrazovke so súhlasom o tom nehovorí,</li>
+  <li>nemá voľbu „Pomôž nám opravovať OrderPilot“, takže na môj server žiadne výsledky neposiela,</li>
   <li>nemá tlačidlo na odvolanie súhlasu. Čítanie ukončí „Stop“ a údaje vymaže odinštalovanie aplikácie.</li>
 </ul>
 <p>Verzia 2.0 sa na súhlas opýta znova a pri spustení vymaže dostupné staré denníky a súbory po pádoch.</p>
 
 <footer>
-  <p>Verzia zásad: 2.0 · Posledná aktualizácia: 2026-12-29 · Platí pre aplikáciu 2.0, o verzii 1.1.0 je posledná časť</p>
+  <p>Verzia zásad: 2.1 · Posledná aktualizácia: 2027-01-01 · Platí pre aplikáciu 2.0, o verzii 1.1.0 je posledná časť</p>
   <p><a href="data-deletion.html#en">Vymazanie údajov</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenty</a></p>
 </footer>
 

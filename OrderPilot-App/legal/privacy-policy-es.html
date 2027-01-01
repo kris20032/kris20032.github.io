@@ -85,14 +85,14 @@
     <li><strong>Lee la pantalla.</strong> Cuando das tu consentimiento y tocas «Iniciar», OrderPilot busca ofertas en las apps de reparto y calcula la tarifa. Lo hace en el móvil. Después de una actualización puede empezar en cuanto vuelvas a dar tu consentimiento.</li>
     <li><strong>No guarda ofertas en archivos ni las envía.</strong> Esto vale para el contenido de las ofertas y para la imagen de la pantalla.</li>
     <li><strong>Google recibe datos técnicos.</strong> La biblioteca de Google que reconoce el texto envía a Google datos sobre el móvil y sobre su propio funcionamiento, incluido el número de instalación de la app.</li>
-    <li><strong>Puedes activar «Ayuda a arreglar OrderPilot».</strong> Entonces la app me envía como máximo una vez al día si funciona y si lee las ofertas de Uber, Wolt, Glovo y Bolt Food, y el país de la tarjeta SIM. Al principio está desactivado. <a href="#licznik">Qué envía exactamente</a>.</li>
+    <li><strong>Puedes activar «Ayuda a arreglar OrderPilot».</strong> Entonces la app me envía como máximo una vez al día si funciona y si lee las ofertas de Uber, Wolt, Glovo y Bolt Food, y el país de la tarjeta SIM. Estos resultados también muestran cuáles de estas apps usas. Al principio está desactivado. <a href="#licznik">Qué envía exactamente</a>.</li>
     <li><strong>Tú la paras.</strong> «Detener» termina la lectura. En los ajustes de la app puedes retirar el consentimiento para leer la pantalla y desactivar «Ayuda a arreglar OrderPilot».</li>
   </ul>
 </div>
 
 <h2>Qué lee la app de la pantalla</h2>
 <p>OrderPilot busca el importe, el tiempo y la distancia en las ofertas de Uber Driver, Wolt, Glovo y Bolt Food. En Wolt, Glovo y Bolt Food comprueba también si el pedido se paga en efectivo. Mira además dónde están los botones, para que la barra no los tape. Con el importe, el tiempo y la distancia calcula la tarifa estimada y la muestra en la barra. También recuerda la moneda y los colores de las últimas ofertas, para elegir los límites y proponer cambios.</p>
-<p>Usa el servicio de accesibilidad de Android. La primera vez solo empieza después de que des tu consentimiento en la pantalla «Permite leer las ofertas» y toques «Iniciar». Si la lectura estaba activada antes de la actualización, tras el nuevo consentimiento puede reanudarse sola.</p>
+<p>Usa el servicio de accesibilidad de Android (AccessibilityService API). La primera vez solo empieza después de que des tu consentimiento en la pantalla «Permite leer las ofertas» y toques «Iniciar». Si la lectura estaba activada antes de la actualización, tras el nuevo consentimiento puede reanudarse sola.</p>
 <p>Qué ve:</p>
 <ul>
   <li><strong>Ventanas de las apps de reparto:</strong> todo el texto y las descripciones de los elementos de la ventana, y la posición de los botones. De ahí saca los datos de la oferta en el móvil.</li>
@@ -119,6 +119,12 @@
   <li><strong>El país de la tarjeta SIM</strong> con cada uno de esos resultados, por ejemplo Polonia. No comprueba dónde estás. Un país que no está en la lista o la falta de tarjeta se envía como «otro».</li>
   <li><strong>Un número aleatorio del paquete.</strong> Cada paquete nuevo tiene uno distinto. Cuando la app vuelve a enviar el mismo paquete, el número no cambia, para que el servidor no lo cuente dos veces.</li>
 </ul>
+<p>En la pantalla del consentimiento y en los formularios de Google, estos datos se llaman:</p>
+<ul>
+  <li><strong>Visitas a páginas y toques en aplicaciones (interacciones con la aplicación):</strong> que esta opción está activada, que apareció la primera barra y que la barra sigue funcionando después de una semana.</li>
+  <li><strong>Aplicaciones instaladas:</strong> cuáles de estas apps de reparto usas.</li>
+  <li><strong>Diagnósticos:</strong> si el servicio de accesibilidad puede leer las ofertas en cada una de ellas.</li>
+</ul>
 <p>El resultado contiene el nombre de la app de reparto, así que muestra que la usas. OrderPilot no envía la lista de tus otras apps.</p>
 <p>No pone nada más en el paquete. No hay nombre, dirección, importes, imagen de la pantalla, número de instalación permanente, modelo del móvil, versión de Android ni idioma.</p>
 
@@ -142,6 +148,11 @@
   <li>nombre y versión de OrderPilot,</li>
   <li>el número de esta instalación de la app (distingue las instalaciones; Google indica que no sirve para identificar a la persona ni al móvil),</li>
   <li>formato y tamaño de la imagen, tamaño del resultado, ajustes y versión de la función, tiempo de ejecución, tipo de evento y códigos de error.</li>
+</ul>
+<p>En la pantalla del consentimiento y en los formularios de Google, estos datos se llaman:</p>
+<ul>
+  <li><strong>Diagnósticos:</strong> datos técnicos del móvil y de cómo funciona la biblioteca.</li>
+  <li><strong>IDs de dispositivo o de otro tipo:</strong> el número de instalación de esta app.</li>
 </ul>
 <p>Google los usa para comprobar, corregir y mejorar la biblioteca y para detectar abusos. La biblioteca también puede conectarse con Google por correcciones y por información sobre la compatibilidad del móvil. Google indica que envía estos datos cifrados (HTTPS) y que no los pasa a otras empresas. A mí no me llegan. Descripción completa en inglés: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">lista de datos de ML Kit</a>.</p>
 <p>El envío de estos datos en sí no se puede desactivar. Das tu consentimiento para ello en la pantalla «Permite leer las ofertas». Si no lo quieres, retira el consentimiento para leer la pantalla: la app dejará de usar esta biblioteca, pero la barra no funcionará. La biblioteca todavía puede enviar los datos recogidos antes de la retirada. La app cancela el envío programado y, la próxima vez que se inicie, borra lo que todavía espera. Es posible que no pueda detener un envío ya en curso.</p>
@@ -242,13 +253,14 @@
   <li>lee Uber y Wolt a partir de capturas de pantalla, aunque no haya oferta, y no tapa en ellas las demás apps,</li>
   <li>guarda en el móvil un registro con importes, minutos, kilómetros y nombres de las apps visibles en la pantalla,</li>
   <li>reacciona también a Uber Eats para quienes piden comida,</li>
-  <li>envía a Google los mismos datos técnicos, pero no lo dice en la pantalla del consentimiento,</li>
+  <li>envía a Google los mismos datos técnicos (Diagnósticos; IDs de dispositivo o de otro tipo), pero no lo dice en la pantalla del consentimiento,</li>
+  <li>no tiene la opción «Ayuda a arreglar OrderPilot», así que no envía resultados a mi servidor,</li>
   <li>no tiene un botón para retirar el consentimiento. «Stop» termina la lectura y los datos se borran al desinstalar la app.</li>
 </ul>
 <p>La versión 2.0 vuelve a pedir el consentimiento y, al iniciarse, borra los registros antiguos y los archivos de fallos a los que tiene acceso.</p>
 
 <footer>
-  <p>Versión de la política: 2.0 · Última actualización: 2026-12-29 · Se aplica a la app 2.0, la última parte trata de la 1.1.0</p>
+  <p>Versión de la política: 2.1 · Última actualización: 2027-01-01 · Se aplica a la app 2.0, la última parte trata de la 1.1.0</p>
   <p><a href="data-deletion.html#en">Borrar los datos</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Documentos</a></p>
 </footer>
 

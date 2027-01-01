@@ -85,14 +85,14 @@
     <li><strong>Lukee näyttöä.</strong> Kun annat suostumuksen ja napautat ”Käynnistä”, OrderPilot etsii tarjouksia lähettisovelluksista ja laskee ansion. Se tekee sen puhelimessa. Päivityksen jälkeen se voi käynnistyä heti, kun annat suostumuksen uudelleen.</li>
     <li><strong>Ei tallenna eikä lähetä tarjouksia.</strong> Tämä koskee tarjousten sisältöä ja näytön kuvaa.</li>
     <li><strong>Google saa teknisiä tietoja.</strong> Googlen kirjasto, joka tunnistaa tekstin, lähettää Googlelle tietoja puhelimesta ja omasta toiminnastaan, myös sovelluksen asennuksen numeron.</li>
-    <li><strong>Voit laittaa päälle asetuksen ”Auta korjaamaan OrderPilotia”.</strong> Silloin sovellus lähettää minulle enintään kerran päivässä tiedon siitä, toimiiko se ja lukeeko se Uberin, Woltin, Glovon ja Bolt Foodin tarjouksia, sekä SIM-kortin maan. Alussa tämä on pois päältä. <a href="#licznik">Mitä se tarkalleen lähettää</a>.</li>
+    <li><strong>Voit laittaa päälle asetuksen ”Auta korjaamaan OrderPilotia”.</strong> Silloin sovellus lähettää minulle enintään kerran päivässä tiedon siitä, toimiiko se ja lukeeko se Uberin, Woltin, Glovon ja Bolt Foodin tarjouksia, sekä SIM-kortin maan. Näistä tuloksista näkee myös, mitä näistä sovelluksista käytät. Alussa tämä on pois päältä. <a href="#licznik">Mitä se tarkalleen lähettää</a>.</li>
     <li><strong>Sinä pysäytät sen.</strong> ”Pysäytä” lopettaa lukemisen. Sovelluksen asetuksissa voit perua suostumuksen näytön lukemiseen ja laittaa pois päältä asetuksen ”Auta korjaamaan OrderPilotia”.</li>
   </ul>
 </div>
 
 <h2>Mitä sovellus lukee näytöltä</h2>
 <p>OrderPilot etsii summan, ajan ja matkan Uber Driverin, Woltin, Glovon ja Bolt Foodin tarjouksista. Woltissa, Glovossa ja Bolt Foodissa se tarkistaa myös, maksetaanko tilaus käteisellä. Se katsoo myös, missä painikkeet ovat, jotta palkki ei peitä niitä. Summasta, ajasta ja matkasta se laskee arvioidun ansion ja näyttää sen palkissa. Se muistaa myös viimeisten tarjousten valuutan ja värit, jotta se voi valita rajat ja ehdottaa niiden muuttamista.</p>
-<p>Se käyttää Androidin saavutettavuuspalvelua. Ensimmäisen kerran se aloittaa vasta, kun annat suostumuksen näytössä ”Salli tarjousten lukeminen” ja napautat ”Käynnistä”. Jos lukeminen oli päällä ennen päivitystä, se voi jatkua itsestään uuden suostumuksen jälkeen.</p>
+<p>Se käyttää Androidin saavutettavuuspalvelua (AccessibilityService API). Ensimmäisen kerran se aloittaa vasta, kun annat suostumuksen näytössä ”Salli tarjousten lukeminen” ja napautat ”Käynnistä”. Jos lukeminen oli päällä ennen päivitystä, se voi jatkua itsestään uuden suostumuksen jälkeen.</p>
 <p>Mitä se näkee:</p>
 <ul>
   <li><strong>Lähettisovellusten ikkunat:</strong> kaiken tekstin ja elementtien kuvaukset ikkunassa sekä painikkeiden paikat. Se poimii niistä tarjouksen tiedot puhelimessa.</li>
@@ -119,6 +119,12 @@
   <li><strong>SIM-kortin maa</strong> jokaisen tällaisen tuloksen mukana, esimerkiksi Puola. Se ei tarkista, missä olet. Listan ulkopuolisen maan tai puuttuvan kortin se lähettää muodossa ”muu”.</li>
   <li><strong>Paketin satunnainen numero.</strong> Jokaisella uudella paketilla on eri numero. Kun sovellus lähettää saman paketin uudelleen, numero pysyy samana, jotta palvelin ei laske sitä kahdesti.</li>
 </ul>
+<p>Suostumusnäytössä ja Googlen lomakkeissa näiden tietojen nimet ovat:</p>
+<ul>
+  <li><strong>Katselukerrat ja napautukset sovelluksessa (sovellustapahtumat):</strong> että tämä on päällä, että ensimmäinen palkki näkyi ja että palkki toimii yhä viikon jälkeen.</li>
+  <li><strong>Asennetut sovellukset:</strong> mitä näistä lähettisovelluksista käytät.</li>
+  <li><strong>Diagnostiikka:</strong> pystyykö saavutettavuuspalvelu lukemaan niissä tarjoukset.</li>
+</ul>
 <p>Tuloksessa on lähettisovelluksen nimi, joten siitä näkee, että käytät sitä. Luetteloa muista sovelluksista OrderPilot ei lähetä.</p>
 <p>Muuta se ei laita pakettiin. Siinä ei ole nimeä, osoitetta, summia, näytön kuvaa, pysyvää asennusnumeroa, puhelimen mallia, Android-versiota eikä kieltä.</p>
 
@@ -142,6 +148,11 @@
   <li>OrderPilotin nimen ja version,</li>
   <li>tämän sovellusasennuksen numeron (se erottaa asennukset toisistaan; Googlen mukaan sitä ei ole tarkoitettu henkilön tai puhelimen tunnistamiseen),</li>
   <li>kuvan muodon ja koon, tuloksen koon, toiminnon asetukset ja version, kestoajan, tapahtuman tyypin ja virhekoodit.</li>
+</ul>
+<p>Suostumusnäytössä ja Googlen lomakkeissa näiden tietojen nimet ovat:</p>
+<ul>
+  <li><strong>Diagnostiikka:</strong> tekniset tiedot puhelimesta ja kirjaston toiminnasta.</li>
+  <li><strong>Laite- tai muut tunnukset:</strong> tämän sovelluksen asennuksen numero.</li>
 </ul>
 <p>Google käyttää niitä kirjaston tarkistamiseen, korjaamiseen ja parantamiseen sekä väärinkäytön havaitsemiseen. Kirjasto voi ottaa yhteyden Googleen myös korjausten ja puhelimen yhteensopivuustietojen takia. Google ilmoittaa, että se lähettää nämä tiedot salattuina (HTTPS) eikä anna niitä muille yrityksille. Minulle ne eivät tule. Täydellinen kuvaus englanniksi: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">luettelo ML Kitin tiedoista</a>.</p>
 <p>Itse tietojen lähettämistä ei voi kytkeä pois. Suostumuksen siihen annat näytössä ”Salli tarjousten lukeminen”. Jos et halua sitä, peru suostumus näytön lukemiseen: sovellus ei enää käytä tätä kirjastoa, mutta palkki ei toimi. Ennen perumista kerätyt tiedot kirjasto voi vielä lähettää. Sovellus peruu ajastetun lähetyksen ja poistaa seuraavalla käynnistyskerralla sen, mikä vielä odottaa. Jo käynnissä olevaa lähetystä se ei välttämättä pysty pysäyttämään.</p>
@@ -242,13 +253,14 @@
   <li>lukee Uberin ja Woltin kuvakaappauksista, myös silloin kun tarjousta ei ole, eikä peitä niissä muita sovelluksia,</li>
   <li>tallentaa puhelimeen lokin, jossa on summia, minuutteja, kilometrejä ja näytöllä näkyvien sovellusten nimiä,</li>
   <li>reagoi myös ruokaa tilaavien Uber Eats -sovellukseen,</li>
-  <li>lähettää Googlelle samat tekniset tiedot mutta ei kerro siitä suostumusnäytössä,</li>
+  <li>lähettää Googlelle samat tekniset tiedot (Diagnostiikka; Laite- tai muut tunnukset) mutta ei kerro siitä suostumusnäytössä,</li>
+  <li>ei sisällä asetusta ”Auta korjaamaan OrderPilotia”, joten se ei lähetä tuloksia palvelimelleni,</li>
   <li>ei sisällä painiketta suostumuksen perumiseen. Lukemisen lopettaa ”Stop”, ja tiedot poistuvat, kun poistat sovelluksen.</li>
 </ul>
 <p>Versio 2.0 pyytää suostumusta uudelleen ja poistaa käynnistyessään saatavilla olevat vanhat lokit ja kaatumistiedostot.</p>
 
 <footer>
-  <p>Käytännön versio: 2.0 · Viimeksi päivitetty: 2026-12-29 · Koskee sovellusta 2.0, versiosta 1.1.0 kertoo viimeinen osa</p>
+  <p>Käytännön versio: 2.1 · Viimeksi päivitetty: 2027-01-01 · Koskee sovellusta 2.0, versiosta 1.1.0 kertoo viimeinen osa</p>
   <p><a href="data-deletion.html#en">Tietojen poistaminen</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Asiakirjat</a></p>
 </footer>
 

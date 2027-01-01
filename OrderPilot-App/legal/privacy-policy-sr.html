@@ -85,14 +85,14 @@
     <li><strong>Čita ekran.</strong> Kad daš pristanak i dodirneš „Pokreni“, OrderPilot traži ponude u aplikacijama za dostavu i računa zaradu. To radi na telefonu. Posle ažuriranja može da se pokrene odmah čim ponovo daš pristanak.</li>
     <li><strong>Ne čuva ponude u datotekama i ne šalje ih.</strong> To važi za sadržaj ponuda i sliku ekrana.</li>
     <li><strong>Google dobija tehničke podatke.</strong> Google biblioteka koja prepoznaje tekst šalje Google-u podatke o telefonu i o svom radu, među njima i broj instalacije aplikacije.</li>
-    <li><strong>Možeš da uključiš „Pomozi nam da popravljamo OrderPilot“.</strong> Aplikacija mi tada najviše jednom dnevno šalje informaciju da li radi i da li čita ponude iz aplikacija Uber, Wolt, Glovo i Bolt Food, kao i zemlju SIM kartice. Na početku je to isključeno. <a href="#licznik">Šta tačno šalje</a>.</li>
+    <li><strong>Možeš da uključiš „Pomozi nam da popravljamo OrderPilot“.</strong> Aplikacija mi tada najviše jednom dnevno šalje informaciju da li radi i da li čita ponude iz aplikacija Uber, Wolt, Glovo i Bolt Food, kao i zemlju SIM kartice. Iz tih rezultata se vidi i koje od tih aplikacija koristiš. Na početku je to isključeno. <a href="#licznik">Šta tačno šalje</a>.</li>
     <li><strong>Ti to zaustavljaš.</strong> „Zaustavi“ završava čitanje. U podešavanjima aplikacije možeš da povučeš pristanak za čitanje ekrana i da isključiš „Pomozi nam da popravljamo OrderPilot“.</li>
   </ul>
 </div>
 
 <h2>Šta aplikacija čita sa ekrana</h2>
 <p>OrderPilot traži iznos, vreme i razdaljinu u ponudama iz aplikacija Uber Driver, Wolt, Glovo i Bolt Food. U aplikacijama Wolt, Glovo i Bolt Food proverava i da li se porudžbina plaća gotovinom. Gleda i gde su dugmad, da ih traka ne prekrije. Iz iznosa, vremena i razdaljine računa procenjenu zaradu i prikazuje je na traci. Pamti i valutu i boje poslednjih ponuda, da izabere granice i predloži njihovu promenu.</p>
-<p>Koristi Androidovu uslugu pristupačnosti. Prvi put počinje tek kad daš pristanak na ekranu „Dozvoli čitanje ponuda“ i dodirneš „Pokreni“. Ako je čitanje bilo uključeno pre ažuriranja, posle novog pristanka može samo da se nastavi.</p>
+<p>Koristi Androidovu uslugu pristupačnosti (AccessibilityService API). Prvi put počinje tek kad daš pristanak na ekranu „Dozvoli čitanje ponuda“ i dodirneš „Pokreni“. Ako je čitanje bilo uključeno pre ažuriranja, posle novog pristanka može samo da se nastavi.</p>
 <p>Šta vidi:</p>
 <ul>
   <li><strong>Prozore aplikacija za dostavu:</strong> sav tekst i opise elemenata u prozoru i položaj dugmadi. Podatke o ponudi iz toga izdvaja na telefonu.</li>
@@ -119,6 +119,12 @@
   <li><strong>Zemlju SIM kartice</strong> uz svaki takav rezultat, na primer Poljska. Ne proverava gde si. Zemlju van spiska ili nedostatak kartice šalje kao „ostalo“.</li>
   <li><strong>Nasumičan broj paketa.</strong> Svaki novi paket ima drugi. Kad aplikacija isti paket šalje ponovo, broj ostaje isti, da ga server ne broji dvaput.</li>
 </ul>
+<p>Na ekranu za pristanak i u Google-ovim obrascima ti podaci se zovu:</p>
+<ul>
+  <li><strong>Prikazi i dodiri stranice u aplikaciji (interakcije sa aplikacijama):</strong> da je ova opcija uključena, da se pokazala prva traka i da traka i dalje radi posle nedelju dana.</li>
+  <li><strong>Instalirane aplikacije:</strong> koje od ovih aplikacija za dostavu koristiš.</li>
+  <li><strong>Dijagnostika:</strong> da li usluga pristupačnosti može da čita ponude u njima.</li>
+</ul>
 <p>Rezultat sadrži naziv aplikacije za dostavu, pa se iz njega vidi da je koristiš. Spisak drugih aplikacija OrderPilot ne šalje.</p>
 <p>Ništa drugo ne stavlja u paket. U njemu nema imena, adrese, iznosa, slike ekrana, stalnog broja instalacije, modela telefona, verzije Androida ni jezika.</p>
 
@@ -142,6 +148,11 @@
   <li>naziv i verziju aplikacije OrderPilot,</li>
   <li>broj ove instalacije aplikacije (razlikuje instalacije; Google navodi da ne služi za utvrđivanje osobe ni telefona),</li>
   <li>format i veličinu slike, veličinu rezultata, podešavanja i verziju funkcije, vreme rada, vrstu događaja i kodove grešaka.</li>
+</ul>
+<p>Na ekranu za pristanak i u Google-ovim obrascima ti podaci se zovu:</p>
+<ul>
+  <li><strong>Dijagnostika:</strong> tehnički podaci o telefonu i o radu biblioteke.</li>
+  <li><strong>ID-ovi uređaja ili drugi ID-ovi:</strong> broj instalacije ove aplikacije.</li>
 </ul>
 <p>Google ih koristi za proveru, popravljanje i poboljšanje biblioteke i za otkrivanje zloupotrebe. Biblioteka može da se poveže sa Google-om i zbog ispravki i informacija o kompatibilnosti telefona. Google navodi da te podatke šalje šifrovano (HTTPS) i da ih ne daje drugim firmama. Do mene ne stižu. Potpun opis na engleskom: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">spisak podataka ML Kit</a>.</p>
 <p>Samo slanje tih podataka ne može da se isključi. Pristanak za njih daješ na ekranu „Dozvoli čitanje ponuda“. Ako to ne želiš, povuci pristanak za čitanje ekrana: aplikacija će prestati da koristi tu biblioteku, ali traka neće raditi. Podatke prikupljene pre povlačenja biblioteka još može da pošalje. Aplikacija otkazuje planirano slanje, a pri sledećem pokretanju briše ono što još čeka. Slanje koje je već u toku možda neće moći da zaustavi.</p>
@@ -242,13 +253,14 @@
   <li>čita Uber i Wolt sa snimaka ekrana, i kad nema ponude, i na njima ne prefarbava druge aplikacije,</li>
   <li>čuva na telefonu dnevnik sa iznosima, minutima, kilometrima i nazivima aplikacija vidljivih na ekranu,</li>
   <li>reaguje i na Uber Eats za one koji naručuju hranu,</li>
-  <li>šalje Google-u iste tehničke podatke, ali to ne kaže na ekranu za pristanak,</li>
+  <li>šalje Google-u iste tehničke podatke (Dijagnostika; ID-ovi uređaja ili drugi ID-ovi), ali to ne kaže na ekranu za pristanak,</li>
+  <li>nema opciju „Pomozi nam da popravljamo OrderPilot“, pa ne šalje rezultate na moj server,</li>
   <li>nema dugme za povlačenje pristanka. Čitanje završava „Stop“, a podatke briše deinstalacija aplikacije.</li>
 </ul>
 <p>Verzija 2.0 ponovo traži pristanak i pri pokretanju briše dostupne stare dnevnike i datoteke o otkazivanju.</p>
 
 <footer>
-  <p>Verzija politike: 2.0 · Poslednje ažuriranje: 2026-12-29 · Važi za aplikaciju 2.0, a o 1.1.0 govori poslednji deo</p>
+  <p>Verzija politike: 2.1 · Poslednje ažuriranje: 2027-01-01 · Važi za aplikaciju 2.0, a o 1.1.0 govori poslednji deo</p>
   <p><a href="data-deletion.html#en">Brisanje podataka</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenti</a></p>
 </footer>
 

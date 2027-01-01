@@ -85,14 +85,14 @@
     <li><strong>Olvassa a képernyőt.</strong> Ha hozzájárulsz, és megnyomod ezt: „Indítás”, az OrderPilot ajánlatokat keres a futárappokban, és kiszámolja, mennyit keresel. Ezt a telefonon végzi. Frissítés után rögtön elindulhat, amint újra hozzájárulsz.</li>
     <li><strong>Nem menti és nem küldi el az ajánlatokat.</strong> Ez az ajánlatok tartalmára és a képernyő képére is igaz.</li>
     <li><strong>A Google műszaki adatokat kap.</strong> A Google szövegfelismerő programkönyvtára adatokat küld a Google-nek a telefonról és a saját működéséről, köztük az app telepítési számát.</li>
-    <li><strong>Bekapcsolhatod ezt: „Segíts javítani az OrderPilotot”.</strong> Ekkor az app naponta legfeljebb egyszer elküldi nekem, hogy működik-e, és hogy olvassa-e az Uber, a Wolt, a Glovo és a Bolt Food ajánlatait, valamint a SIM-kártya országát. Kezdetben ez ki van kapcsolva. <a href="#licznik">Mit küld pontosan</a>.</li>
+    <li><strong>Bekapcsolhatod ezt: „Segíts javítani az OrderPilotot”.</strong> Ekkor az app naponta legfeljebb egyszer elküldi nekem, hogy működik-e, és hogy olvassa-e az Uber, a Wolt, a Glovo és a Bolt Food ajánlatait, valamint a SIM-kártya országát. Ezekből az eredményekből az is látszik, hogy ezek közül az appok közül melyikeket használod. Kezdetben ez ki van kapcsolva. <a href="#licznik">Mit küld pontosan</a>.</li>
     <li><strong>Te állítod le.</strong> A „Leállítás” gomb befejezi az olvasást. Az app beállításaiban visszavonhatod a képernyő olvasásához adott hozzájárulást, és kikapcsolhatod ezt: „Segíts javítani az OrderPilotot”.</li>
   </ul>
 </div>
 
 <h2>Mit olvas az app a képernyőről</h2>
 <p>Az OrderPilot az összeget, az időt és a távolságot keresi az Uber Driver, a Wolt, a Glovo és a Bolt Food ajánlataiban. A Wolt, a Glovo és a Bolt Food esetében azt is ellenőrzi, hogy készpénzes-e a rendelés. Azt is nézi, hol vannak a gombok, hogy a sáv ne takarja el őket. Az összegből, az időből és a távolságból kiszámolja a becsült keresetet, és a sávon mutatja. Megjegyzi a legutóbbi ajánlatok pénznemét és színét is, hogy határokat válasszon, és javasolja a módosításukat.</p>
-<p>Az Android kisegítő szolgáltatását használja. Először csak akkor kezdi el, ha hozzájárulsz ezen a képernyőn: „Engedélyezd az ajánlatok olvasását”, és megnyomod ezt: „Indítás”. Ha az olvasás a frissítés előtt be volt kapcsolva, az új hozzájárulás után magától folytatódhat.</p>
+<p>Az Android kisegítő szolgáltatását használja (AccessibilityService API). Először csak akkor kezdi el, ha hozzájárulsz ezen a képernyőn: „Engedélyezd az ajánlatok olvasását”, és megnyomod ezt: „Indítás”. Ha az olvasás a frissítés előtt be volt kapcsolva, az új hozzájárulás után magától folytatódhat.</p>
 <p>Mit lát:</p>
 <ul>
   <li><strong>A futárappok ablakait:</strong> az ablak teljes szövegét, az elemek leírását és a gombok helyét. Az ajánlat adatait ebből a telefonon választja ki.</li>
@@ -119,6 +119,12 @@
   <li><strong>A SIM-kártya országa</strong> minden ilyen eredménynél, például Lengyelország. Nem nézi, hol vagy. A listán kívüli országot vagy a hiányzó kártyát így küldi: „egyéb”.</li>
   <li><strong>A csomag véletlenszerű száma.</strong> Minden új csomagé más. Ha az app ugyanazt a csomagot küldi újra, a szám ugyanaz marad, hogy a szerver ne számolja kétszer.</li>
 </ul>
+<p>A hozzájárulás képernyőjén és a Google űrlapjain ezeknek az adatoknak ez a neve:</p>
+<ul>
+  <li><strong>Az alkalmazásban történt oldalmegtekintések és koppintások (alkalmazásinterakciók):</strong> hogy ez a lehetőség be van kapcsolva, hogy megjelent az első sáv, és hogy a sáv egy hét után is működik.</li>
+  <li><strong>Telepített alkalmazások:</strong> hogy ezek közül a futárappok közül melyikeket használod.</li>
+  <li><strong>Diagnosztika:</strong> hogy a kisegítő szolgáltatás el tudja-e olvasni bennük az ajánlatokat.</li>
+</ul>
 <p>Az eredményben benne van a futárapp neve, ezért látszik belőle, hogy használod. A többi appod listáját az OrderPilot nem küldi el.</p>
 <p>Mást nem tesz a csomagba. Nincs benne név, cím, összeg, a képernyő képe, állandó telepítési szám, telefonmodell, Android-verzió vagy nyelv.</p>
 
@@ -142,6 +148,11 @@
   <li>az OrderPilot nevét és verzióját,</li>
   <li>az app e telepítésének számát (a telepítéseket különbözteti meg; a Google szerint nem személy vagy telefon azonosítására szolgál),</li>
   <li>a kép formátumát és méretét, az eredmény méretét, a funkció beállításait és verzióját, a futási időt, az esemény típusát és a hibakódokat.</li>
+</ul>
+<p>A hozzájárulás képernyőjén és a Google űrlapjain ezeknek az adatoknak ez a neve:</p>
+<ul>
+  <li><strong>Diagnosztika:</strong> a telefon műszaki adatai és a programkönyvtár működésének adatai.</li>
+  <li><strong>Eszköz- vagy egyéb azonosítók:</strong> ennek az appnak a telepítési száma.</li>
 </ul>
 <p>A Google ezeket a programkönyvtár ellenőrzésére, javítására és fejlesztésére, valamint a visszaélések felderítésére használja. A programkönyvtár a javítások és a telefon kompatibilitási adatai miatt is kapcsolódhat a Google-höz. A Google szerint ezeket az adatokat titkosítva (HTTPS) küldi, és nem adja át más cégeknek. Hozzám nem jutnak el. A teljes leírás angolul: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">az ML Kit adatainak listája</a>.</p>
 <p>Magát az adatküldést nem lehet kikapcsolni. Ehhez ezen a képernyőn járulsz hozzá: „Engedélyezd az ajánlatok olvasását”. Ha nem szeretnéd, vond vissza a képernyő olvasásához adott hozzájárulást: az app nem használja tovább ezt a programkönyvtárat, de a sáv sem fog működni. A visszavonás előtt gyűjtött adatokat a programkönyvtár még elküldheti. Az app törli az ütemezett küldést, és a következő indításkor azt is, ami még várakozik. A már folyamatban lévő küldést lehet, hogy nem tudja megállítani.</p>
@@ -242,13 +253,14 @@
   <li>az Ubert és a Woltot képernyőképekről olvassa, akkor is, ha nincs ajánlat, és nem takarja ki rajtuk a többi appot,</li>
   <li>naplót ment a telefonra összegekkel, percekkel, kilométerekkel és a képernyőn látható appok nevével,</li>
   <li>az ételt rendelőknek szánt Uber Eatsre is reagál,</li>
-  <li>ugyanazokat a műszaki adatokat küldi a Google-nek, de erről nem szól a hozzájárulás képernyőjén,</li>
+  <li>ugyanazokat a műszaki adatokat (Diagnosztika; Eszköz- vagy egyéb azonosítók) küldi a Google-nek, de erről nem szól a hozzájárulás képernyőjén,</li>
+  <li>nem tartalmazza a „Segíts javítani az OrderPilotot” lehetőséget, ezért nem küld eredményeket a szerveremre,</li>
   <li>nincs benne gomb a hozzájárulás visszavonására. Az olvasást a „Stop” gomb fejezi be, az adatokat az app eltávolítása törli.</li>
 </ul>
 <p>A 2.0 verzió újra kéri a hozzájárulást, és indításkor törli az elérhető régi naplókat és összeomlási fájlokat.</p>
 
 <footer>
-  <p>Az irányelvek verziója: 2.0 · Utolsó frissítés: 2026-12-29 · A 2.0 appra vonatkozik, az 1.1.0 verzióról az utolsó rész szól</p>
+  <p>Az irányelvek verziója: 2.1 · Utolsó frissítés: 2027-01-01 · A 2.0 appra vonatkozik, az 1.1.0 verzióról az utolsó rész szól</p>
   <p><a href="data-deletion.html#en">Adatok törlése</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumentumok</a></p>
 </footer>
 

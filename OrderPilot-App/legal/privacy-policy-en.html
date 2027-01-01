@@ -85,14 +85,14 @@
     <li><strong>It reads the screen.</strong> After you agree and tap “Start”, OrderPilot looks for offers in courier apps and works out the rate. It does this on your phone. After an update it may start as soon as you agree again.</li>
     <li><strong>It does not save or send offers.</strong> This covers offer content and screen images.</li>
     <li><strong>Google receives technical data.</strong> The Google library that recognises text sends Google data about the phone and how it runs, including an installation ID of the app.</li>
-    <li><strong>You can turn on “Help fix OrderPilot”.</strong> At most once a day the app then sends me information on whether it works and whether it can read offers from Uber, Wolt, Glovo and Bolt Food, and the country of the SIM card. It is off at the start. <a href="#licznik">What exactly it sends</a>.</li>
+    <li><strong>You can turn on “Help fix OrderPilot”.</strong> At most once a day the app then sends me information on whether it works and whether it can read offers from Uber, Wolt, Glovo and Bolt Food, and the country of the SIM card. These results also show which of these apps you use. It is off at the start. <a href="#licznik">What exactly it sends</a>.</li>
     <li><strong>You can stop it.</strong> “Stop” ends the reading. In the app’s settings you can withdraw your consent to screen reading and turn off “Help fix OrderPilot”.</li>
   </ul>
 </div>
 
 <h2>What the app reads from the screen</h2>
 <p>OrderPilot looks for the pay, time and distance in offers from Uber Driver, Wolt, Glovo and Bolt Food. In Wolt, Glovo and Bolt Food it also checks whether the order is paid in cash. It also looks at where the buttons are, so that the bar does not cover them. It uses the pay, time and distance to work out an estimated rate and shows it on the bar. It also remembers the currency and colours of recent offers, to choose limits and suggest changing them.</p>
-<p>It uses the Android accessibility service. The first time, it starts only after you agree on the “Allow offer reading” screen and tap “Start”. If reading was on before an update, it may resume by itself when you agree again.</p>
+<p>It uses the Android accessibility service (AccessibilityService API). The first time, it starts only after you agree on the “Allow offer reading” screen and tap “Start”. If reading was on before an update, it may resume by itself when you agree again.</p>
 <p>What it sees:</p>
 <ul>
   <li><strong>Windows of courier apps:</strong> all the text and element descriptions in the window, and the position of the buttons. It picks the offer data out of this on the phone.</li>
@@ -119,6 +119,12 @@
   <li><strong>The country of the SIM card</strong> with each such result, for example Poland. It does not check where you are. A country outside the list or no SIM card is sent as “other”.</li>
   <li><strong>A random packet number.</strong> Each new packet has a different one. When the app sends the same packet again, the number stays the same, so that the server does not count it twice.</li>
 </ul>
+<p>On the consent screen and in Google’s forms, this data is called:</p>
+<ul>
+  <li><strong>Page views and taps in app (app interactions):</strong> that this option is on, that your first bar was shown and that the bar still works after a week.</li>
+  <li><strong>Installed apps:</strong> which of these courier apps you use.</li>
+  <li><strong>Diagnostics:</strong> whether the accessibility service can read offers in each of them.</li>
+</ul>
 <p>A result contains the name of the courier app, so it shows that you use it. OrderPilot does not send a list of your other apps.</p>
 <p>It puts nothing else in the packet. There is no name, address, pay, screen image, permanent installation ID, phone model, Android version or language.</p>
 
@@ -142,6 +148,11 @@
   <li>the name and version of OrderPilot,</li>
   <li>a number of this installation of the app (it tells installations apart; Google states that it is not meant to identify a person or a phone),</li>
   <li>the format and size of the image, the size of the result, the settings and version of the feature, the running time, the type of event and error codes.</li>
+</ul>
+<p>On the consent screen and in Google’s forms, this data is called:</p>
+<ul>
+  <li><strong>Diagnostics:</strong> technical data about your phone and how the library runs.</li>
+  <li><strong>Device or other IDs:</strong> this app’s installation ID.</li>
 </ul>
 <p>Google uses them to check, fix and improve the library and to detect misuse. The library may also contact Google for fixes and information about phone compatibility. Google states that it sends this data encrypted (HTTPS) and does not pass it on to other companies. It does not reach me. Full description: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kit data list</a>.</p>
 <p>You cannot switch off only the sending of this data. You agree to it on the “Allow offer reading” screen. If you do not want it, withdraw your consent to screen reading: the app will stop using this library, but the bar will not work. The library may still send data it collected before you withdrew. The app cancels the scheduled sending and, the next time it starts, deletes what is still waiting. It may not be able to stop a sending already in progress.</p>
@@ -242,13 +253,14 @@
   <li>reads Uber and Wolt from screenshots, also when there is no offer, and does not paint over other apps in them,</li>
   <li>keeps a log on the phone with amounts, minutes, kilometres and the names of apps visible on the screen,</li>
   <li>also reacts to Uber Eats for people ordering food,</li>
-  <li>sends Google the same technical data, but does not say so on its consent screen,</li>
+  <li>sends Google the same technical data (Diagnostics; Device or other IDs), but does not say so on its consent screen,</li>
+  <li>does not have the “Help fix OrderPilot” option, so it sends no results to my server,</li>
   <li>has no button to withdraw consent. “Stop” ends reading, and uninstalling the app deletes its data.</li>
 </ul>
 <p>Version 2.0 asks for consent again and, when it starts, removes the old logs and crash files it can access.</p>
 
 <footer>
-  <p>Policy version: 2.0 · Last updated: 29 December 2026 · Applies to app 2.0; the last section covers 1.1.0</p>
+  <p>Policy version: 2.1 · Last updated: 1 January 2027 · Applies to app 2.0; the last section covers 1.1.0</p>
   <p><a href="data-deletion.html#en">Data deletion</a> · <a href="privacy-policy.html">Wersja polska</a> · <a href="index.html">Documents</a></p>
 </footer>
 

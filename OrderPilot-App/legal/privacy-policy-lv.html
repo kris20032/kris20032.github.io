@@ -85,14 +85,14 @@
     <li><strong>Lasa ekrānu.</strong> Kad dod piekrišanu un nospied “Sākt”, OrderPilot meklē piedāvājumus kurjeru lietotnēs un aprēķina likmi. To tas dara telefonā. Pēc atjauninājuma tas var sākt uzreiz, kad atkal dod piekrišanu.</li>
     <li><strong>Nesaglabā piedāvājumus failā un nesūta tos.</strong> Tas attiecas uz piedāvājumu saturu un ekrāna attēlu.</li>
     <li><strong>Google saņem tehniskus datus.</strong> Google bibliotēka, kas atpazīst tekstu, sūta Google datus par telefonu un savu darbību, arī lietotnes instalācijas numuru.</li>
-    <li><strong>Tu vari ieslēgt “Palīdzi labot OrderPilot”.</strong> Tad lietotne ne biežāk kā reizi dienā sūta man informāciju, vai tā darbojas un vai lasa Uber, Wolt, Glovo un Bolt Food piedāvājumus, kā arī SIM kartes valsti. Sākumā tas ir izslēgts. <a href="#licznik">Ko tieši tā sūta</a>.</li>
+    <li><strong>Tu vari ieslēgt “Palīdzi labot OrderPilot”.</strong> Tad lietotne ne biežāk kā reizi dienā sūta man informāciju, vai tā darbojas un vai lasa Uber, Wolt, Glovo un Bolt Food piedāvājumus, kā arī SIM kartes valsti. No šiem rezultātiem redzams arī, kuras no šīm lietotnēm tu lieto. Sākumā tas ir izslēgts. <a href="#licznik">Ko tieši tā sūta</a>.</li>
     <li><strong>Tu to apturi.</strong> “Apturēt” beidz lasīšanu. Lietotnes iestatījumos vari atsaukt piekrišanu ekrāna lasīšanai un izslēgt “Palīdzi labot OrderPilot”.</li>
   </ul>
 </div>
 
 <h2>Ko lietotne lasa ekrānā</h2>
 <p>OrderPilot meklē summu, laiku un attālumu Uber Driver, Wolt, Glovo un Bolt Food piedāvājumos. Lietotnēs Wolt, Glovo un Bolt Food tas pārbauda arī to, vai par pasūtījumu maksā skaidrā naudā. Tas skatās arī, kur ir pogas, lai josla tās neaizsegtu. No summas, laika un attāluma tas aprēķina aptuveno likmi un rāda to joslā. Tas atceras arī pēdējo piedāvājumu valūtu un krāsas, lai izvēlētos robežas un ieteiktu tās mainīt.</p>
-<p>Tas izmanto Android pieejamības pakalpojumu. Pirmo reizi tas sāk tikai tad, kad dod piekrišanu ekrānā “Atļauj lasīt piedāvājumus” un nospied “Sākt”. Ja lasīšana bija ieslēgta pirms atjauninājuma, pēc jaunās piekrišanas tā var turpināties pati.</p>
+<p>Tas izmanto Android pieejamības pakalpojumu (AccessibilityService API). Pirmo reizi tas sāk tikai tad, kad dod piekrišanu ekrānā “Atļauj lasīt piedāvājumus” un nospied “Sākt”. Ja lasīšana bija ieslēgta pirms atjauninājuma, pēc jaunās piekrišanas tā var turpināties pati.</p>
 <p>Ko tas redz:</p>
 <ul>
   <li><strong>Kurjeru lietotņu logus:</strong> visu tekstu un elementu aprakstus logā, kā arī pogu vietu. Piedāvājuma datus no tā atlasa telefonā.</li>
@@ -119,6 +119,12 @@
   <li><strong>SIM kartes valsti</strong> pie katra šāda rezultāta, piemēram, Polija. Tā nepārbauda, kur tu esi. Valsti, kuras nav sarakstā, vai kartes trūkumu sūta kā “cita”.</li>
   <li><strong>Nejaušu paketes numuru.</strong> Katrai jaunai paketei ir cits. Ja lietotne to pašu paketi sūta vēlreiz, numurs paliek tas pats, lai serveris to nesaskaitītu divreiz.</li>
 </ul>
+<p>Piekrišanas ekrānā un Google veidlapās šos datus sauc šādi:</p>
+<ul>
+  <li><strong>Lapu skatījumu un pieskārienu skaits lietotnē (mijiedarbība ar lietotni):</strong> ka šī opcija ir ieslēgta, ka parādījās pirmā josla un ka josla pēc nedēļas joprojām darbojas.</li>
+  <li><strong>Instalētās lietotnes:</strong> kuras no šīm kurjera lietotnēm tu lieto.</li>
+  <li><strong>Diagnostika:</strong> vai pieejamības pakalpojums tajās var nolasīt piedāvājumus.</li>
+</ul>
 <p>Rezultātā ir kurjeru lietotnes nosaukums, tāpēc no tā redzams, ka tu to lieto. Citu lietotņu sarakstu OrderPilot nesūta.</p>
 <p>Neko citu tā paketē neieliek. Tajā nav vārda, adreses, summu, ekrāna attēla, pastāvīga instalācijas numura, telefona modeļa, Android versijas un valodas.</p>
 
@@ -142,6 +148,11 @@
   <li>OrderPilot nosaukumu un versiju,</li>
   <li>šīs lietotnes instalācijas numuru (tas atšķir instalācijas; Google norāda, ka tas nav paredzēts cilvēka vai telefona noteikšanai),</li>
   <li>attēla formātu un izmēru, rezultāta izmēru, funkcijas iestatījumus un versiju, darbības laiku, notikuma veidu un kļūdu kodus.</li>
+</ul>
+<p>Piekrišanas ekrānā un Google veidlapās šos datus sauc šādi:</p>
+<ul>
+  <li><strong>Diagnostika:</strong> tehniski dati par telefonu un par bibliotēkas darbību.</li>
+  <li><strong>Ierīces vai citi ID:</strong> šīs lietotnes instalācijas numurs.</li>
 </ul>
 <p>Google tos izmanto bibliotēkas pārbaudei, labošanai un uzlabošanai, kā arī ļaunprātīgas izmantošanas atklāšanai. Bibliotēka var sazināties ar Google arī labojumu un telefona saderības informācijas dēļ. Google norāda, ka šos datus sūta šifrētus (HTTPS) un nenodod citiem uzņēmumiem. Pie manis tie nenonāk. Pilns apraksts angļu valodā: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kit datu saraksts</a>.</p>
 <p>Pašu šo datu sūtīšanu nevar izslēgt. Piekrišanu tai dod ekrānā “Atļauj lasīt piedāvājumus”. Ja to nevēlies, atsauc piekrišanu ekrāna lasīšanai: lietotne vairs neizmantos šo bibliotēku, bet josla nedarbosies. Datus, kas savākti pirms atsaukšanas, bibliotēka vēl var nosūtīt. Lietotne atceļ ieplānoto sūtīšanu un nākamajā palaišanas reizē izdzēš to, kas vēl gaida. Sūtīšanu, kas jau notiek, tā, iespējams, nevarēs apturēt.</p>
@@ -242,13 +253,14 @@
   <li>lasa Uber un Wolt no ekrāna attēliem, arī tad, kad piedāvājuma nav, un neaizkrāso tajos citas lietotnes,</li>
   <li>saglabā telefonā žurnālu ar summām, minūtēm, kilometriem un ekrānā redzamo lietotņu nosaukumiem,</li>
   <li>reaģē arī uz Uber Eats cilvēkiem, kuri pasūta ēdienu,</li>
-  <li>sūta Google tos pašus tehniskos datus, bet piekrišanas ekrānā to nepasaka,</li>
+  <li>sūta Google tos pašus tehniskos datus (Diagnostika; Ierīces vai citi ID), bet piekrišanas ekrānā to nepasaka,</li>
+  <li>nesatur opciju “Palīdzi labot OrderPilot”, tāpēc nesūta rezultātus uz manu serveri,</li>
   <li>tai nav pogas piekrišanas atsaukšanai. Lasīšanu beidz “Stop”, bet datus izdzēš lietotnes atinstalēšana.</li>
 </ul>
 <p>Versija 2.0 atkal lūdz piekrišanu un palaišanas brīdī izdzēš pieejamos vecos žurnālus un avāriju failus.</p>
 
 <footer>
-  <p>Politikas versija: 2.0 · Pēdējais atjauninājums: 2026-12-29 · Attiecas uz lietotni 2.0, par 1.1.0 ir pēdējā daļa</p>
+  <p>Politikas versija: 2.1 · Pēdējais atjauninājums: 2027-01-01 · Attiecas uz lietotni 2.0, par 1.1.0 ir pēdējā daļa</p>
   <p><a href="data-deletion.html#en">Datu dzēšana</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenti</a></p>
 </footer>
 

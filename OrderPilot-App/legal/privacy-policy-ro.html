@@ -85,14 +85,14 @@
     <li><strong>Citește ecranul.</strong> După ce îți dai acordul și apeși „Pornește”, OrderPilot caută oferte în aplicațiile de livrări și calculează tariful. Face asta pe telefon. După o actualizare poate porni imediat ce îți dai din nou acordul.</li>
     <li><strong>Nu salvează și nu trimite ofertele.</strong> Asta înseamnă conținutul ofertelor și imaginea ecranului.</li>
     <li><strong>Google primește date tehnice.</strong> Biblioteca Google care recunoaște textul trimite la Google date despre telefon și despre cum funcționează ea, inclusiv un număr al instalării aplicației.</li>
-    <li><strong>Poți activa „Ajută-ne să reparăm OrderPilot”.</strong> Atunci aplicația îmi trimite cel mult o dată pe zi informația dacă merge și dacă citește ofertele din Uber, Wolt, Glovo și Bolt Food, plus țara cartelei SIM. La început e dezactivat. <a href="#licznik">Ce trimite mai exact</a>.</li>
+    <li><strong>Poți activa „Ajută-ne să reparăm OrderPilot”.</strong> Atunci aplicația îmi trimite cel mult o dată pe zi informația dacă merge și dacă citește ofertele din Uber, Wolt, Glovo și Bolt Food, plus țara cartelei SIM. Din aceste rezultate se vede și pe care dintre aceste aplicații le folosești. La început e dezactivat. <a href="#licznik">Ce trimite mai exact</a>.</li>
     <li><strong>Tu o oprești.</strong> „Oprește” încheie citirea. În setările aplicației îți poți retrage acordul pentru citirea ecranului și poți dezactiva „Ajută-ne să reparăm OrderPilot”.</li>
   </ul>
 </div>
 
 <h2>Ce citește aplicația de pe ecran</h2>
 <p>OrderPilot caută suma, timpul și distanța în ofertele din aplicațiile Uber Driver, Wolt, Glovo și Bolt Food. În Wolt, Glovo și Bolt Food verifică și dacă plata comenzii e cash. Se uită și unde sunt butoanele, ca bara să nu le acopere. Din sumă, timp și distanță calculează un tarif estimativ și îl arată pe bară. Ține minte și moneda și culorile ultimelor oferte, ca să aleagă pragurile și să-ți sugereze când să le schimbi.</p>
-<p>Folosește serviciul de accesibilitate Android. Prima dată începe abia după ce îți dai acordul pe ecranul „Permite citirea ofertelor” și apeși „Pornește”. Dacă citirea era pornită înainte de actualizare, poate reporni singură după ce îți dai din nou acordul.</p>
+<p>Folosește serviciul de accesibilitate Android (AccessibilityService API). Prima dată începe abia după ce îți dai acordul pe ecranul „Permite citirea ofertelor” și apeși „Pornește”. Dacă citirea era pornită înainte de actualizare, poate reporni singură după ce îți dai din nou acordul.</p>
 <p>Ce vede:</p>
 <ul>
   <li><strong>Ferestrele aplicațiilor de livrări:</strong> tot textul și descrierile elementelor din fereastră, plus poziția butoanelor. Pe telefon alege de aici datele ofertei.</li>
@@ -119,6 +119,12 @@
   <li><strong>Țara cartelei SIM</strong> la fiecare astfel de rezultat, de exemplu Polonia. Nu verifică unde ești. O țară din afara listei sau lipsa cartelei e trimisă ca „alta”.</li>
   <li><strong>Un număr aleatoriu al pachetului.</strong> Fiecare pachet nou are altul. Când aplicația retrimite același pachet, numărul rămâne același, ca serverul să nu îl numere de două ori.</li>
 </ul>
+<p>Pe ecranul de acord și în formularele Google, aceste date se numesc:</p>
+<ul>
+  <li><strong>Afișări de pagini și atingeri în aplicație (interacțiunile cu aplicația):</strong> că opțiunea e activată, că a apărut prima bară și că bara încă merge după o săptămână.</li>
+  <li><strong>Aplicații instalate:</strong> pe care dintre aceste aplicații de livrări le folosești.</li>
+  <li><strong>Diagnosticare:</strong> dacă serviciul de accesibilitate poate citi ofertele din fiecare.</li>
+</ul>
 <p>Rezultatul conține numele aplicației de livrări, deci arată că o folosești. OrderPilot nu trimite lista celorlalte aplicații.</p>
 <p>Nu mai pune nimic altceva în pachet. Nu conține nume, adresă, sume, imaginea ecranului, un număr permanent al instalării, modelul telefonului, versiunea Android sau limba.</p>
 
@@ -142,6 +148,11 @@
   <li>numele și versiunea OrderPilot,</li>
   <li>numărul acestei instalări a aplicației (deosebește instalările între ele; Google spune că nu servește la identificarea unei persoane sau a unui telefon),</li>
   <li>formatul și mărimea imaginii, mărimea rezultatului, setările și versiunea funcției, durata de funcționare, tipul evenimentului și codurile de eroare.</li>
+</ul>
+<p>Pe ecranul de acord și în formularele Google, aceste date se numesc:</p>
+<ul>
+  <li><strong>Diagnosticare:</strong> date tehnice despre telefon și despre cum funcționează biblioteca.</li>
+  <li><strong>Identificatorii dispozitivului sau de alt tip:</strong> numărul instalării acestei aplicații.</li>
 </ul>
 <p>Google le folosește ca să verifice, să repare și să îmbunătățească biblioteca și ca să detecteze abuzuri. Biblioteca se poate conecta la Google și pentru corecții și informații despre compatibilitatea telefonului. Google spune că trimite aceste date criptat (HTTPS) și că nu le dă altor companii. La mine nu ajung. Descrierea completă, în engleză: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">lista datelor ML Kit</a>.</p>
 <p>Trimiterea acestor date nu poate fi oprită separat. Îți dai acordul pentru ele pe ecranul „Permite citirea ofertelor”. Dacă nu le vrei trimise, retrage-ți acordul pentru citirea ecranului: aplicația nu va mai folosi biblioteca, dar bara nu va merge. Datele strânse înainte de retragere pot fi încă trimise de bibliotecă. Aplicația anulează trimiterea programată, iar la următoarea pornire șterge ce mai așteaptă. O trimitere deja în curs s-ar putea să nu o poată opri.</p>
@@ -242,13 +253,14 @@
   <li>citește Uber și Wolt din capturi de ecran, chiar și când nu e nicio ofertă, și nu acoperă alte aplicații din ele,</li>
   <li>salvează pe telefon un jurnal cu sume, minute, kilometri și numele aplicațiilor vizibile pe ecran,</li>
   <li>reacționează și la Uber Eats pentru cei care comandă mâncare,</li>
-  <li>trimite la Google aceleași date tehnice, dar nu spune asta pe ecranul de acord,</li>
+  <li>trimite la Google aceleași date tehnice (Diagnosticare; Identificatorii dispozitivului sau de alt tip), dar nu spune asta pe ecranul de acord,</li>
+  <li>nu are opțiunea „Ajută-ne să reparăm OrderPilot”, așa că nu trimite rezultate pe serverul meu,</li>
   <li>nu are buton pentru retragerea acordului. Citirea se oprește cu „Stop”, iar datele se șterg la dezinstalarea aplicației.</li>
 </ul>
 <p>Versiunea 2.0 cere din nou acordul și, la pornire, șterge vechile jurnale și fișiere de blocare la care are acces.</p>
 
 <footer>
-  <p>Versiunea politicii: 2.0 · Ultima actualizare: 2026-12-29 · Se aplică aplicației 2.0, iar despre 1.1.0 vorbește ultima parte</p>
+  <p>Versiunea politicii: 2.1 · Ultima actualizare: 2027-01-01 · Se aplică aplicației 2.0, iar despre 1.1.0 vorbește ultima parte</p>
   <p><a href="data-deletion.html#en">Ștergerea datelor</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Documente</a></p>
 </footer>
 

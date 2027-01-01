@@ -85,14 +85,14 @@
     <li><strong>Loeb ekraani.</strong> Kui annad nõusoleku ja vajutad „Käivita”, otsib OrderPilot kullerirakendustest pakkumisi ja arvutab tasumäära. Seda teeb ta telefonis. Pärast uuendust võib ta käivituda kohe, kui annad uuesti nõusoleku.</li>
     <li><strong>Ei salvesta ega saada pakkumisi.</strong> See kehtib pakkumiste sisu ja ekraanipildi kohta.</li>
     <li><strong>Google saab tehnilisi andmeid.</strong> Google’i teek, mis teksti tuvastab, saadab Google’ile andmeid telefoni ja oma töö kohta, ka rakenduse installinumbri.</li>
-    <li><strong>Sa võid sisse lülitada valiku „Aita OrderPiloti parandada”.</strong> Siis saadab rakendus mulle kõige rohkem kord päevas teate, kas ta töötab ja kas ta loeb Uberi, Wolti, Glovo ja Bolt Foodi pakkumisi, ning SIM-kaardi riigi. Alguses on see välja lülitatud. <a href="#licznik">Mida ta täpselt saadab</a>.</li>
+    <li><strong>Sa võid sisse lülitada valiku „Aita OrderPiloti parandada”.</strong> Siis saadab rakendus mulle kõige rohkem kord päevas teate, kas ta töötab ja kas ta loeb Uberi, Wolti, Glovo ja Bolt Foodi pakkumisi, ning SIM-kaardi riigi. Nendest tulemustest on näha ka, milliseid neist rakendustest kasutad. Alguses on see välja lülitatud. <a href="#licznik">Mida ta täpselt saadab</a>.</li>
     <li><strong>Sina peatad selle.</strong> „Peata” lõpetab lugemise. Rakenduse seadetes saad ekraani lugemise nõusoleku tagasi võtta ja valiku „Aita OrderPiloti parandada” välja lülitada.</li>
   </ul>
 </div>
 
 <h2>Mida rakendus ekraanilt loeb</h2>
 <p>OrderPilot otsib summat, aega ja vahemaad Uber Driveri, Wolti, Glovo ja Bolt Foodi pakkumistest. Woltis, Glovos ja Bolt Foodis kontrollib ta ka seda, kas tellimuse eest makstakse sularahas. Ta vaatab ka, kus on nupud, et riba neid ei kataks. Summast, ajast ja vahemaast arvutab ta hinnangulise tasumäära ja näitab seda ribal. Ta jätab meelde ka viimaste pakkumiste valuuta ja värvid, et valida piire ja soovitada nende muutmist.</p>
-<p>Ta kasutab Androidi juurdepääsetavuse teenust. Esimest korda alustab ta alles siis, kui annad nõusoleku ekraanil „Luba pakkumiste lugemine” ja vajutad „Käivita”. Kui lugemine oli enne uuendust sees, võib see pärast uut nõusolekut ise jätkuda.</p>
+<p>Ta kasutab Androidi juurdepääsetavuse teenust (AccessibilityService API). Esimest korda alustab ta alles siis, kui annad nõusoleku ekraanil „Luba pakkumiste lugemine” ja vajutad „Käivita”. Kui lugemine oli enne uuendust sees, võib see pärast uut nõusolekut ise jätkuda.</p>
 <p>Mida ta näeb:</p>
 <ul>
   <li><strong>Kullerirakenduste aknaid:</strong> kogu teksti ja elementide kirjeldusi aknas ning nuppude asukohta. Pakkumise andmed valib ta nende seast välja telefonis.</li>
@@ -119,6 +119,12 @@
   <li><strong>SIM-kaardi riik</strong> iga sellise tulemuse juures, näiteks Poola. Ta ei kontrolli, kus sa oled. Nimekirjast puuduva riigi või puuduva kaardi saadab ta kui „muu”.</li>
   <li><strong>Paketi juhuslik number.</strong> Igal uuel paketil on erinev. Kui rakendus saadab sama paketi uuesti, jääb number samaks, et server seda kaks korda ei loeks.</li>
 </ul>
+<p>Nõusoleku ekraanil ja Google’i vormides on nende andmete nimed:</p>
+<ul>
+  <li><strong>Lehevaatamised ja puudutused rakenduses (interaktsioonid rakendusega):</strong> et see valik on sees, et esimene riba ilmus ja et riba töötab ka nädala pärast.</li>
+  <li><strong>Installitud rakendused:</strong> milliseid neist kullerirakendustest kasutad.</li>
+  <li><strong>Diagnostika:</strong> kas juurdepääsetavuse teenus suudab neis pakkumisi lugeda.</li>
+</ul>
 <p>Tulemuses on kullerirakenduse nimi, seega on sellest näha, et sa seda kasutad. Teiste rakenduste nimekirja OrderPilot ei saada.</p>
 <p>Midagi muud ta paketti ei pane. Selles pole nime, aadressi, summasid, ekraani pilti, püsivat installinumbrit, telefoni mudelit, Androidi versiooni ega keelt.</p>
 
@@ -142,6 +148,11 @@
   <li>OrderPiloti nime ja versiooni,</li>
   <li>selle rakenduse installi numbri (see eristab installe; Google’i sõnul ei ole see mõeldud inimese ega telefoni tuvastamiseks),</li>
   <li>pildi vormingu ja suuruse, tulemuse suuruse, funktsiooni seaded ja versiooni, tööaja, sündmuse liigi ja veakoodid.</li>
+</ul>
+<p>Nõusoleku ekraanil ja Google’i vormides on nende andmete nimed:</p>
+<ul>
+  <li><strong>Diagnostika:</strong> telefoni tehnilised andmed ja andmed teegi töö kohta.</li>
+  <li><strong>Seadme või muud ID-d:</strong> selle rakenduse installinumber.</li>
 </ul>
 <p>Google kasutab neid teegi kontrollimiseks, parandamiseks ja täiustamiseks ning väärkasutuse avastamiseks. Teek võib Google’iga ühendust võtta ka paranduste ja telefoni ühilduvuse teabe pärast. Google’i sõnul saadab ta need andmed krüpteeritult (HTTPS) ega anna neid teistele ettevõtetele. Minuni need ei jõua. Täielik kirjeldus inglise keeles: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">ML Kiti andmete loend</a>.</p>
 <p>Nende andmete saatmist ennast ei saa välja lülitada. Nõusoleku selleks annad ekraanil „Luba pakkumiste lugemine”. Kui sa seda ei soovi, võta ekraani lugemise nõusolek tagasi: rakendus ei kasuta siis enam seda teeki, kuid riba ei tööta. Enne tagasivõtmist kogutud andmed võib teek veel ära saata. Rakendus tühistab kavandatud saatmise ja kustutab järgmisel käivitumisel selle, mis veel ootab. Juba käimasolevat saatmist ei pruugi ta suuta peatada.</p>
@@ -242,13 +253,14 @@
   <li>loeb Uberit ja Wolti ekraanipiltidelt, ka siis, kui pakkumist pole, ega värvi neil teisi rakendusi kinni,</li>
   <li>salvestab telefoni logi summade, minutite, kilomeetrite ja ekraanil nähtavate rakenduste nimedega,</li>
   <li>reageerib ka toidutellijate rakendusele Uber Eats,</li>
-  <li>saadab Google’ile samu tehnilisi andmeid, kuid ei ütle seda nõusoleku ekraanil,</li>
+  <li>saadab Google’ile samu tehnilisi andmeid (Diagnostika; Seadme või muud ID-d), kuid ei ütle seda nõusoleku ekraanil,</li>
+  <li>ei sisalda valikut „Aita OrderPiloti parandada”, seega ei saada ta minu serverisse tulemusi,</li>
   <li>ei sisalda nõusoleku tagasivõtmise nuppu. Lugemise lõpetab „Stop” ja andmed kustutab rakenduse desinstallimine.</li>
 </ul>
 <p>Versioon 2.0 küsib uuesti nõusolekut ja kustutab käivitumisel kättesaadavad vanad logid ja krahhifailid.</p>
 
 <footer>
-  <p>Poliitika versioon: 2.0 · Viimati uuendatud: 2026-12-29 · Kehtib rakenduse 2.0 kohta, versioonist 1.1.0 räägib viimane osa</p>
+  <p>Poliitika versioon: 2.1 · Viimati uuendatud: 2027-01-01 · Kehtib rakenduse 2.0 kohta, versioonist 1.1.0 räägib viimane osa</p>
   <p><a href="data-deletion.html#en">Andmete kustutamine</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumendid</a></p>
 </footer>
 

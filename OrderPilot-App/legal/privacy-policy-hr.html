@@ -85,14 +85,14 @@
     <li><strong>Čita zaslon.</strong> Kad daš privolu i dodirneš „Pokreni”, OrderPilot traži ponude u aplikacijama za dostavu i računa zaradu. To radi na telefonu. Nakon ažuriranja može se pokrenuti odmah čim ponovno daš privolu.</li>
     <li><strong>Ne sprema i ne šalje ponude.</strong> To vrijedi za sadržaj ponuda i sliku zaslona.</li>
     <li><strong>Google dobiva tehničke podatke.</strong> Googleova biblioteka koja prepoznaje tekst šalje Googleu podatke o telefonu i o svom radu, među njima i broj instalacije aplikacije.</li>
-    <li><strong>Možeš uključiti „Pomozi nam popravljati OrderPilot”.</strong> Aplikacija mi tada najviše jednom dnevno šalje informaciju radi li i čita li ponude iz aplikacija Uber, Wolt, Glovo i Bolt Food te zemlju SIM kartice. Na početku je to isključeno. <a href="#licznik">Što točno šalje</a>.</li>
+    <li><strong>Možeš uključiti „Pomozi nam popravljati OrderPilot”.</strong> Aplikacija mi tada najviše jednom dnevno šalje informaciju radi li i čita li ponude iz aplikacija Uber, Wolt, Glovo i Bolt Food te zemlju SIM kartice. Iz tih se rezultata vidi i koje od tih aplikacija koristiš. Na početku je to isključeno. <a href="#licznik">Što točno šalje</a>.</li>
     <li><strong>Ti to zaustavljaš.</strong> „Zaustavi” završava čitanje. U postavkama aplikacije možeš povući privolu za čitanje zaslona i isključiti „Pomozi nam popravljati OrderPilot”.</li>
   </ul>
 </div>
 
 <h2>Što aplikacija čita sa zaslona</h2>
 <p>OrderPilot traži iznos, vrijeme i udaljenost u ponudama iz aplikacija Uber Driver, Wolt, Glovo i Bolt Food. U Woltu, Glovu i Bolt Foodu provjerava i plaća li se narudžba gotovinom. Gleda i gdje su gumbi, da ih traka ne prekrije. Iz iznosa, vremena i udaljenosti računa procijenjenu zaradu i prikazuje je na traci. Pamti i valutu i boje zadnjih ponuda, da odabere granice i predloži njihovu promjenu.</p>
-<p>Koristi Androidovu uslugu pristupačnosti. Prvi put počinje tek kad daš privolu na zaslonu „Dopusti čitanje ponuda” i dodirneš „Pokreni”. Ako je čitanje bilo uključeno prije ažuriranja, nakon nove privole može se nastaviti samo.</p>
+<p>Koristi Androidovu uslugu pristupačnosti (AccessibilityService API). Prvi put počinje tek kad daš privolu na zaslonu „Dopusti čitanje ponuda” i dodirneš „Pokreni”. Ako je čitanje bilo uključeno prije ažuriranja, nakon nove privole može se nastaviti samo.</p>
 <p>Što vidi:</p>
 <ul>
   <li><strong>Prozore aplikacija za dostavu:</strong> sav tekst i opise elemenata u prozoru te položaj gumba. Podatke o ponudi iz toga izdvaja na telefonu.</li>
@@ -119,6 +119,12 @@
   <li><strong>Zemlju SIM kartice</strong> uz svaki takav rezultat, na primjer Poljska. Ne provjerava gdje si. Zemlju izvan popisa ili nedostatak kartice šalje kao „ostalo”.</li>
   <li><strong>Nasumični broj paketa.</strong> Svaki novi paket ima drugi. Kad aplikacija isti paket šalje ponovno, broj ostaje isti, da ga poslužitelj ne broji dvaput.</li>
 </ul>
+<p>Na zaslonu za privolu i u Googleovim obrascima ti se podaci zovu:</p>
+<ul>
+  <li><strong>Prikazi stranice i dodiri u aplikaciji (interakcije s aplikacijama):</strong> da je ova opcija uključena, da se pokazala prva traka i da traka i dalje radi nakon tjedan dana.</li>
+  <li><strong>Instalirane aplikacije:</strong> koje od ovih aplikacija za dostavu koristiš.</li>
+  <li><strong>Dijagnostika:</strong> može li usluga pristupačnosti u njima čitati ponude.</li>
+</ul>
 <p>Rezultat sadrži naziv aplikacije za dostavu, pa se iz njega vidi da je koristiš. Popis drugih aplikacija OrderPilot ne šalje.</p>
 <p>Ništa drugo ne stavlja u paket. U njemu nema imena, adrese, iznosa, slike zaslona, stalnog broja instalacije, modela telefona, verzije Androida ni jezika.</p>
 
@@ -142,6 +148,11 @@
   <li>naziv i verziju OrderPilota,</li>
   <li>broj ove instalacije aplikacije (razlikuje instalacije; Google navodi da ne služi za utvrđivanje osobe ni telefona),</li>
   <li>format i veličinu slike, veličinu rezultata, postavke i verziju funkcije, vrijeme rada, vrstu događaja i kodove pogrešaka.</li>
+</ul>
+<p>Na zaslonu za privolu i u Googleovim obrascima ti se podaci zovu:</p>
+<ul>
+  <li><strong>Dijagnostika:</strong> tehnički podaci o telefonu i o radu biblioteke.</li>
+  <li><strong>Identifikatori uređaja ili drugi identifikatori:</strong> broj instalacije ove aplikacije.</li>
 </ul>
 <p>Google ih koristi za provjeru, popravljanje i poboljšanje biblioteke te za otkrivanje zlouporabe. Biblioteka se može povezati s Googleom i radi ispravaka i informacija o kompatibilnosti telefona. Google navodi da te podatke šalje šifrirano (HTTPS) i da ih ne daje drugim tvrtkama. Do mene ne dolaze. Potpuni opis na engleskom: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">popis podataka ML Kita</a>.</p>
 <p>Samo slanje tih podataka ne može se isključiti. Privolu za njih daješ na zaslonu „Dopusti čitanje ponuda”. Ako to ne želiš, povuci privolu za čitanje zaslona: aplikacija će prestati koristiti tu biblioteku, ali traka neće raditi. Podatke prikupljene prije povlačenja biblioteka još može poslati. Aplikacija otkazuje planirano slanje, a pri sljedećem pokretanju briše ono što još čeka. Slanje koje je već u tijeku možda neće moći zaustaviti.</p>
@@ -242,13 +253,14 @@
   <li>čita Uber i Wolt sa snimki zaslona, i kad nema ponude, i na njima ne prebojava druge aplikacije,</li>
   <li>sprema na telefonu zapisnik s iznosima, minutama, kilometrima i nazivima aplikacija vidljivih na zaslonu,</li>
   <li>reagira i na Uber Eats za one koji naručuju hranu,</li>
-  <li>šalje Googleu iste tehničke podatke, ali to ne kaže na zaslonu za privolu,</li>
+  <li>šalje Googleu iste tehničke podatke (Dijagnostika; Identifikatori uređaja ili drugi identifikatori), ali to ne kaže na zaslonu za privolu,</li>
+  <li>nema opciju „Pomozi nam popravljati OrderPilot”, pa ne šalje rezultate na moj poslužitelj,</li>
   <li>nema gumb za povlačenje privole. Čitanje završava „Stop”, a podatke briše deinstalacija aplikacije.</li>
 </ul>
 <p>Verzija 2.0 ponovno traži privolu i pri pokretanju briše dostupne stare zapisnike i datoteke o rušenju.</p>
 
 <footer>
-  <p>Verzija pravila: 2.0 · Zadnje ažuriranje: 2026-12-29 · Vrijedi za aplikaciju 2.0, a o 1.1.0 govori zadnji dio</p>
+  <p>Verzija pravila: 2.1 · Zadnje ažuriranje: 2027-01-01 · Vrijedi za aplikaciju 2.0, a o 1.1.0 govori zadnji dio</p>
   <p><a href="data-deletion.html#en">Brisanje podataka</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenti</a></p>
 </footer>
 

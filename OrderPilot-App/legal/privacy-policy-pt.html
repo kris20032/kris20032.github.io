@@ -85,14 +85,14 @@
     <li><strong>Lê o ecrã.</strong> Quando dá o consentimento e toca em “Iniciar”, o OrderPilot procura ofertas nas apps de estafeta e calcula a tarifa. Fá-lo no telemóvel. Depois de uma atualização, pode arrancar logo que volte a dar o consentimento.</li>
     <li><strong>Não guarda ofertas em ficheiros nem as envia.</strong> Isto aplica-se ao conteúdo das ofertas e à imagem do ecrã.</li>
     <li><strong>A Google recebe dados técnicos.</strong> A biblioteca da Google que reconhece o texto envia à Google dados sobre o telemóvel e sobre o seu próprio funcionamento, incluindo o número de instalação da app.</li>
-    <li><strong>Pode ligar “Ajudar a corrigir o OrderPilot”.</strong> Nesse caso, a app envia-me no máximo uma vez por dia a informação sobre se funciona e se lê as ofertas da Uber, Wolt, Glovo e Bolt Food, e o país do cartão SIM. No início está desligado. <a href="#licznik">O que envia exatamente</a>.</li>
+    <li><strong>Pode ligar “Ajudar a corrigir o OrderPilot”.</strong> Nesse caso, a app envia-me no máximo uma vez por dia a informação sobre se funciona e se lê as ofertas da Uber, Wolt, Glovo e Bolt Food, e o país do cartão SIM. Estes resultados também mostram quais destas apps usa. No início está desligado. <a href="#licznik">O que envia exatamente</a>.</li>
     <li><strong>É você que a interrompe.</strong> “Parar” termina a leitura. Nas definições da app pode retirar o consentimento para ler o ecrã e desligar “Ajudar a corrigir o OrderPilot”.</li>
   </ul>
 </div>
 
 <h2>O que a app lê no ecrã</h2>
 <p>O OrderPilot procura o valor, o tempo e a distância nas ofertas da Uber Driver, Wolt, Glovo e Bolt Food. Na Wolt, Glovo e Bolt Food verifica também se o pedido é pago em dinheiro. Vê ainda onde estão os botões, para a barra não os tapar. Com o valor, o tempo e a distância calcula a tarifa estimada e mostra-a na barra. Memoriza também a moeda e as cores das últimas ofertas, para escolher limites e propor alterações.</p>
-<p>Usa o serviço de acessibilidade do Android. Da primeira vez, só começa depois de dar o consentimento no ecrã “Permita a leitura das ofertas” e tocar em “Iniciar”. Se a leitura estava ligada antes da atualização, depois do novo consentimento pode recomeçar sozinha.</p>
+<p>Usa o serviço de acessibilidade do Android (AccessibilityService API). Da primeira vez, só começa depois de dar o consentimento no ecrã “Permita a leitura das ofertas” e tocar em “Iniciar”. Se a leitura estava ligada antes da atualização, depois do novo consentimento pode recomeçar sozinha.</p>
 <p>O que vê:</p>
 <ul>
   <li><strong>Janelas das apps de estafeta:</strong> todo o texto e as descrições dos elementos na janela, e a posição dos botões. É daí que retira os dados da oferta, no telemóvel.</li>
@@ -119,6 +119,12 @@
   <li><strong>O país do cartão SIM</strong> com cada um destes resultados, por exemplo Polónia. Não verifica onde está. Um país fora da lista ou a falta do cartão é enviado como “outro”.</li>
   <li><strong>Um número aleatório do pacote.</strong> Cada pacote novo tem um diferente. Quando a app volta a enviar o mesmo pacote, o número fica igual, para o servidor não o contar duas vezes.</li>
 </ul>
+<p>No ecrã do consentimento, estes dados chamam-se:</p>
+<ul>
+  <li><strong>Visualizações de página e toques na app (interações com apps):</strong> que esta opção está ligada, que apareceu a primeira barra e que a barra continua a funcionar ao fim de uma semana.</li>
+  <li><strong>Apps instaladas:</strong> quais destas apps de estafeta usa.</li>
+  <li><strong>Diagnósticos:</strong> se o serviço de acessibilidade consegue ler as ofertas em cada uma delas.</li>
+</ul>
 <p>O resultado contém o nome da app de estafeta, por isso mostra que a usa. O OrderPilot não envia a lista das outras apps.</p>
 <p>Não põe mais nada no pacote. Não há nome, morada, valores, imagem do ecrã, número de instalação permanente, modelo do telemóvel, versão do Android nem idioma.</p>
 
@@ -142,6 +148,11 @@
   <li>nome e versão do OrderPilot,</li>
   <li>o número desta instalação da app (distingue as instalações; a Google indica que não serve para identificar a pessoa nem o telemóvel),</li>
   <li>formato e tamanho da imagem, tamanho do resultado, definições e versão da função, tempo de execução, tipo de evento e códigos de erro.</li>
+</ul>
+<p>No ecrã do consentimento, estes dados chamam-se:</p>
+<ul>
+  <li><strong>Diagnósticos:</strong> dados técnicos sobre o telemóvel e sobre o funcionamento da biblioteca.</li>
+  <li><strong>IDs do dispositivo ou outros IDs:</strong> o número de instalação desta app.</li>
 </ul>
 <p>A Google usa-os para verificar, corrigir e melhorar a biblioteca e para detetar abusos. A biblioteca também pode ligar-se à Google por causa de correções e de informações sobre a compatibilidade do telemóvel. A Google indica que envia estes dados encriptados (HTTPS) e que não os passa a outras empresas. A mim não chegam. Descrição completa em inglês: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">lista de dados do ML Kit</a>.</p>
 <p>O envio destes dados, em si, não se pode desligar. Dá o consentimento para ele no ecrã “Permita a leitura das ofertas”. Se não o quiser, retire o consentimento para ler o ecrã: a app deixa de usar esta biblioteca, mas a barra não funciona. Os dados recolhidos antes da retirada ainda podem ser enviados pela biblioteca. A app cancela o envio programado e, da próxima vez que for iniciada, apaga o que ainda estiver à espera. Pode não conseguir travar um envio já em curso.</p>
@@ -242,13 +253,14 @@
   <li>lê a Uber e a Wolt a partir de capturas de ecrã, mesmo quando não há oferta, e não tapa nelas as outras apps,</li>
   <li>guarda no telemóvel um registo com valores, minutos, quilómetros e nomes das apps visíveis no ecrã,</li>
   <li>reage também à Uber Eats de quem encomenda comida,</li>
-  <li>envia à Google os mesmos dados técnicos, mas não o diz no ecrã do consentimento,</li>
+  <li>envia à Google os mesmos dados técnicos (Diagnósticos; IDs do dispositivo ou outros IDs), mas não o diz no ecrã do consentimento,</li>
+  <li>não tem a opção “Ajudar a corrigir o OrderPilot”, por isso não envia resultados para o meu servidor,</li>
   <li>não tem um botão para retirar o consentimento. “Stop” termina a leitura e os dados apagam-se ao desinstalar a app.</li>
 </ul>
 <p>A versão 2.0 volta a pedir o consentimento e, ao arrancar, apaga os registos antigos e os ficheiros de falhas a que tem acesso.</p>
 
 <footer>
-  <p>Versão da política: 2.0 · Última atualização: 2026-12-29 · Aplica-se à app 2.0, a última parte é sobre a 1.1.0</p>
+  <p>Versão da política: 2.1 · Última atualização: 2027-01-01 · Aplica-se à app 2.0, a última parte é sobre a 1.1.0</p>
   <p><a href="data-deletion.html#en">Apagar os dados</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Documentos</a></p>
 </footer>
 

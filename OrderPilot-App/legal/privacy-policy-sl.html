@@ -85,14 +85,14 @@
     <li><strong>Bere zaslon.</strong> Ko daš soglasje in tapneš »Zaženi«, OrderPilot išče ponudbe v aplikacijah za dostavo in izračuna postavko. To dela v telefonu. Po posodobitvi se lahko zažene takoj, ko znova daš soglasje.</li>
     <li><strong>Ponudb ne shranjuje in ne pošilja.</strong> To velja za vsebino ponudb in sliko zaslona.</li>
     <li><strong>Google dobi tehnične podatke.</strong> Knjižnica Google, ki prepozna besedilo, pošilja Googlu podatke o telefonu in svojem delovanju, tudi številko namestitve aplikacije.</li>
-    <li><strong>Vklopiš lahko »Pomagaj popravljati OrderPilot«.</strong> Aplikacija mi potem največ enkrat na dan pošlje podatek, ali deluje in ali bere ponudbe iz aplikacij Uber, Wolt, Glovo in Bolt Food, ter državo kartice SIM. Na začetku je to izklopljeno. <a href="#licznik">Kaj točno pošilja</a>.</li>
+    <li><strong>Vklopiš lahko »Pomagaj popravljati OrderPilot«.</strong> Aplikacija mi potem največ enkrat na dan pošlje podatek, ali deluje in ali bere ponudbe iz aplikacij Uber, Wolt, Glovo in Bolt Food, ter državo kartice SIM. Iz teh rezultatov je razvidno tudi, katere od teh aplikacij uporabljaš. Na začetku je to izklopljeno. <a href="#licznik">Kaj točno pošilja</a>.</li>
     <li><strong>Ustaviš jo ti.</strong> »Ustavi« konča branje. V nastavitvah aplikacije lahko prekličeš soglasje za branje zaslona in izklopiš »Pomagaj popravljati OrderPilot«.</li>
   </ul>
 </div>
 
 <h2>Kaj aplikacija bere z zaslona</h2>
 <p>OrderPilot išče znesek, čas in razdaljo v ponudbah iz aplikacij Uber Driver, Wolt, Glovo in Bolt Food. V aplikacijah Wolt, Glovo in Bolt Food preveri tudi, ali se naročilo plača z gotovino. Pogleda še, kje so gumbi, da jih vrstica ne prekrije. Iz zneska, časa in razdalje izračuna ocenjeno postavko in jo pokaže v vrstici. Zapomni si tudi valuto in barve zadnjih ponudb, da izbere meje in predlaga njihovo spremembo.</p>
-<p>Uporablja storitev za dostopnost v Androidu. Prvič začne šele, ko daš soglasje na zaslonu »Dovoli branje ponudb« in tapneš »Zaženi«. Če je bilo branje pred posodobitvijo vklopljeno, se lahko po novem soglasju nadaljuje samo.</p>
+<p>Uporablja storitev za dostopnost v Androidu (AccessibilityService API). Prvič začne šele, ko daš soglasje na zaslonu »Dovoli branje ponudb« in tapneš »Zaženi«. Če je bilo branje pred posodobitvijo vklopljeno, se lahko po novem soglasju nadaljuje samo.</p>
 <p>Kaj vidi:</p>
 <ul>
   <li><strong>Okna aplikacij za dostavo:</strong> vse besedilo in opise elementov v oknu ter položaj gumbov. Podatke o ponudbi iz tega izbere v telefonu.</li>
@@ -119,6 +119,12 @@
   <li><strong>Državo kartice SIM</strong> pri vsakem takem rezultatu, na primer Poljska. Ne preverja, kje si. Državo zunaj seznama ali manjkajočo kartico pošlje kot »drugo«.</li>
   <li><strong>Naključno številko paketa.</strong> Vsak nov paket ima drugo. Ko aplikacija isti paket pošlje znova, številka ostane enaka, da ga strežnik ne šteje dvakrat.</li>
 </ul>
+<p>Na zaslonu za soglasje in v Googlovih obrazcih se ti podatki imenujejo:</p>
+<ul>
+  <li><strong>Ogledi strani in dotiki na strani v aplikaciji (interakcije v aplikaciji):</strong> da je ta možnost vklopljena, da se je pokazala prva vrstica in da vrstica po enem tednu še vedno deluje.</li>
+  <li><strong>Nameščene aplikacije:</strong> katere od teh aplikacij za dostavo uporabljaš.</li>
+  <li><strong>Diagnostika:</strong> ali lahko storitev za dostopnost v njih bere ponudbe.</li>
+</ul>
 <p>Rezultat vsebuje ime aplikacije za dostavo, zato se iz njega vidi, da jo uporabljaš. Seznama drugih aplikacij OrderPilot ne pošilja.</p>
 <p>Ničesar drugega ne da v paket. V njem ni imena, naslova, zneskov, slike zaslona, stalne številke namestitve, modela telefona, različice Androida in jezika.</p>
 
@@ -142,6 +148,11 @@
   <li>ime in različico aplikacije OrderPilot,</li>
   <li>številko te namestitve aplikacije (razlikuje namestitve; Google navaja, da ni namenjena ugotavljanju osebe ali telefona),</li>
   <li>obliko in velikost slike, velikost rezultata, nastavitve in različico funkcije, čas delovanja, vrsto dogodka in kode napak.</li>
+</ul>
+<p>Na zaslonu za soglasje in v Googlovih obrazcih se ti podatki imenujejo:</p>
+<ul>
+  <li><strong>Diagnostika:</strong> tehnični podatki o telefonu in o delovanju knjižnice.</li>
+  <li><strong>ID naprave ali drugi ID-ji:</strong> številka namestitve te aplikacije.</li>
 </ul>
 <p>Google jih uporablja za preverjanje, popravljanje in izboljševanje knjižnice ter za odkrivanje zlorab. Knjižnica se lahko poveže z Googlom tudi zaradi popravkov in podatkov o združljivosti telefona. Google navaja, da te podatke pošilja šifrirano (HTTPS) in jih ne daje drugim podjetjem. K meni ne pridejo. Celoten opis v angleščini: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">seznam podatkov ML Kit</a>.</p>
 <p>Samo pošiljanja teh podatkov ni mogoče izklopiti. Soglasje zanje daš na zaslonu »Dovoli branje ponudb«. Če tega ne želiš, prekliči soglasje za branje zaslona: aplikacija ne bo več uporabljala te knjižnice, vrstica pa ne bo delovala. Podatke, zbrane pred preklicem, lahko knjižnica še pošlje. Aplikacija prekliče načrtovano pošiljanje, ob naslednjem zagonu pa izbriše, kar še čaka. Pošiljanja, ki že poteka, morda ne bo mogla ustaviti.</p>
@@ -242,13 +253,14 @@
   <li>bere Uber in Wolt s posnetkov zaslona, tudi ko ni ponudbe, in na njih ne prebarva drugih aplikacij,</li>
   <li>v telefonu shranjuje dnevnik z zneski, minutami, kilometri in imeni aplikacij, vidnih na zaslonu,</li>
   <li>se odzove tudi na Uber Eats za ljudi, ki naročajo hrano,</li>
-  <li>Googlu pošilja iste tehnične podatke, vendar tega na zaslonu za soglasje ne pove,</li>
+  <li>Googlu pošilja iste tehnične podatke (Diagnostika; ID naprave ali drugi ID-ji), vendar tega na zaslonu za soglasje ne pove,</li>
+  <li>nima možnosti »Pomagaj popravljati OrderPilot«, zato na moj strežnik ne pošilja rezultatov,</li>
   <li>nima gumba za preklic soglasja. Branje konča »Stop«, podatke pa izbriše odstranitev aplikacije.</li>
 </ul>
 <p>Različica 2.0 znova prosi za soglasje in ob zagonu odstrani dostopne stare dnevnike in datoteke po zrušitvah.</p>
 
 <footer>
-  <p>Različica pravilnika: 2.0 · Zadnja posodobitev: 2026-12-29 · Velja za aplikacijo 2.0, o 1.1.0 govori zadnji del</p>
+  <p>Različica pravilnika: 2.1 · Zadnja posodobitev: 2027-01-01 · Velja za aplikacijo 2.0, o 1.1.0 govori zadnji del</p>
   <p><a href="data-deletion.html#en">Izbris podatkov</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenti</a></p>
 </footer>
 

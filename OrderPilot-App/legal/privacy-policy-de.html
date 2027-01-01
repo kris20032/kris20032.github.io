@@ -85,14 +85,14 @@
     <li><strong>Liest den Bildschirm.</strong> Wenn du einwilligst und auf „Starten“ tippst, sucht OrderPilot in den Kurier-Apps nach Angeboten und berechnet den Verdienst. Das passiert auf dem Handy. Nach einem Update kann es sofort loslegen, sobald du erneut einwilligst.</li>
     <li><strong>Speichert keine Angebote in Dateien und verschickt sie nicht.</strong> Das gilt für den Inhalt der Angebote und das Bild des Bildschirms.</li>
     <li><strong>Google bekommt technische Daten.</strong> Die Google-Bibliothek, die den Text erkennt, schickt Google Daten über das Handy und ihre Arbeit, darunter die Installationsnummer der App.</li>
-    <li><strong>Du kannst „Hilf mit, OrderPilot zu reparieren“ einschalten.</strong> Dann schickt mir die App höchstens einmal am Tag die Information, ob sie funktioniert und ob sie Angebote von Uber, Wolt, Glovo und Bolt Food lesen kann, sowie das Land der SIM-Karte. Am Anfang ist das ausgeschaltet. <a href="#licznik">Was sie genau schickt</a>.</li>
+    <li><strong>Du kannst „Hilf mit, OrderPilot zu reparieren“ einschalten.</strong> Dann schickt mir die App höchstens einmal am Tag die Information, ob sie funktioniert und ob sie Angebote von Uber, Wolt, Glovo und Bolt Food lesen kann, sowie das Land der SIM-Karte. An diesen Ergebnissen sieht man auch, welche dieser Apps du benutzt. Am Anfang ist das ausgeschaltet. <a href="#licznik">Was sie genau schickt</a>.</li>
     <li><strong>Du stoppst es.</strong> „Stoppen“ beendet das Lesen. In den Einstellungen der App kannst du die Einwilligung zum Lesen des Bildschirms widerrufen und „Hilf mit, OrderPilot zu reparieren“ ausschalten.</li>
   </ul>
 </div>
 
 <h2>Was die App vom Bildschirm liest</h2>
 <p>OrderPilot sucht Betrag, Zeit und Strecke in den Angeboten von Uber Driver, Wolt, Glovo und Bolt Food. Bei Wolt, Glovo und Bolt Food prüft es auch, ob die Bestellung bar bezahlt wird. Es schaut außerdem, wo die Buttons sind, damit die Leiste sie nicht verdeckt. Aus Betrag, Zeit und Strecke berechnet es den geschätzten Verdienst und zeigt ihn auf der Leiste. Es merkt sich auch Währung und Farben der letzten Angebote, um Grenzwerte zu wählen und Änderungen vorzuschlagen.</p>
-<p>Es nutzt die Bedienungshilfen von Android. Zum ersten Mal beginnt es erst, wenn du auf dem Bildschirm „Lesen der Angebote erlauben“ einwilligst und auf „Starten“ tippst. War das Lesen vor dem Update eingeschaltet, kann es nach der neuen Einwilligung von selbst weitergehen.</p>
+<p>Es nutzt die Bedienungshilfen von Android (AccessibilityService API). Zum ersten Mal beginnt es erst, wenn du auf dem Bildschirm „Lesen der Angebote erlauben“ einwilligst und auf „Starten“ tippst. War das Lesen vor dem Update eingeschaltet, kann es nach der neuen Einwilligung von selbst weitergehen.</p>
 <p>Was es sieht:</p>
 <ul>
   <li><strong>Fenster der Kurier-Apps:</strong> den gesamten Text und die Beschreibungen der Elemente im Fenster sowie die Lage der Buttons. Die Daten des Angebots sucht es daraus auf dem Handy heraus.</li>
@@ -119,6 +119,12 @@
   <li><strong>Das Land der SIM-Karte</strong> bei jedem solchen Ergebnis, zum Beispiel Polen. Sie prüft nicht, wo du bist. Ein Land außerhalb der Liste oder eine fehlende Karte schickt sie als „andere“.</li>
   <li><strong>Eine zufällige Paketnummer.</strong> Jedes neue Paket hat eine andere. Wenn die App dasselbe Paket noch einmal schickt, bleibt die Nummer gleich, damit der Server es nicht doppelt zählt.</li>
 </ul>
+<p>Auf dem Bildschirm zur Einwilligung und in den Formularen von Google heißen diese Daten:</p>
+<ul>
+  <li><strong>Anzahl der aufgerufenen Seiten und angetippten Links (App-Interaktionen):</strong> dass diese Option eingeschaltet ist, dass deine erste Leiste erschienen ist und dass die Leiste nach einer Woche noch läuft.</li>
+  <li><strong>Installierte Apps:</strong> welche dieser Kurier-Apps du benutzt.</li>
+  <li><strong>Diagnosedaten:</strong> ob die Bedienungshilfen darin Angebote lesen können.</li>
+</ul>
 <p>Das Ergebnis enthält den Namen der Kurier-App, man sieht daran also, dass du sie nutzt. Eine Liste deiner anderen Apps schickt OrderPilot nicht.</p>
 <p>Sonst kommt nichts in das Paket. Es enthält keinen Namen, keine Adresse, keine Beträge, kein Bild des Bildschirms, keine feste Installationsnummer, kein Handymodell, keine Android-Version und keine Sprache.</p>
 
@@ -142,6 +148,11 @@
   <li>Name und Version von OrderPilot,</li>
   <li>die Nummer dieser Installation der App (sie unterscheidet Installationen; laut Google dient sie nicht dazu, eine Person oder ein Handy zu bestimmen),</li>
   <li>Format und Größe des Bildes, Größe des Ergebnisses, Einstellungen und Version der Funktion, Laufzeit, Art des Ereignisses und Fehlercodes.</li>
+</ul>
+<p>Auf dem Bildschirm zur Einwilligung und in den Formularen von Google heißen diese Daten:</p>
+<ul>
+  <li><strong>Diagnosedaten:</strong> technische Daten über dein Handy und darüber, wie die Bibliothek läuft.</li>
+  <li><strong>Geräte- oder andere IDs:</strong> die Installationsnummer dieser App.</li>
 </ul>
 <p>Google nutzt sie, um die Bibliothek zu prüfen, zu reparieren und zu verbessern und um Missbrauch zu erkennen. Die Bibliothek kann sich auch wegen Korrekturen und Angaben zur Kompatibilität des Handys mit Google verbinden. Google gibt an, diese Daten verschlüsselt (HTTPS) zu senden und nicht an andere Firmen weiterzugeben. Bei mir kommen sie nicht an. Vollständige Beschreibung auf Englisch: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">Liste der ML-Kit-Daten</a>.</p>
 <p>Das Senden dieser Daten selbst lässt sich nicht abschalten. Du willigst auf dem Bildschirm „Lesen der Angebote erlauben“ darin ein. Wenn du das nicht willst, widerrufe die Einwilligung zum Lesen des Bildschirms: Die App nutzt diese Bibliothek dann nicht mehr, aber die Leiste funktioniert nicht. Daten, die vor dem Widerruf gesammelt wurden, kann die Bibliothek noch senden. Die App bricht das geplante Senden ab und löscht beim nächsten Start, was noch wartet. Ein Senden, das schon läuft, kann sie möglicherweise nicht stoppen.</p>
@@ -242,13 +253,14 @@
   <li>Uber und Wolt aus Screenshots liest, auch wenn kein Angebot da ist, und andere Apps darauf nicht übermalt,</li>
   <li>auf dem Handy ein Protokoll mit Beträgen, Minuten, Kilometern und Namen der auf dem Bildschirm sichtbaren Apps speichert,</li>
   <li>auch auf Uber Eats für Leute reagiert, die Essen bestellen,</li>
-  <li>Google dieselben technischen Daten schickt, das auf dem Bildschirm zur Einwilligung aber nicht sagt,</li>
+  <li>Google dieselben technischen Daten (Diagnosedaten; Geräte- oder andere IDs) schickt, das auf dem Bildschirm zur Einwilligung aber nicht sagt,</li>
+  <li>die Option „Hilf mit, OrderPilot zu reparieren“ nicht hat und deshalb keine Ergebnisse an meinen Server schickt,</li>
   <li>keinen Button zum Widerrufen der Einwilligung hat. „Stop“ beendet das Lesen, und die Daten löschst du, indem du die App deinstallierst.</li>
 </ul>
 <p>Version 2.0 fragt erneut nach der Einwilligung und löscht beim Start die alten Protokolle und Absturzdateien, auf die sie zugreifen kann.</p>
 
 <footer>
-  <p>Version der Erklärung: 2.0 · Letzte Aktualisierung: 2026-12-29 · Gilt für die App 2.0, um 1.1.0 geht es im letzten Teil</p>
+  <p>Version der Erklärung: 2.1 · Letzte Aktualisierung: 2027-01-01 · Gilt für die App 2.0, um 1.1.0 geht es im letzten Teil</p>
   <p><a href="data-deletion.html#en">Daten löschen</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumente</a></p>
 </footer>
 

@@ -85,14 +85,14 @@
     <li><strong>Czyta ekran.</strong> Po Twojej zgodzie i stuknięciu „Start” OrderPilot szuka ofert w aplikacjach kurierskich i liczy stawkę. Robi to w telefonie. Po aktualizacji może ruszyć od razu po ponownej zgodzie.</li>
     <li><strong>Nie zapisuje i nie wysyła ofert.</strong> Dotyczy to treści ofert i obrazu ekranu.</li>
     <li><strong>Google dostaje dane techniczne.</strong> Biblioteka Google, która rozpoznaje tekst, wysyła do Google dane o telefonie i swoim działaniu, w tym numer instalacji apki.</li>
-    <li><strong>Możesz włączyć „Pomóż naprawiać OrderPilota”.</strong> Wtedy apka najwyżej raz dziennie wysyła mi informację, czy działa i czy czyta oferty z Ubera, Wolta, Glovo i Bolt Food, oraz kraj karty SIM. Na początku jest to wyłączone. <a href="#licznik">Co dokładnie wysyła</a>.</li>
+    <li><strong>Możesz włączyć „Pomóż naprawiać OrderPilota”.</strong> Wtedy apka najwyżej raz dziennie wysyła mi informację, czy działa i czy czyta oferty z Ubera, Wolta, Glovo i Bolt Food, oraz kraj karty SIM. Z tych wyników widać też, których z tych aplikacji używasz. Na początku jest to wyłączone. <a href="#licznik">Co dokładnie wysyła</a>.</li>
     <li><strong>Ty to zatrzymujesz.</strong> „Zatrzymaj” kończy odczyt. W ustawieniach apki cofniesz zgodę na odczyt ekranu i wyłączysz „Pomóż naprawiać OrderPilota”.</li>
   </ul>
 </div>
 
 <h2>Co apka czyta z ekranu</h2>
 <p>OrderPilot szuka kwoty, czasu i dystansu w ofertach z aplikacji Uber Driver, Wolt, Glovo i Bolt Food. W Wolcie, Glovo i Bolt Food sprawdza też, czy zlecenie jest gotówkowe. Patrzy również, gdzie są przyciski, żeby belka ich nie zasłoniła. Z kwoty, czasu i dystansu wylicza szacunkową stawkę i pokazuje ją na belce. Pamięta też walutę i kolory ostatnich ofert, żeby dobrać progi i podpowiedzieć ich zmianę.</p>
-<p>Korzysta z usługi ułatwień dostępu Androida. Za pierwszym razem zaczyna dopiero po Twojej zgodzie na ekranie „Pozwól odczytywać oferty” i stuknięciu „Start”. Jeśli odczyt był włączony przed aktualizacją, po ponownej zgodzie może wznowić się sam.</p>
+<p>Korzysta z usługi ułatwień dostępu Androida (AccessibilityService API). Za pierwszym razem zaczyna dopiero po Twojej zgodzie na ekranie „Pozwól odczytywać oferty” i stuknięciu „Start”. Jeśli odczyt był włączony przed aktualizacją, po ponownej zgodzie może wznowić się sam.</p>
 <p>Co widzi:</p>
 <ul>
   <li><strong>Okna aplikacji kurierskich:</strong> cały tekst i opisy elementów w oknie oraz położenie przycisków. W telefonie wybiera z tego dane oferty.</li>
@@ -119,6 +119,12 @@
   <li><strong>Kraj karty SIM</strong> przy każdym takim wyniku, na przykład Polska. Nie sprawdza, gdzie jesteś. Kraj spoza listy albo brak karty wysyła jako „inne”.</li>
   <li><strong>Losowy numer paczki.</strong> Każda nowa paczka ma inny. Gdy apka ponawia tę samą wysyłkę, numer zostaje ten sam, żeby serwer nie policzył jej dwa razy.</li>
 </ul>
+<p>Na ekranie zgody i w formularzach Google te dane nazywają się:</p>
+<ul>
+  <li><strong>Wyświetlenia stron i kliknięcia w aplikacji (interakcje z aplikacją):</strong> że ta opcja jest włączona, że pokazała się pierwsza belka i że po tygodniu belka nadal działa.</li>
+  <li><strong>Zainstalowane aplikacje:</strong> których z tych aplikacji kurierskich używasz.</li>
+  <li><strong>Diagnostyka:</strong> czy usługa ułatwień dostępu odczytuje w nich oferty.</li>
+</ul>
 <p>Wynik zawiera nazwę aplikacji, więc widać z niego, że jej używasz. Listy innych aplikacji OrderPilot nie wysyła.</p>
 <p>Nic więcej do paczki nie wpisuje. Nie ma w niej imienia, adresu, kwot, obrazu ekranu, stałego numeru instalacji, modelu telefonu, wersji Androida ani języka.</p>
 
@@ -142,6 +148,11 @@
   <li>nazwę i wersję OrderPilota,</li>
   <li>numer tej instalacji apki (odróżnia instalacje; Google podaje, że nie służy do ustalenia osoby ani telefonu),</li>
   <li>format i rozmiar obrazu, rozmiar wyniku, ustawienia i wersję funkcji, czas działania, rodzaj zdarzenia i kody błędów.</li>
+</ul>
+<p>Na ekranie zgody i w formularzach Google te dane nazywają się:</p>
+<ul>
+  <li><strong>Diagnostyka:</strong> dane techniczne telefonu i to, jak działa biblioteka.</li>
+  <li><strong>Identyfikatory urządzenia i inne:</strong> numer instalacji tej aplikacji.</li>
 </ul>
 <p>Google używa ich do sprawdzania, naprawiania i ulepszania biblioteki oraz do wykrywania nadużyć. Biblioteka może też łączyć się z Google po poprawki i informacje o zgodności telefonu. Google podaje, że przesyła te dane w sposób szyfrowany (HTTPS) i nie przekazuje ich innym firmom. Do mnie nie trafiają. Pełny opis po angielsku: <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">lista danych ML Kit</a>.</p>
 <p>Nie da się wyłączyć samego wysyłania tych danych. Zgadzasz się na nie na ekranie „Pozwól odczytywać oferty”. Jeśli ich nie chcesz, cofnij zgodę na odczyt ekranu: apka przestanie używać tej biblioteki, ale belka nie będzie działać. Dane zebrane przed cofnięciem biblioteka może jeszcze wysłać. Apka odwołuje zaplanowaną wysyłkę, a przy następnym uruchomieniu kasuje to, co jeszcze czeka. Wysyłki, która już trwa, może nie zatrzymać.</p>
@@ -242,13 +253,14 @@
   <li>czyta Ubera i Wolta ze zrzutów ekranu, także gdy nie ma oferty, i nie zamalowuje na nich innych aplikacji,</li>
   <li>zapisuje w telefonie dziennik z kwotami, minutami, kilometrami i nazwami aplikacji widocznych na ekranie,</li>
   <li>reaguje też na Uber Eats dla zamawiających jedzenie,</li>
-  <li>wysyła do Google te same dane techniczne, ale nie mówi o tym na ekranie zgody,</li>
+  <li>wysyła do Google te same dane techniczne (Diagnostyka; Identyfikatory urządzenia i inne), ale nie mówi o tym na ekranie zgody,</li>
+  <li>nie ma opcji „Pomóż naprawiać OrderPilota”, więc nie wysyła wyników na mój serwer,</li>
   <li>nie ma przycisku do cofnięcia zgody. Odczyt kończy „Stop”, a dane usuwa odinstalowanie apki.</li>
 </ul>
 <p>Wersja 2.0 pyta o zgodę od nowa i przy uruchomieniu usuwa dostępne stare dzienniki i pliki po awarii.</p>
 
 <footer>
-  <p>Wersja polityki: 2.0 · Ostatnia aktualizacja: 29 grudnia 2026 · Dotyczy apki 2.0, a o 1.1.0 mówi ostatnia część</p>
+  <p>Wersja polityki: 2.1 · Ostatnia aktualizacja: 1 stycznia 2027 · Dotyczy apki 2.0, a o 1.1.0 mówi ostatnia część</p>
   <p><a href="data-deletion.html">Usunięcie danych</a> · <a href="privacy-policy-en.html">English version</a> · <a href="index.html">Dokumenty</a></p>
 </footer>
 
